@@ -2,6 +2,7 @@
 
 import type { Key } from "react";
 
+import { useEffect, useRef } from "react";
 import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
 import clsx from "clsx";
 
@@ -39,17 +40,53 @@ export function StatusTabs<TKey extends string>({
   highlighted?: readonly TKey[];
   onChange: (value: TKey) => void;
 }) {
+  const groupRef = useRef<HTMLDivElement>(null);
   const handleSelectionChange = (keys: Set<Key>) => {
     const [next] = keys;
 
     if (typeof next === "string") onChange(next as TKey);
   };
 
+  // On a phone the strip scrolls sideways. A fade on the edge that still has tabs behind it says
+  // so (set on the element as data attributes, read by the mask classes below), and the selected
+  // tab is brought into view so a later tab never loads hidden.
+  useEffect(() => {
+    const group = groupRef.current;
+
+    if (!group) return;
+
+    const update = () => {
+      const max = group.scrollWidth - group.clientWidth;
+
+      group.dataset.fadeStart = String(group.scrollLeft > 1);
+      group.dataset.fadeEnd = String(group.scrollLeft < max - 1);
+    };
+    const selected = group.querySelector<HTMLElement>('[data-selected="true"]');
+
+    if (selected) {
+      group.scrollLeft =
+        selected.offsetLeft - (group.clientWidth - selected.offsetWidth) / 2;
+    }
+
+    update();
+    group.addEventListener("scroll", update, { passive: true });
+
+    const observer = new ResizeObserver(update);
+
+    observer.observe(group);
+
+    return () => {
+      group.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, [value, options.length]);
+
   return (
     <ToggleButtonGroup
+      ref={groupRef}
       disallowEmptySelection
       aria-label={ariaLabel}
-      className="max-w-full justify-start gap-0.5 overflow-x-auto rounded-[10px] border border-border bg-segment p-[3px]"
+      className="max-w-full justify-start gap-0.5 overflow-x-auto rounded-[10px] border border-border bg-segment p-[3px] data-[fade-end=true]:mask-r-from-[calc(100%-2rem)] data-[fade-start=true]:mask-l-from-[calc(100%-2rem)]"
       selectedKeys={[value]}
       onSelectionChange={handleSelectionChange}
     >
