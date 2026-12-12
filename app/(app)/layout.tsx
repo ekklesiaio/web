@@ -54,12 +54,10 @@ export default async function AppLayout({
     : Promise.resolve(0);
   const conversations = canSeeConversationsInbox(session.permissions)
     ? await getConversationCounts()
-        .then(
-          ({ needsMyReply, hasUnread }): ConversationsSignal => ({
-            waiting: needsMyReply,
-            unread: hasUnread,
-          }),
-        )
+        .then(({ needsMyReply, hasUnread }): ConversationsSignal => ({
+          waiting: needsMyReply,
+          unread: hasUnread,
+        }))
         .catch(() => noSignal)
     : noSignal;
 

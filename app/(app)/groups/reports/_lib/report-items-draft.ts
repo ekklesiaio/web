@@ -11,8 +11,7 @@ import { splitLegacyText } from "@/lib/report-items";
  * request (the API sends the current name back on every read).
  */
 export type DraftSegment =
-  | { type: "text"; text: string }
-  | { type: "person"; person: Person };
+  { type: "text"; text: string } | { type: "person"; person: Person };
 
 export interface DraftItem {
   /** Identity for React and focus only; never sent. */

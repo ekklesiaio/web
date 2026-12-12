@@ -35,12 +35,11 @@ export const getNotificationPreferences = cache(
 
 /** Whether conversation emails are on at the server, for the panel's composer note. A failed call
  *  counts as off: the note then says who sees the conversation, which is always true. */
-export const getConversationEmailsAvailable = cache(
-  (): Promise<boolean> =>
-    getNotificationPreferences().then(
-      (preferences) => preferences.available.reportConversation,
-      () => false,
-    ),
+export const getConversationEmailsAvailable = cache((): Promise<boolean> =>
+  getNotificationPreferences().then(
+    (preferences) => preferences.available.reportConversation,
+    () => false,
+  ),
 );
 
 /** Any subset of the three keys under `email` and/or `push`; the server answers 422 for anything
@@ -57,8 +56,8 @@ export function updateNotificationPreferences(input: {
 
 /** Every group with the caller's Watching state. 403 outside the full-scope audience
  *  (`canWatchGroups`). Cached per render. */
-export const getWatchedGroups = cache(
-  (): Promise<WatchedGroups> => request<WatchedGroups>("/me/watched-groups"),
+export const getWatchedGroups = cache((): Promise<WatchedGroups> =>
+  request<WatchedGroups>("/me/watched-groups"),
 );
 
 /** Watch or unwatch one group (deletes or inserts the opt-out). 403 before 404. */
@@ -75,9 +74,8 @@ export function setGroupWatching(
 /** Whether in-app notifications are on at the server, and how many entries the caller hasn't
  *  opened. Never 404 (`enabled: false` instead), so it is the one call that is safe to make first.
  *  Cached per render: the layout and a page both read it. */
-export const getUnreadCount = cache(
-  (): Promise<UnreadCount> =>
-    request<UnreadCount>("/me/notifications/unread-count"),
+export const getUnreadCount = cache((): Promise<UnreadCount> =>
+  request<UnreadCount>("/me/notifications/unread-count"),
 );
 
 /** The caller's entries, newest first. `before` is the previous page's `nextBefore`. 404

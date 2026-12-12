@@ -9,8 +9,7 @@ import { hasPermission } from "@/lib/auth/get-permissions";
 const MIN_QUERY_LENGTH = 2;
 
 export type SearchMembersResult =
-  | { ok: true; members: MemberOption[] }
-  | { ok: false };
+  { ok: true; members: MemberOption[] } | { ok: false };
 
 /**
  * The top bar search. A server action is a public endpoint, so the permission

@@ -180,7 +180,6 @@ export interface ConversationCounts {
 }
 
 /** The sidebar's number and dot. Answers `{ 0, false }`, never 403, outside the audience. Cached per render. */
-export const getConversationCounts = cache(
-  (): Promise<ConversationCounts> =>
-    request<ConversationCounts>("/report-conversations/counts"),
+export const getConversationCounts = cache((): Promise<ConversationCounts> =>
+  request<ConversationCounts>("/report-conversations/counts"),
 );

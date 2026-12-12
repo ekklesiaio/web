@@ -134,7 +134,7 @@ export function monthGrid(month: string, weekStart: 0 | 1): MonthDay[][] {
 
   const weeks: MonthDay[][] = [];
 
-  for (let cursor = new Date(start); ; ) {
+  for (let cursor = new Date(start); ;) {
     const week: MonthDay[] = [];
 
     for (let i = 0; i < 7; i++) {

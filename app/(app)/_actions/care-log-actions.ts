@@ -131,11 +131,7 @@ function isNoteCode(code: CareLogFailureCode): code is NoteFailureCode {
 }
 
 type CareFailureCode =
-  | "care_update"
-  | "owner"
-  | "check_in"
-  | "care_case"
-  | "in_care";
+  "care_update" | "owner" | "check_in" | "care_case" | "in_care";
 
 function isCareCode(code: CareLogFailureCode): code is CareFailureCode {
   return (

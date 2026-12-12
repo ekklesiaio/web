@@ -26,8 +26,7 @@ export async function loadUnreadCount(): Promise<UnreadCount | null> {
 }
 
 export type NotificationsResult =
-  | { ok: true; page: NotificationViewsPage }
-  | { ok: false };
+  { ok: true; page: NotificationViewsPage } | { ok: false };
 
 /** The popover's latest entries and the page's *Show more*: `before` is the previous `nextBefore`. */
 export async function loadNotifications(params: {

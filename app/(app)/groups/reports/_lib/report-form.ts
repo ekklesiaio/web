@@ -47,18 +47,17 @@ function itemsOf(report: ReportDetail): DraftItems {
     report.sections[key].length > 0
       ? report.sections[key].map((item) =>
           newDraftItem(
-            item.segments.map(
-              (segment): DraftSegment =>
-                segment.type === "text"
-                  ? segment
-                  : {
-                      type: "person",
-                      person: {
-                        type: segment.person.type,
-                        id: segment.person.id,
-                        name: segment.person.name,
-                      },
+            item.segments.map((segment): DraftSegment =>
+              segment.type === "text"
+                ? segment
+                : {
+                    type: "person",
+                    person: {
+                      type: segment.person.type,
+                      id: segment.person.id,
+                      name: segment.person.name,
                     },
+                  },
             ),
             item.prayerRequestId ?? null,
           ),

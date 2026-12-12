@@ -224,10 +224,10 @@ export default async function CareLogEntryPage({
 
   const needsSeenRefresh = Boolean(
     myMemberId !== null &&
-      entry.share?.recipients?.some(
-        (recipient) =>
-          recipient.memberId === myMemberId && recipient.seenAt === null,
-      ),
+    entry.share?.recipients?.some(
+      (recipient) =>
+        recipient.memberId === myMemberId && recipient.seenAt === null,
+    ),
   );
 
   return (

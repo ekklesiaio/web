@@ -162,11 +162,7 @@ export type CareLogFormMode =
   | { type: "complete"; entry: CareLogEntry };
 
 export type CareLogSaved =
-  | "logged"
-  | "planned"
-  | "updated"
-  | "completed"
-  | "cancelled";
+  "logged" | "planned" | "updated" | "completed" | "cancelled";
 
 type Field =
   | "kind"

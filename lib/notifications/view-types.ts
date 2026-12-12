@@ -5,11 +5,7 @@
 /** Picks the tile's icon and colours: a conversation comment, a held report, a "didn't meet"
  *  report, a reminder to submit. */
 export type NotificationKind =
-  | "conversation"
-  | "submitted"
-  | "noMeeting"
-  | "reminder"
-  | "careShared";
+  "conversation" | "submitted" | "noMeeting" | "reminder" | "careShared";
 
 export interface NotificationView {
   id: number;

@@ -9,12 +9,7 @@ import { useTranslations } from "next-intl";
 import { StatusTabs } from "@/components/status-tabs";
 
 export type CareTabKey =
-  | "attention"
-  | "open"
-  | "unread"
-  | "prayer"
-  | "closed"
-  | "calendar";
+  "attention" | "open" | "unread" | "prayer" | "closed" | "calendar";
 
 /** The Care list's filters (`CareFilters`), kept when another care tab is picked. */
 const CARRIED_FILTERS = ["mine", "urgent", "group"] as const;

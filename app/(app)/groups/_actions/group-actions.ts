@@ -50,8 +50,7 @@ export interface GroupFormFailure {
 export type GroupActionError = "alreadyInGroup" | "hasLeader" | "closed";
 
 export type GroupActionResult =
-  | { ok: true }
-  | { ok: false; error?: GroupActionError; message?: string };
+  { ok: true } | { ok: false; error?: GroupActionError; message?: string };
 
 export type ReorderGroupMembersResult =
   | { ok: true }

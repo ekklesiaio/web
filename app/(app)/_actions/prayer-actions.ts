@@ -33,10 +33,7 @@ import { forbiddenUnless } from "@/lib/auth/get-permissions";
 
 /** What the screens tell apart; the API's `code` (never its English text), else the status. */
 export type PrayerFailureCode =
-  | PrayerErrorCode
-  | "forbidden"
-  | "notFound"
-  | "generic";
+  PrayerErrorCode | "forbidden" | "notFound" | "generic";
 
 export type PrayerResult<T> =
   | { ok: true; value: T }

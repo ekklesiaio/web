@@ -58,17 +58,10 @@ export interface QuietReason {
 
 /** In the spec's order: the first of an item's reasons is its main one. */
 export type Reason =
-  | MissedMeetingsReason
-  | NoChurchReason
-  | NewReason
-  | QuietReason;
+  MissedMeetingsReason | NoChurchReason | NewReason | QuietReason;
 
 export type LastTouchKind =
-  | "observation"
-  | "careLog"
-  | "tag"
-  | "conversation"
-  | "care";
+  "observation" | "careLog" | "tag" | "conversation" | "care";
 
 export interface LastTouch {
   date: string;

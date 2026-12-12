@@ -121,9 +121,7 @@ interface TagAttrs {
 }
 
 type PickerState =
-  | AtState
-  | { mode: "button"; snapshotFocused: boolean }
-  | null;
+  AtState | { mode: "button"; snapshotFocused: boolean } | null;
 
 function docOf(segments: readonly DraftSegment[]): JSONContent {
   return {

@@ -5,12 +5,7 @@ import type { CareRef } from "@/api/care-cases-api/types";
 import type { ConversationStatus } from "@/api/conversations-api/types";
 
 export type CareLogKind =
-  | "call"
-  | "message"
-  | "meeting"
-  | "visit"
-  | "heard"
-  | "note";
+  "call" | "message" | "meeting" | "visit" | "heard" | "note";
 
 /** Only call, message, meeting and visit can be planned (rules 6 and 64). */
 export const PLANNABLE_KINDS: readonly CareLogKind[] = [

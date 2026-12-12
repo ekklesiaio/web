@@ -9,8 +9,7 @@ import { hasPermission } from "@/lib/auth/get-permissions";
 const MIN_QUERY_LENGTH = 2;
 
 export type TagSearchResult =
-  | { ok: true; people: TaggablePerson[] }
-  | { ok: false };
+  { ok: true; people: TaggablePerson[] } | { ok: false };
 
 /**
  * Church-wide people to tag in a group's reports. A server action is a public endpoint, so the

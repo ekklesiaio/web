@@ -124,13 +124,11 @@ export function churchSection(
 ): TagSection | null {
   const options = results
     .filter((row) => !listed.has(toPersonKey(row.person)))
-    .map(
-      (row): TagOption => ({
-        key: toPersonKey(row.person),
-        person: row.person,
-        church: row,
-      }),
-    );
+    .map((row): TagOption => ({
+      key: toPersonKey(row.person),
+      person: row.person,
+      church: row,
+    }));
 
   return options.length > 0 ? { id: "church", options } : null;
 }

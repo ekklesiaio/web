@@ -291,9 +291,10 @@ export async function MyGroupsSection({
     getTranslations("ReportsPage"),
     getLocale(),
     data ??
-      loadMyGroups(ledOnly).then(
-        (value): Settled<MyGroupsData> => ({ ok: true, value }),
-      ),
+      loadMyGroups(ledOnly).then((value): Settled<MyGroupsData> => ({
+        ok: true,
+        value,
+      })),
   ]);
 
   if (!result.ok) return null;

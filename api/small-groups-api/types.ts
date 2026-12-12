@@ -22,10 +22,7 @@ export type Person =
 
 /** Why a period in a group ended. Null for role changes, group closes and older history. */
 export type LeftReason =
-  | "stopped_coming"
-  | "moved_group"
-  | "other"
-  | "guest_inactive";
+  "stopped_coming" | "moved_group" | "other" | "guest_inactive";
 
 /** ISO weekday: 1 = Monday … 7 = Sunday. */
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -108,11 +105,7 @@ export type ReportStatus = "draft" | "submitted";
 
 /** `filed` is held reports only; a no meeting has its own value; `draft` only the caller's drafts. */
 export type ReportListStatus =
-  | "all"
-  | "filed"
-  | "notHeld"
-  | "notFiled"
-  | "draft";
+  "all" | "filed" | "notHeld" | "notFiled" | "draft";
 
 export interface ReportListParams {
   smallGroupId?: number;
@@ -332,8 +325,7 @@ export type TaggedPerson = Person & { viewable: boolean };
 
 /** Part of an item: plain text, or a tagged member or guest (report tags, segments). */
 export type ReportSegment =
-  | { type: "text"; text: string }
-  | { type: "person"; person: TaggedPerson };
+  { type: "text"; text: string } | { type: "person"; person: TaggedPerson };
 
 /** One request, reason to be thankful or point for the elders. Ids aren't stable across edits. */
 export interface ReportItem {

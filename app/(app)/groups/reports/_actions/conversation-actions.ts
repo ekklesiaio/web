@@ -51,8 +51,7 @@ export type ConversationResult =
     };
 
 export type ConversationInboxResult =
-  | { ok: true; inbox: ConversationInbox }
-  | { ok: false; message: string };
+  { ok: true; inbox: ConversationInbox } | { ok: false; message: string };
 
 async function failure(
   kind: ConversationErrorKind,
@@ -233,8 +232,7 @@ export async function markConversationReadAction(
 }
 
 export type MarkAllReadActionResult =
-  | { ok: true; marked: number }
-  | { ok: false; message: string };
+  { ok: true; marked: number } | { ok: false; message: string };
 
 /**
  * *Mark all as read* on the Unread tab, within the group filter when one is set. Revalidates

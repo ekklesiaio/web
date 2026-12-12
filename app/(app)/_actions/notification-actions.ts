@@ -18,8 +18,7 @@ import {
 
 /** A switch's save: the value the server now holds, or text for the inline error. */
 export type ToggleResult =
-  | { ok: true; value: boolean }
-  | { ok: false; message: string };
+  { ok: true; value: boolean } | { ok: false; message: string };
 
 async function toFailure(error: unknown): Promise<ToggleResult> {
   return { ok: false, message: await getApiErrorMessage(error) };

@@ -7,8 +7,7 @@ import { useTranslations } from "next-intl";
 /** A page crumb names a `Nav` key and is translated here; a data crumb (an
  *  applicant's name, say) passes its text as is. */
 export type StaffAppBreadcrumbItem = { href: string } & (
-  | { labelKey: NavLabelKey }
-  | { label: string }
+  { labelKey: NavLabelKey } | { label: string }
 );
 
 // HeroUI renders the link and separator itself, so they're restyled from the

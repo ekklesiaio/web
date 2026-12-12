@@ -151,11 +151,10 @@ export function getMemberStatusHistory(
 }
 
 // cache()d so a page that needs "me" in several places asks once per request.
-export const getMe = cache(
-  (): Promise<Me> =>
-    authenticatedFetch<Me>(getEnv().APPLICATIONS_MEMBERSHIP_API_URL, "/me", {
-      cache: "no-store",
-    }),
+export const getMe = cache((): Promise<Me> =>
+  authenticatedFetch<Me>(getEnv().APPLICATIONS_MEMBERSHIP_API_URL, "/me", {
+    cache: "no-store",
+  }),
 );
 
 /** The church's settings, from the same cached `/me` call. */

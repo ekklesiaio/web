@@ -74,13 +74,11 @@ export interface ReportFailure {
 
 /** A created report or draft; the editor keeps the id and version for the next save. */
 export type CreateReportResult =
-  | { ok: true; id: number; version: number }
-  | ReportFailure;
+  { ok: true; id: number; version: number } | ReportFailure;
 
 /** A save the API took: the version the next save is based on, and when it was saved. */
 export type SaveReportResult =
-  | { ok: true; version: number; savedAt: string }
-  | ReportFailure;
+  { ok: true; version: number; savedAt: string } | ReportFailure;
 
 /** A no meeting saved or its reason changed; the caller closes its dialog or moves on. */
 export type NoMeetingResult = { ok: true } | ReportFailure;
