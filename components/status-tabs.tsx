@@ -86,7 +86,7 @@ export function StatusTabs<TKey extends string>({
       ref={groupRef}
       disallowEmptySelection
       aria-label={ariaLabel}
-      className="max-w-full justify-start gap-0.5 overflow-x-auto rounded-[10px] border border-border bg-segment p-[3px] data-[fade-end=true]:mask-r-from-[calc(100%-2rem)] data-[fade-start=true]:mask-l-from-[calc(100%-2rem)]"
+      className="relative max-w-full justify-start gap-0.5 overflow-x-auto rounded-[10px] border border-border bg-segment p-[3px] data-[fade-end=true]:mask-r-from-[calc(100%-2rem)] data-[fade-start=true]:mask-l-from-[calc(100%-2rem)]"
       selectedKeys={[value]}
       onSelectionChange={handleSelectionChange}
     >
