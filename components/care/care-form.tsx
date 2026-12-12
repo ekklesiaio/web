@@ -237,12 +237,18 @@ function FormBody({
   const [prayerOpen, setPrayerOpen] = useState(Boolean(care?.prayerSummary));
   const [iOwn, setIOwn] = useState(false);
   const [extraOwners, setExtraOwners] = useState<CareOwnerOption[]>([]);
-  const [nextCheckIn, setNextCheckIn] = useState(addDays(today, OPEN_DAYS));
-  const [checkInTouched, setCheckInTouched] = useState(false);
+  // The date someone picked; until then the suggestion below follows *Urgent*.
+  const [pickedCheckIn, setPickedCheckIn] = useState<string | null>(null);
+  const nextCheckIn =
+    pickedCheckIn ?? addDays(today, urgent ? URGENT_DAYS : OPEN_DAYS);
   const [errors, setErrors] = useState<Errors>({});
   const [banner, setBanner] = useState<string | null>(null);
-  const [preview, setPreview] = useState<CareMovePreview | null>(null);
-  const [previewFailed, setPreviewFailed] = useState(false);
+  // The last move note read, with the entry and visibility it was read for.
+  const [previewRead, setPreviewRead] = useState<{
+    key: string;
+    preview: CareMovePreview | null;
+    failed: boolean;
+  } | null>(null);
 
   // The people picker.
   const [picker, setPicker] = useState<"people" | "owners" | null>(null);
@@ -265,43 +271,49 @@ function FormBody({
   const entryId =
     source?.input.kind === "careLogEntry" ? source.input.entryId : null;
 
-  // The suggested check-in follows *Urgent* until someone picks a date.
-  useEffect(() => {
-    if (!checkInTouched) {
-      setNextCheckIn(addDays(today, urgent ? URGENT_DAYS : OPEN_DAYS));
-    }
-  }, [urgent, checkInTouched, today]);
+  // An owner can't be one of the people it is about (422 `owner`). Adjusted while rendering, each
+  // time the people change (and once at the start).
+  const [ownersCheckedFor, setOwnersCheckedFor] = useState<
+    CareLogPerson[] | null
+  >(null);
 
-  // An owner can't be one of the people it is about (422 `owner`).
-  useEffect(() => {
+  if (ownersCheckedFor !== people) {
+    setOwnersCheckedFor(people);
+
     if (viewerIsAbout) setIOwn(false);
 
     setExtraOwners((current) =>
       current.filter((owner) => !memberIdsAbout.has(owner.memberId)),
     );
-  }, [people]);
+  }
 
-  // An entry moving in: what the care's audience does to who sees it.
+  // An entry moving in: what the care's audience does to who sees it. A note read for another
+  // choice is dropped at once, so it never describes the previous choice while the new one loads.
+  const previewKey =
+    entryId !== null && visibility !== null ? `${entryId}:${visibility}` : null;
+  const currentPreview = previewRead?.key === previewKey ? previewRead : null;
+  const preview = currentPreview?.preview ?? null;
+  const previewFailed = currentPreview?.failed ?? false;
+
   useEffect(() => {
-    // The old note is dropped at once, so it never describes the previous choice while the new one loads.
-    setPreview(null);
-    setPreviewFailed(false);
-
-    if (entryId === null || visibility === null) return;
+    if (entryId === null || visibility === null || previewKey === null) return;
 
     let cancelled = false;
 
     void getCareMovePreviewAction(entryId, { visibility }).then((result) => {
       if (cancelled) return;
 
-      setPreview(result.ok ? result.value : null);
-      setPreviewFailed(!result.ok);
+      setPreviewRead({
+        key: previewKey,
+        preview: result.ok ? result.value : null,
+        failed: !result.ok,
+      });
     });
 
     return () => {
       cancelled = true;
     };
-  }, [entryId, visibility]);
+  }, [entryId, visibility, previewKey]);
 
   // An entry moves in only once the note has said who will see it for the chosen visibility: never
   // while it loads, and not when it couldn't be read (a private entry could otherwise widen unannounced).
@@ -318,19 +330,14 @@ function FormBody({
 
     const text = query.trim();
 
+    // A query too short to search was already cleared by `changeQuery`.
     if (text.length < 2) {
       searchSeq.current += 1;
-      setFound([]);
-      setSearching(false);
-      setSearchFailed(false);
 
       return;
     }
 
     const seq = ++searchSeq.current;
-
-    setSearching(true);
-
     const timer = window.setTimeout(async () => {
       const result = await searchCareLogPeopleAction(text);
 
@@ -378,9 +385,6 @@ function FormBody({
     if (picker !== "owners") return;
 
     let cancelled = false;
-
-    setSearching(true);
-
     const timer = window.setTimeout(() => {
       void listCareOwnerOptionsAction(query.trim() || undefined).then(
         (result) => {
@@ -399,10 +403,32 @@ function FormBody({
     };
   }, [picker, query]);
 
+  // The query changes only here, so the search state that goes with it is set here too (the
+  // effects above only start and drop the requests).
+  function changeQuery(next: string) {
+    if (next === query) return;
+
+    setQuery(next);
+
+    if (picker === "owners") {
+      setSearching(true);
+    } else if (picker === "people") {
+      if (next.trim().length < 2) {
+        setFound([]);
+        setSearching(false);
+        setSearchFailed(false);
+      } else {
+        setSearching(true);
+      }
+    }
+  }
+
   function openPicker(next: "people" | "owners") {
     setQuery("");
     setFound([]);
     setSearchFailed(false);
+    // The owners are read as soon as the picker opens; people only once something is typed.
+    setSearching(next === "owners");
     setPicker(next);
   }
 
@@ -424,7 +450,7 @@ function FormBody({
       if (option) setExtraOwners((current) => [...current, option]);
     }
 
-    setQuery("");
+    changeQuery("");
     setFound([]);
     pickerInput.current?.focus();
   }
@@ -742,7 +768,7 @@ function FormBody({
               status={pickerStatus}
               onClose={closePicker}
               onPick={pick}
-              onQueryChange={setQuery}
+              onQueryChange={changeQuery}
             />
           )}
           <FieldError message={errors.people} />
@@ -987,7 +1013,7 @@ function FormBody({
                 status={pickerStatus}
                 onClose={closePicker}
                 onPick={pick}
-                onQueryChange={setQuery}
+                onQueryChange={changeQuery}
               />
             )}
             <FieldError message={errors.owners} />
@@ -1022,8 +1048,7 @@ function FormBody({
               min={today}
               value={nextCheckIn}
               onChange={(value) => {
-                setNextCheckIn(value);
-                setCheckInTouched(true);
+                setPickedCheckIn(value);
                 setErrors((current) => ({
                   ...current,
                   nextCheckIn: undefined,

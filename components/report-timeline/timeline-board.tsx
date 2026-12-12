@@ -5,7 +5,7 @@ import type { OpenGroups } from "@/lib/auth/permissions";
 import type { Locale } from "@/lib/locale-shared";
 import type { TimelineRange, TimelineRangeKind } from "@/lib/timeline-range";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AdjustmentsHorizontalIcon,
@@ -90,10 +90,16 @@ export function TimelineBoard({
   const name = firstNameOf(timeline.person.name);
 
   // Back and Forward change the URL's range without remounting: the date inputs follow it.
-  useEffect(() => {
+  const [syncedRange, setSyncedRange] = useState({
+    from: range.from,
+    to: range.to,
+  });
+
+  if (syncedRange.from !== range.from || syncedRange.to !== range.to) {
+    setSyncedRange({ from: range.from, to: range.to });
     setDraft({ from: range.from, to: range.to });
     setRangeError(false);
-  }, [range.from, range.to]);
+  }
 
   const showCustom = range.kind === "custom" || pickingCustom;
   const group = timeline.groups.find((item) => item.id === groupId);

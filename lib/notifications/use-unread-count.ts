@@ -38,30 +38,29 @@ export function useUnreadCount(initial: UnreadCount): UnreadCount {
   }
 
   const refresh = useCallback((force: boolean) => {
-    const now = Date.now();
-    const wait = MIN_GAP_MS - (now - lastRead.current);
+    const read = () => {
+      if (trailing.current) {
+        clearTimeout(trailing.current);
+        trailing.current = null;
+      }
+      lastRead.current = Date.now();
+      loadUnreadCount()
+        .then((next) => {
+          if (next) setShown(next);
+        })
+        .catch(() => {});
+    };
+    const wait = MIN_GAP_MS - (Date.now() - lastRead.current);
 
     // Too soon after the last read: read once more when the gap ends, so an event inside the gap
     // is never lost (one pending read at most).
     if (!force && wait > 0) {
-      trailing.current ??= setTimeout(() => {
-        trailing.current = null;
-        refresh(true);
-      }, wait);
+      trailing.current ??= setTimeout(read, wait);
 
       return;
     }
 
-    if (trailing.current) {
-      clearTimeout(trailing.current);
-      trailing.current = null;
-    }
-    lastRead.current = now;
-    loadUnreadCount()
-      .then((next) => {
-        if (next) setShown(next);
-      })
-      .catch(() => {});
+    read();
   }, []);
 
   // The server already read it for this page: skip the first run.

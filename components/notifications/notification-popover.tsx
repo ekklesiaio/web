@@ -66,9 +66,18 @@ export function NotificationPopover({
   const isDesktop = useMediaQuery("(min-width: 64rem)");
 
   // The button is hidden below 1024 px; an open popover would be left anchored to nothing.
-  useEffect(() => {
-    if (!isDesktop) setIsOpen(false);
-  }, [isDesktop]);
+  if (!isDesktop && isOpen) setIsOpen(false);
+
+  // Every open or close goes through here: opening shows the loading state (unless a list is
+  // already there) and clears an old failure, before the effect below reads the list.
+  function setOpen(next: boolean) {
+    setIsOpen(next);
+
+    if (next) {
+      setStatus((current) => (current === "ready" ? current : "loading"));
+      setMarkFailed(false);
+    }
+  }
 
   // Each read takes a number; only the latest one may write, so a slow reply (from an earlier
   // open or a *Try again*) never overwrites a newer list, and closing drops any read in flight.
@@ -97,8 +106,6 @@ export function NotificationPopover({
   useEffect(() => {
     if (!isOpen) return;
 
-    setStatus((current) => (current === "ready" ? current : "loading"));
-    setMarkFailed(false);
     load();
 
     return () => {
@@ -132,7 +139,7 @@ export function NotificationPopover({
   }
 
   return (
-    <Popover.Root isOpen={isOpen} onOpenChange={setIsOpen}>
+    <Popover.Root isOpen={isOpen} onOpenChange={setOpen}>
       <button
         ref={triggerRef}
         aria-expanded={isOpen}
@@ -140,7 +147,7 @@ export function NotificationPopover({
         aria-label={label}
         className={clsx(bellButtonClass, "max-lg:hidden")}
         type="button"
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => setOpen(!isOpen)}
       >
         <BellFace unread={unread} />
       </button>
@@ -203,7 +210,7 @@ export function NotificationPopover({
                   <NotificationRow
                     item={item}
                     variant="popover"
-                    onNavigate={() => setIsOpen(false)}
+                    onNavigate={() => setOpen(false)}
                   />
                 </li>
               ))}
@@ -229,7 +236,7 @@ export function NotificationPopover({
             className="flex h-12 items-center justify-center gap-1.5 border-t border-separator text-sm font-semibold text-link hover:bg-surface-secondary"
             href="/notifications"
             prefetch={false}
-            onClick={() => setIsOpen(false)}
+            onClick={() => setOpen(false)}
           >
             {t("seeAll")}
             <ArrowRightIcon

@@ -8,7 +8,7 @@ import type { Locale } from "@/lib/locale-shared";
 
 import { Button } from "@heroui/react";
 import NextLink from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { listPrayerRequestsAction } from "@/app/(app)/_actions/prayer-actions";
@@ -62,11 +62,17 @@ export function PrayerList({
   const answeredRows = items.filter(isAnswered);
 
   // A new tab or filter arrives as a new first page.
-  useEffect(() => {
+  const [syncedPage, setSyncedPage] = useState({ initialItems, initialCursor });
+
+  if (
+    syncedPage.initialItems !== initialItems ||
+    syncedPage.initialCursor !== initialCursor
+  ) {
+    setSyncedPage({ initialItems, initialCursor });
     setItems(initialItems);
     setCursor(initialCursor);
     setError(false);
-  }, [initialItems, initialCursor]);
+  }
 
   async function more() {
     if (!cursor) return;

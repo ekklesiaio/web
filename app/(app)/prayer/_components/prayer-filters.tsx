@@ -72,11 +72,22 @@ export function PrayerFilters({
   }
 
   // Back and Forward change the URL without remounting.
-  useEffect(() => setText(q), [q]);
-  useEffect(() => {
+  const [syncedQ, setSyncedQ] = useState(q);
+  const [syncedRange, setSyncedRange] = useState({
+    from: range.from,
+    to: range.to,
+  });
+
+  if (syncedQ !== q) {
+    setSyncedQ(q);
+    setText(q);
+  }
+
+  if (syncedRange.from !== range.from || syncedRange.to !== range.to) {
+    setSyncedRange({ from: range.from, to: range.to });
     setDraft({ from: range.from, to: range.to });
     setRangeError(false);
-  }, [range.from, range.to]);
+  }
 
   // The search reaches the URL once typing pauses.
   useEffect(() => {

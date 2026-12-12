@@ -59,11 +59,22 @@ export function AddToCareDialog({
   const [failed, setFailed] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [chosen, setChosen] = useState<CareCaseRow | null>(null);
-  const [preview, setPreview] = useState<CareMovePreview | null>(null);
-  const [previewError, setPreviewError] = useState<string | null>(null);
+  // The last move note read, with the entry and care it was read for.
+  const [previewRead, setPreviewRead] = useState<{
+    key: string;
+    preview: CareMovePreview | null;
+    error: string | null;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const entryId =
     source.input.kind === "careLogEntry" ? source.input.entryId : null;
+  const previewKey =
+    entryId !== null && chosen ? `${entryId}:${chosen.id}` : null;
+  // A note read for another care is dropped at once, so it never describes the previous care
+  // while the new one loads.
+  const current = previewRead?.key === previewKey ? previewRead : null;
+  const preview = current?.preview ?? null;
+  const previewError = current?.error ?? null;
 
   useEffect(() => {
     let cancelled = false;
@@ -84,11 +95,7 @@ export function AddToCareDialog({
   }, []);
 
   useEffect(() => {
-    // The old note is dropped at once, so it never describes the previous care while the new one loads.
-    setPreview(null);
-    setPreviewError(null);
-
-    if (entryId === null || !chosen) return;
+    if (entryId === null || !chosen || previewKey === null) return;
 
     let cancelled = false;
 
@@ -96,24 +103,25 @@ export function AddToCareDialog({
       (result) => {
         if (cancelled) return;
 
-        if (result.ok) {
-          setPreview(result.value);
-          setPreviewError(null);
-        } else {
-          setPreview(null);
-          setPreviewError(
-            result.code === "has_conversation"
-              ? result.message
-              : tCare("move.failed"),
-          );
-        }
+        setPreviewRead(
+          result.ok
+            ? { key: previewKey, preview: result.value, error: null }
+            : {
+                key: previewKey,
+                preview: null,
+                error:
+                  result.code === "has_conversation"
+                    ? result.message
+                    : tCare("move.failed"),
+              },
+        );
       },
     );
 
     return () => {
       cancelled = true;
     };
-  }, [entryId, chosen, tCare]);
+  }, [entryId, chosen, previewKey, tCare]);
 
   const aboutNames = people.map((person) => firstNameOf(person.name));
   const needle = normalizeText(query);

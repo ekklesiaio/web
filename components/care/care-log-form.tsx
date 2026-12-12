@@ -514,7 +514,11 @@ function FormBody({
   const pickerInput = useRef<HTMLInputElement>(null);
   const addPeopleButton = useRef<HTMLButtonElement>(null);
   const addWithButton = useRef<HTMLButtonElement>(null);
-  const [audience, setAudience] = useState<CareLogAudience | null>(null);
+  // The last audience check, with the inputs it was made for.
+  const [audienceRead, setAudienceRead] = useState<{
+    key: string;
+    value: CareLogAudience | null;
+  } | null>(null);
 
   const canPlan =
     !complete && !editing
@@ -544,19 +548,14 @@ function FormBody({
     const text = query.trim();
 
     if (text.length < 2) {
-      // An answer still on its way for an earlier, longer query must not land now.
+      // An answer still on its way for an earlier, longer query must not land now. The list and
+      // flags were already cleared by `changeQuery`.
       searchSeq.current += 1;
-      setFound([]);
-      setSearching(false);
-      setSearchFailed(false);
 
       return;
     }
 
     const seq = ++searchSeq.current;
-
-    setSearching(true);
-
     const timer = window.setTimeout(async () => {
       const result = await searchCareLogPeopleAction(text);
 
@@ -600,7 +599,6 @@ function FormBody({
 
     let cancelled = false;
 
-    setSearching(true);
     void listCareLogParticipantOptionsAction().then((result) => {
       if (cancelled) return;
 
@@ -616,45 +614,74 @@ function FormBody({
   }, [picker, memberOptions]);
 
   // Who among the participants gains the entry by being named (rule 3).
-  useEffect(() => {
-    // Any change drops the old answer at once; the new check fills it in again.
-    setAudience(null);
+  // Without people the API answers 422; there is nothing to warn about yet.
+  // Inside a care people may be none (a note about the care as a whole), and who gains is judged
+  // against the care's audience (`careCaseId`, no visibility).
+  // An entry already in a care, edited away from the care's page, names its care in `careCaseId`;
+  // when the care isn't known there is no audience to compare with (never `visibility`: it is null).
+  const audienceInput =
+    complete ||
+    participants.length === 0 ||
+    (people.length === 0 && !inCare) ||
+    (inCare && careCaseId === null)
+      ? null
+      : {
+          people: people.map(toPersonInput),
+          ...(careCaseId !== null ? { careCaseId } : { visibility }),
+          participants: participants.map((p) => p.memberId),
+        };
+  const audienceKey = audienceInput ? JSON.stringify(audienceInput) : null;
+  // Any change of the inputs drops the old answer at once (its key no longer matches); the new
+  // check fills it in again.
+  const audience =
+    audienceRead?.key === audienceKey ? audienceRead.value : null;
 
-    // Without people the API answers 422; there is nothing to warn about yet.
-    // Inside a care people may be none (a note about the care as a whole), and who gains is judged
-    // against the care's audience (`careCaseId`, no visibility).
-    // An entry already in a care, edited away from the care's page, names its care in `careCaseId`;
-    // when the care isn't known there is no audience to compare with (never `visibility`: it is null).
-    if (
-      complete ||
-      participants.length === 0 ||
-      (people.length === 0 && !inCare) ||
-      (inCare && careCaseId === null)
-    )
-      return;
+  useEffect(() => {
+    if (audienceInput === null || audienceKey === null) return;
 
     let cancelled = false;
     const timer = window.setTimeout(async () => {
-      const result = await checkCareLogAudienceAction({
-        people: people.map(toPersonInput),
-        ...(careCaseId !== null ? { careCaseId } : { visibility }),
-        participants: participants.map((p) => p.memberId),
-      });
+      const result = await checkCareLogAudienceAction(audienceInput);
 
-      if (!cancelled) setAudience(result.ok ? result.value : null);
+      if (!cancelled) {
+        setAudienceRead({
+          key: audienceKey,
+          value: result.ok ? result.value : null,
+        });
+      }
     }, AUDIENCE_DELAY_MS);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [careCaseId, complete, inCare, participants, people, visibility]);
+  }, [audienceKey]);
+
+  // The query changes only here, so the people search state that goes with it is set here too (the
+  // effect above only starts and drops the request).
+  function changeQuery(next: string) {
+    if (next === query) return;
+
+    setQuery(next);
+
+    if (picker !== "people") return;
+
+    if (next.trim().length < 2) {
+      setFound([]);
+      setSearching(false);
+      setSearchFailed(false);
+    } else {
+      setSearching(true);
+    }
+  }
 
   function openPicker(which: "people" | "with") {
     setPicker(which);
     setQuery("");
     setFound([]);
     setSearchFailed(false);
+    // The members are read when this picker first opens (or again after a failure).
+    setSearching(which === "with" && memberOptions === null);
   }
 
   function closePicker() {
@@ -1268,7 +1295,7 @@ function FormBody({
                   status={pickerStatus}
                   onClose={closePicker}
                   onPick={pick}
-                  onQueryChange={setQuery}
+                  onQueryChange={changeQuery}
                 />
               )}
               <FieldError id="cl-people-error" message={errors.people} />
@@ -1354,7 +1381,7 @@ function FormBody({
                   status={pickerStatus}
                   onClose={closePicker}
                   onPick={pick}
-                  onQueryChange={setQuery}
+                  onQueryChange={changeQuery}
                 />
               )}
               {participants
