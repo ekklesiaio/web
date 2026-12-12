@@ -140,17 +140,17 @@ export function NotificationPopover({
 
   return (
     <Popover.Root isOpen={isOpen} onOpenChange={setOpen}>
-      <button
+      {/* A real <button> made pressable by the popover's own trigger: it carries aria-expanded,
+          aria-haspopup and the press handler, and toggles the controlled state above. */}
+      <Popover.Trigger<"button">
         ref={triggerRef}
-        aria-expanded={isOpen}
-        aria-haspopup="dialog"
         aria-label={label}
         className={clsx(bellButtonClass, "max-lg:hidden")}
-        type="button"
-        onClick={() => setOpen(!isOpen)}
+        render={(props) => <button {...props} type="button" />}
+        role={undefined}
       >
         <BellFace unread={unread} />
-      </button>
+      </Popover.Trigger>
       <Popover.Content
         className="w-[400px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-card border border-overlay-border bg-surface shadow-overlay-menu"
         offset={8}
