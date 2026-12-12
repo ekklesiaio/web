@@ -2,7 +2,7 @@
 
 ## Commands
 
-Use pnpm 12.3.4, pinned in `package.json` (`devEngines` + `packageManager`). Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEngines`.
+Use pnpm 12.29.0, pinned in `package.json` (`devEngines` + `packageManager`). Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEngines`.
 
 ```bash
 pnpm install

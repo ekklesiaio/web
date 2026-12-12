@@ -2,11 +2,11 @@
 
 # Pinned exactly (Node and Alpine), as in auth-server: the same commit always builds the same
 # image, and version bumps arrive as their own commits.
-ARG NODE_VERSION=24.21.0
-ARG ALPINE_VERSION=3.24
+ARG NODE_VERSION=24.24.0
+ARG ALPINE_VERSION=3.25
 # Must match devEngines/packageManager in package.json. If they drift, pnpm's onFail: "download"
 # would fetch a different pnpm in the middle of the build.
-ARG PNPM_VERSION=12.3.4
+ARG PNPM_VERSION=12.29.0
 
 ################################################################################
 # Alpine (musl): ~60 MB smaller than trixie-slim. The only native runtime module is sharp (used by

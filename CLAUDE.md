@@ -55,7 +55,7 @@ change to colors, fonts, radii, shadows or the theme, read "Design tokens" below
 
 ## Commands
 
-Package manager is **pnpm 12.3.4**, pinned in `package.json` (`devEngines` + `packageManager`).
+Package manager is **pnpm 12.29.0**, pinned in `package.json` (`devEngines` + `packageManager`).
 Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEngines`.
 
 - `pnpm install` — install dependencies
