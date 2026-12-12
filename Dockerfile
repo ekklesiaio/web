@@ -59,9 +59,12 @@ COPY --from=build /usr/src/app/.next/standalone ./
 COPY --from=build /usr/src/app/.next/static ./.next/static
 COPY --from=build /usr/src/app/public ./public
 
-# Code stays root-owned, so the app can't modify it. Only Next's cache directory is writable:
-# /_next/image writes optimized images there.
-RUN mkdir .next/cache && chown node:node .next/cache
+# Code stays root-owned, so the app can't modify it. Only Next's two cache directories are
+# writable: /_next/image writes optimized images to .next/cache, and since Next 16.5 prerendered
+# routes (/manifest.webmanifest, /icon.svg) update .next/server/route-cache. The rest of
+# .next/server is compiled code and stays read-only.
+RUN mkdir -p .next/cache .next/server/route-cache \
+    && chown node:node .next/cache .next/server/route-cache
 
 USER node
 
