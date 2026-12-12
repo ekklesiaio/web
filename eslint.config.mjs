@@ -93,14 +93,6 @@ export default defineConfig([globalIgnores([
         "react/jsx-uses-react": "off",
         "react/react-in-jsx-scope": "off",
         "react-hooks/exhaustive-deps": "off",
-        // eslint-plugin-react-hooks 7 added React Compiler rules to "recommended".
-        // The app doesn't use the compiler and these flag ~30 existing patterns, so they
-        // stay off until someone reviews them; rules-of-hooks is unchanged.
-        "react-hooks/set-state-in-effect": "off",
-        "react-hooks/immutability": "off",
-        "react-hooks/preserve-manual-memoization": "off",
-        "react-hooks/refs": "off",
-        "react-hooks/static-components": "off",
         "jsx-a11y/click-events-have-key-events": "warn",
         "jsx-a11y/interactive-supports-focus": "warn",
         "prettier/prettier": "warn",
