@@ -519,6 +519,7 @@ export function CareCalendar({
                               "flex min-h-[26px] w-full items-center gap-[5px] overflow-hidden rounded-[7px] border px-1 py-[3px] text-left text-[11.5px] font-semibold md:px-[7px] md:text-[12.5px]",
                               CHIP_LOOK[lookOf(entry)],
                             )}
+                            title={chipAria(entry)}
                             type="button"
                             onClick={() => setPanelId(entry.id)}
                           >
