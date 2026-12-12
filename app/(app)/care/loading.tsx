@@ -1,0 +1,12 @@
+import PageHeaderSkeleton from "@/components/skeleton/page-header-skeleton";
+import TabbedListSkeleton from "@/components/skeleton/tabbed-list-skeleton";
+
+// The header, the tabs and a few rows until the page renders (instead of the shell's logo loader).
+export default function Loading() {
+  return (
+    <>
+      <PageHeaderSkeleton />
+      <TabbedListSkeleton />
+    </>
+  );
+}
