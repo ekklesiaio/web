@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
-import { ChurchUsers } from "./_components/church-users";
 import { InviteSomeone } from "./_components/invite-someone";
-import { type ChurchPerson, type OpenInvitation } from "./_lib/church-users";
+import { UsersBody } from "./_components/users-body";
 
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
+import TableSkeleton from "@/components/skeleton/table-skeleton";
 import { usersBreadcrumb } from "@/config/breadcrumbs";
 import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
 import { can } from "@/lib/auth/permissions";
-import { rolesOf } from "@/lib/auth/roles";
-import {
-  getBanStates,
-  getChurchPeople,
-  getOpenInvitations,
-} from "@/lib/church-people";
 import { getChurchContext } from "@/lib/workspace";
 
 // The church's people (multi-tenancy rule 13): needs `member: update`; the invitations need
@@ -36,28 +31,6 @@ export default async function UsersPage() {
     getTranslations("Nav"),
   ]);
   const canInvite = can(permissions, { invitation: ["create"] });
-  const [people, invitations, bans] = await Promise.all([
-    getChurchPeople(),
-    canInvite ? getOpenInvitations() : null,
-    getBanStates(),
-  ]);
-  const rows: ChurchPerson[] = people.map((person) => ({
-    memberId: person.id,
-    userId: person.userId,
-    name: person.user.name,
-    email: person.user.email,
-    roles: rolesOf(person.role),
-    joinedAt: person.createdAt,
-    banned: bans ? (bans.get(person.userId)?.banned ?? false) : null,
-  }));
-  const open: OpenInvitation[] | null = invitations
-    ? invitations.map((invitation) => ({
-        id: invitation.id,
-        email: invitation.email,
-        roles: rolesOf(invitation.role),
-        sentAt: invitation.createdAt,
-      }))
-    : null;
 
   return (
     <>
@@ -67,7 +40,9 @@ export default async function UsersPage() {
         description={t("description", { church: church.name })}
         title={tNav("users")}
       />
-      <ChurchUsers invitations={open} people={rows} />
+      <Suspense fallback={<TableSkeleton columns={4} rows={6} />}>
+        <UsersBody canInvite={canInvite} />
+      </Suspense>
     </>
   );
 }

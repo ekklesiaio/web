@@ -2,6 +2,8 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 
+import { LinkPending } from "@/components/link-pending";
+
 // Profile · Timeline under a person's header (rule 19). Two links, each its own route, so Back
 // works and the tab can be shared; the current one carries `aria-current` and a gold underline
 // (decorative: the word itself is in the heading color).
@@ -30,7 +32,7 @@ export function PersonTabs({
             <NextLink
               aria-current={current === tab.key ? "page" : undefined}
               className={clsx(
-                "-mb-px inline-flex h-11 items-center border-b-[3px] text-[15px] font-semibold",
+                "relative -mb-px inline-flex h-11 items-center border-b-[3px] text-[15px] font-semibold",
                 current === tab.key
                   ? "border-gold-500 text-heading"
                   : "border-transparent text-muted hover:text-heading",
@@ -38,6 +40,7 @@ export function PersonTabs({
               href={tab.href}
             >
               {t(tab.key)}
+              <LinkPending />
             </NextLink>
           </li>
         ))}
