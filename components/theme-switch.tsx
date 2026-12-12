@@ -1,11 +1,13 @@
 "use client";
 
-import { ComponentProps, FC, Key, useEffect, useState } from "react";
+import { ComponentProps, FC, Key } from "react";
 import { useTheme } from "next-themes";
 import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+
+import { useMounted } from "@/lib/use-mounted";
 
 export interface ThemeSwitchProps {
   className?: string;
@@ -68,12 +70,8 @@ const segmentButton = clsx(
 
 export const ThemeSwitch: FC<ThemeSwitchProps> = ({ className }) => {
   const t = useTranslations("ThemeSwitch");
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useMounted();
   const { theme, setTheme } = useTheme();
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   // Same footprint as the real control (3 × 34px + gaps + padding + border),
   // so the topbar doesn't shift when it mounts.

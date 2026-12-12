@@ -10,7 +10,7 @@ import type {
 import { Disclosure } from "@heroui/react";
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import {
@@ -42,8 +42,17 @@ const iconRegistry: Record<NavIconName, HeroIcon> = {
   access: ShieldCheckIcon,
 };
 
-const resolveIcon = (icon: NavItem["icon"]) =>
-  typeof icon === "string" ? iconRegistry[icon] : icon;
+const NavIcon = ({
+  icon,
+  active,
+}: {
+  icon: NavItem["icon"];
+  active: boolean;
+}) => {
+  const Icon = typeof icon === "string" ? iconRegistry[icon] : icon;
+
+  return <Icon className={iconClass(active)} strokeWidth={1.6} />;
+};
 
 // My profile lives under /users but isn't the Users list: it highlights nothing.
 const MY_PROFILE_PATH = "/users/me";
@@ -118,7 +127,6 @@ const LeafLink = ({
   const t = useTranslations("Nav");
   const tConv = useTranslations("Conversations");
   const tCare = useTranslations("Care");
-  const Icon = resolveIcon(item.icon);
 
   return (
     <NextLink
@@ -131,7 +139,7 @@ const LeafLink = ({
       prefetch={prefetchFor(item.href!)}
       onClick={onNavigate}
     >
-      <Icon className={iconClass(active)} strokeWidth={1.6} />
+      <NavIcon active={active} icon={item.icon} />
       <span className="flex-1">{t(item.labelKey)}</span>
       {badge > 0 && (
         <span
@@ -169,7 +177,6 @@ const CollapsibleItem = ({
   onNavigate: () => void;
 }) => {
   const t = useTranslations("Nav");
-  const Icon = resolveIcon(item.icon);
   const children = item.items ?? [];
   // The child with the longest matching href wins, so `/groups/6` marks List
   // while `/groups/reports` still marks Reports (not both).
@@ -180,10 +187,14 @@ const CollapsibleItem = ({
   const [expanded, setExpanded] = useState(hasActiveChild);
 
   // Opens when navigation lands inside the group; never force-closes it, so a
-  // group the user opened by hand stays open.
-  useEffect(() => {
+  // group the user opened by hand stays open. Adjusted during render (not in an
+  // effect) when `hasActiveChild` changes.
+  const [seenActiveChild, setSeenActiveChild] = useState(hasActiveChild);
+
+  if (seenActiveChild !== hasActiveChild) {
+    setSeenActiveChild(hasActiveChild);
     if (hasActiveChild) setExpanded(true);
-  }, [hasActiveChild]);
+  }
 
   return (
     <Disclosure isExpanded={expanded} onExpandedChange={setExpanded}>
@@ -192,7 +203,7 @@ const CollapsibleItem = ({
         // gold, and the active child carries the highlight.
         className={clsx(rowBase, rowRest, "w-full")}
       >
-        <Icon className={iconClass(hasActiveChild)} strokeWidth={1.6} />
+        <NavIcon active={hasActiveChild} icon={item.icon} />
         <span className="flex-1 text-left">{t(item.labelKey)}</span>
         <Disclosure.Indicator className="size-3.5 text-muted-on-dark" />
       </Disclosure.Trigger>

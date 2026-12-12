@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import { useLocale } from "next-intl";
 
 import { formatLocalLongDate } from "@/lib/format-date";
+import { useMounted } from "@/lib/use-mounted";
 
 // Both pieces read the browser's clock, locale and time zone, so they fill in
 // after mount (like LocalFormattedDate) to avoid a hydration mismatch.
 function useNowAfterMount(): Date | null {
-  const [now, setNow] = useState<Date | null>(null);
+  const mounted = useMounted();
+  // Read once, when the page first renders in the browser.
+  const [clientNow] = useState(() => new Date());
 
-  useEffect(() => {
-    setNow(new Date());
-  }, []);
-
-  return now;
+  return mounted ? clientNow : null;
 }
 
 export type Salutations = {

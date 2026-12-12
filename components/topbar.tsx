@@ -10,6 +10,7 @@ import {
   useOptimistic,
   useRef,
   useState,
+  useSyncExternalStore,
   useTransition,
 } from "react";
 import { Dropdown, Header, Kbd, useMediaQuery } from "@heroui/react";
@@ -92,19 +93,22 @@ const { base: item, icon: itemIcon } = menuItem();
  * corrects itself after mount.
  */
 function useIsMac() {
-  const [isMac, setIsMac] = useState(false);
+  return useSyncExternalStore(
+    subscribeNever,
+    () => {
+      const nav = navigator as Navigator & {
+        userAgentData?: { platform?: string };
+      };
+      const platform = nav.userAgentData?.platform ?? nav.platform;
 
-  useEffect(() => {
-    const nav = navigator as Navigator & {
-      userAgentData?: { platform?: string };
-    };
-    const platform = nav.userAgentData?.platform ?? nav.platform;
-
-    setIsMac(/mac/i.test(platform));
-  }, []);
-
-  return isMac;
+      return /mac/i.test(platform);
+    },
+    () => false,
+  );
 }
+
+// The platform never changes, so there is nothing to subscribe to.
+const subscribeNever = () => () => {};
 
 export const Topbar = ({
   context,

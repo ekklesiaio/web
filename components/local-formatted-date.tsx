@@ -2,8 +2,10 @@
 
 import type { Locale } from "@/lib/locale-shared";
 
-import { FC, useEffect, useState } from "react";
+import { FC } from "react";
 import { useLocale } from "next-intl";
+
+import { useMounted } from "@/lib/use-mounted";
 
 export interface LocalFormattedDateProps {
   value: string;
@@ -19,11 +21,8 @@ export const LocalFormattedDate: FC<LocalFormattedDateProps> = ({
   minWidthClass,
 }) => {
   const locale = useLocale();
-  const [formatted, setFormatted] = useState<string | null>(null);
-
-  useEffect(() => {
-    setFormatted(format(value, locale));
-  }, [value, format, locale]);
+  const mounted = useMounted();
+  const formatted = mounted ? format(value, locale) : null;
 
   if (!value) return <>—</>;
 

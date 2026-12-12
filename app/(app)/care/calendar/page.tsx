@@ -80,23 +80,25 @@ export default async function CareCalendarPage({
       ? query.groupId
       : null;
   // The group the list is really filtered by: null again when the API refused it.
-  let shownGroup = knownGroup;
-  const entries = await listCareLogEntries({
+  const { entries, shownGroup } = await listCareLogEntries({
     ...params,
     groupId: knownGroup ?? undefined,
-  }).catch((error: unknown) => {
-    if (
-      knownGroup !== null &&
-      error instanceof ApiError &&
-      error.status === 404
-    ) {
-      shownGroup = null;
+  })
+    .then((entries) => ({ entries, shownGroup: knownGroup }))
+    .catch(async (error: unknown) => {
+      if (
+        knownGroup !== null &&
+        error instanceof ApiError &&
+        error.status === 404
+      ) {
+        return {
+          entries: await listCareLogEntries(params),
+          shownGroup: null,
+        };
+      }
 
-      return listCareLogEntries(params);
-    }
-
-    throw error;
-  });
+      throw error;
+    });
 
   return (
     <>
