@@ -1008,7 +1008,9 @@ export function ReportFlow({
     ? t("editTitle")
     : step === "review"
       ? t("reviewTitle")
-      : t("newTitle");
+      : existing
+        ? t("continueTitle")
+        : t("newTitle");
   // The quick list has no number, and neither has saving a no meeting from step 1 or a saved list.
   const numbered =
     step === "quick" ||

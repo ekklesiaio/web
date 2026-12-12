@@ -1559,7 +1559,7 @@
     "personalTitle": "Dirección, cumpleaños y sexo",
     "name": "Nombre completo",
     "email": "Correo",
-    "emailHelp": "Opcional. Cada miembro necesita el suyo.",
+    "emailHelp": "Opcional. No se puede repetir entre miembros.",
     "emailLinkedNote": "Este miembro está vinculado a un usuario, así que solo un administrador o anciano puede cambiar su correo.",
     "phone": "Teléfono",
     "phoneHelp": "Opcional. Elige el país y escribe el número.",

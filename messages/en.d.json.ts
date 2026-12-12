@@ -1562,7 +1562,7 @@ declare const messages: {
     "personalTitle": "Address, birthday and sex",
     "name": "Full name",
     "email": "Email",
-    "emailHelp": "Optional. Each member needs their own.",
+    "emailHelp": "Optional. Can't be shared with another member.",
     "emailLinkedNote": "This member is linked to a user, so only an admin or elder can change their email.",
     "phone": "Phone",
     "phoneHelp": "Optional. Pick the country, then type the number.",
