@@ -83,7 +83,7 @@ function PeopleTable({
       variant="secondary"
     >
       <Table.ScrollContainer>
-        <Table.Content aria-label={t("tableLabel")} className="min-w-[720px]">
+        <Table.Content aria-label={t("tableLabel")} className="min-w-[560px]">
           <Table.Header>
             <Table.Column isRowHeader className={column()}>
               {t("person")}

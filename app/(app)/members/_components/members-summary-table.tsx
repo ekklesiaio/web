@@ -51,7 +51,7 @@ export default function MembersSummaryTable({
         <Table.Content
           aria-label={t("tableLabel")}
           className={
-            accounts || tab === "inactive" ? "min-w-[720px]" : "min-w-[760px]"
+            accounts || tab === "inactive" ? "min-w-[620px]" : "min-w-[640px]"
           }
         >
           <Table.Header>
@@ -69,7 +69,11 @@ export default function MembersSummaryTable({
               </Table.Column>
             )}
             <Table.Column className={column()}>{t("columnEmail")}</Table.Column>
-            <Table.Column className={column()}>{t("columnPhone")}</Table.Column>
+            {/* Phone steps aside between 1024 and 1280 px, where the sidebar leaves the table too
+                narrow to keep the Open link in view. */}
+            <Table.Column className={column({ className: "lg:max-xl:hidden" })}>
+              {t("columnPhone")}
+            </Table.Column>
             <Table.Column className={column()}>
               <span className="sr-only">{t("columnActions")}</span>
             </Table.Column>
@@ -122,11 +126,13 @@ export default function MembersSummaryTable({
                       />
                     </Table.Cell>
                   )}
-                  <Table.Cell className={cell()}>
+                  <Table.Cell className={cell({ className: "break-all" })}>
                     {member.email ?? notProvided}
                   </Table.Cell>
                   <Table.Cell
-                    className={cell({ className: "whitespace-nowrap" })}
+                    className={cell({
+                      className: "whitespace-nowrap lg:max-xl:hidden",
+                    })}
                   >
                     {member.phone ?? notProvided}
                   </Table.Cell>

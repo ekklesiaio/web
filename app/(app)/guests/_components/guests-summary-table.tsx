@@ -50,12 +50,16 @@ export default function GuestsSummaryTable({
       variant="secondary"
     >
       <Table.ScrollContainer>
-        <Table.Content aria-label={t("tableLabel")} className="min-w-[860px]">
+        <Table.Content aria-label={t("tableLabel")} className="min-w-[680px]">
           <Table.Header>
             <Table.Column isRowHeader className={column()}>
               {t("columnGuest")}
             </Table.Column>
-            <Table.Column className={column()}>{t("columnPhone")}</Table.Column>
+            {/* Phone steps aside between 1024 and 1280 px, where the sidebar leaves the table too
+                narrow to keep the Open link in view. */}
+            <Table.Column className={column({ className: "lg:max-xl:hidden" })}>
+              {t("columnPhone")}
+            </Table.Column>
             <Table.Column className={column()}>
               {tab === "inactive" ? t("colLeft") : t("columnGroup")}
             </Table.Column>
@@ -98,7 +102,9 @@ export default function GuestsSummaryTable({
                     />
                   </Table.Cell>
                   <Table.Cell
-                    className={cell({ className: "whitespace-nowrap" })}
+                    className={cell({
+                      className: "whitespace-nowrap lg:max-xl:hidden",
+                    })}
                   >
                     {guest.phone ?? notProvided}
                   </Table.Cell>
