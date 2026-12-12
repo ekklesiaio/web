@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -8,6 +10,12 @@ import { ResendVerificationButton } from "../_components/resend-verification-but
 import { VerifyEmailButton } from "./_components/verify-email-button";
 
 import { textLink } from "@/components/primitives";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("VerifyEmailPage");
+
+  return { title: t("title") };
+}
 
 // Landing page for the verification email link (built in auth-server's
 // sendVerificationEmail). Loading it changes nothing: the token is only used

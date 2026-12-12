@@ -5,6 +5,15 @@ declare const messages: {
   "Metadata": {
     "description": "Manage staff, groups, and reports efficiently."
   },
+  "PageTitles": {
+    "member": "Member",
+    "memberTimeline": "Member timeline",
+    "group": "Group",
+    "guest": "Guest",
+    "guestTimeline": "Guest timeline",
+    "report": "Report",
+    "user": "User"
+  },
   "Nav": {
     "dashboard": "Dashboard",
     "dashboardForYou": "For you",
@@ -581,6 +590,7 @@ declare const messages: {
   },
   "ReportForm": {
     "newTitle": "New report",
+    "continueTitle": "Continue report",
     "stepMeeting": "Meeting",
     "stepPeople": "People",
     "stepGroup": "The group",

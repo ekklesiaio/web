@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { ChurchUsers } from "./_components/church-users";
@@ -18,6 +20,12 @@ import { getChurchContext } from "@/lib/workspace";
 
 // The church's people (multi-tenancy rule 13): needs `member: update`; the invitations need
 // `invitation: create`, otherwise that section and the invite button are left out.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Nav");
+
+  return { title: t("users") };
+}
+
 export default async function UsersPage() {
   await requirePermission({ member: ["update"] });
 

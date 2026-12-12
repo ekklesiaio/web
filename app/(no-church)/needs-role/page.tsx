@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { BuildingOffice2Icon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -12,6 +14,12 @@ import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
 import { EkklesiaioLogo } from "@/components/brand/ekklesiaio-logo";
 import { InitialsAvatar } from "@/components/initials-avatar";
 import { card, title } from "@/components/primitives";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("NeedsRolePage");
+
+  return { title: t("title") };
+}
 
 // The no-church page (multi-tenancy rule 11): a signed-in user who holds a role in no church sees
 // this and nothing else, a bar with the brand and their account, and one card. It lives outside

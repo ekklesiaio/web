@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { GuestStatusFilter } from "@/api/guests-api/types";
 
 import { Suspense } from "react";
@@ -13,6 +14,12 @@ import { guestsBreadcrumb } from "@/config/breadcrumbs";
 import { hasPermission } from "@/lib/auth/get-permissions";
 
 const STATUSES: readonly GuestStatusFilter[] = ["active", "inactive", "all"];
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("GuestsPage");
+
+  return { title: t("title") };
+}
 
 export default async function GuestsPage({
   searchParams,

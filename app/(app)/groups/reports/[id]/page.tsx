@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { CareLinkedItem } from "@/api/care-cases-api/types";
 import type { CareLogEntry } from "@/api/care-log-api/types";
 import type { ReportConversations } from "@/api/conversations-api/types";
@@ -66,6 +67,12 @@ import {
   REPORT_SECTION_KEYS,
   reportSectionItems,
 } from "@/lib/report-sections";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+
+  return { title: t("report") };
+}
 
 export default async function ReportDetailPage({
   params,

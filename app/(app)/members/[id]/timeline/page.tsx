@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { ApiError } from "@/api/api-client";
 import { getMe, getMemberTimeline } from "@/api/members-api/client";
@@ -14,6 +17,12 @@ import { parseTimelineQuery, toTimelineParams } from "@/lib/timeline-range";
 
 // The Timeline tab (rule 19): same access as the Profile, same header. A 404 from the timeline
 // call is the page's own 404.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+
+  return { title: t("memberTimeline") };
+}
+
 export default async function MemberTimelinePage({
   params,
   searchParams,

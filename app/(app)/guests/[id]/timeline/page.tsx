@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { ApiError } from "@/api/api-client";
 import { getGuestTimeline } from "@/api/guests-api/client";
@@ -19,6 +22,12 @@ import {
 import { parseTimelineQuery, toTimelineParams } from "@/lib/timeline-range";
 
 // The Timeline tab of a guest (rule 19): same access and header as the Profile.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+
+  return { title: t("guestTimeline") };
+}
+
 export default async function GuestTimelinePage({
   params,
   searchParams,

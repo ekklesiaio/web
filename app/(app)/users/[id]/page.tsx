@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { UserAccountCard } from "./_components/user-account-card";
@@ -6,6 +8,12 @@ import { UserMemberCard } from "./_components/user-member-card";
 import { loadUser } from "@/app/(app)/users/_lib/load-user";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { usersBreadcrumb } from "@/config/breadcrumbs";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+
+  return { title: t("user") };
+}
 
 export default async function UserDetailPage({
   params,

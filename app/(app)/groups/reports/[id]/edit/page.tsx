@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Me } from "@/api/members-api/types";
 import type { ReportDetail } from "@/api/small-groups-api/types";
 import type { ResumeInfo } from "../../_components/resume-card";
@@ -97,6 +98,29 @@ async function resumeInfo(report: ReportDetail, me: Me): Promise<ResumeInfo> {
     startedTime: formatChurchTime(timeZone, report.startedAt, locale),
     savedTime: formatChurchTime(timeZone, savedAt, locale),
     others: [...others.values()].map(firstNameOf),
+  };
+}
+
+// A draft is "Continue report", a submitted one "Edit report". The report comes through the
+// cached `loadReport`, so this adds no request; the permission check runs first like the page's.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  await requirePermission({
+    smallGroups: ["view"],
+    smallGroupReports: ["view", "update"],
+  });
+
+  const [{ id }, t] = await Promise.all([
+    params,
+    getTranslations("ReportForm"),
+  ]);
+  const report = await loadReport(id);
+
+  return {
+    title: report.status === "draft" ? t("continueTitle") : t("editTitle"),
   };
 }
 

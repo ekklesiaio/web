@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { GuestForm } from "../_components/guest-form";
@@ -8,6 +10,12 @@ import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { guestsBreadcrumb } from "@/config/breadcrumbs";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 import { hasPermission } from "@/lib/auth/get-permissions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("GuestFormPage");
+
+  return { title: t("newTitle") };
+}
 
 export default async function NewGuestPage() {
   await requireGuests({ guests: ["create", "all"] });

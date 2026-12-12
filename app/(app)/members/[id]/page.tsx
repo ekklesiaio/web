@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { MemberAccountCard } from "./_components/member-account-card";
@@ -25,6 +27,12 @@ import {
   openGroupsOf,
   timelineViewer,
 } from "@/lib/auth/permissions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+
+  return { title: t("member") };
+}
 
 export default async function MemberDetailPage({
   params,

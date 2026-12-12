@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -6,6 +8,12 @@ import { authFooterLine, authStack } from "../_components/auth-styles";
 import { ResendVerificationButton } from "../_components/resend-verification-button";
 
 import { textLink } from "@/components/primitives";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("NeedsVerificationPage");
+
+  return { title: t("title") };
+}
 
 export default async function NeedsVerificationPage({
   searchParams,

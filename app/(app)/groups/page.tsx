@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
@@ -10,6 +12,12 @@ import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { groupsBreadcrumb } from "@/config/breadcrumbs";
 import { hasPermission } from "@/lib/auth/get-permissions";
 import { getCurrentSmallGroupAccess } from "@/lib/auth/small-group-access";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Nav");
+
+  return { title: t("groups") };
+}
 
 export default async function GroupsPage() {
   const access = await getCurrentSmallGroupAccess();

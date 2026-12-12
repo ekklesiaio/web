@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
+
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 
 import { ReportFlow } from "../_components/report-flow";
 import {
@@ -17,6 +20,12 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("ReportForm");
+
+  return { title: t("newTitle") };
 }
 
 export default async function NewReportPage({

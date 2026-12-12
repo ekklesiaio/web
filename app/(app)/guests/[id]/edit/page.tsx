@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { GuestForm } from "../../_components/guest-form";
@@ -10,6 +12,12 @@ import { groupsBreadcrumb, guestsBreadcrumb } from "@/config/breadcrumbs";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 import { getPermissions } from "@/lib/auth/get-permissions";
 import { can, getSmallGroupAccess } from "@/lib/auth/permissions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("GuestFormPage");
+
+  return { title: t("editTitle") };
+}
 
 export default async function EditGuestPage({
   params,

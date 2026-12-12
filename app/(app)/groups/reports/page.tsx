@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
@@ -16,6 +18,12 @@ import {
 } from "@/config/breadcrumbs";
 import { getPermissions } from "@/lib/auth/get-permissions";
 import { reportAccess } from "@/lib/auth/permissions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Nav");
+
+  return { title: t("groupsReports") };
+}
 
 export default async function ReportsPage({
   searchParams,

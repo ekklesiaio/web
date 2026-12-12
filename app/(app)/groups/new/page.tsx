@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { GroupForm } from "../_components/group-form";
@@ -6,6 +8,12 @@ import { getFeatures } from "@/api/members-api/client";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { groupsBreadcrumb } from "@/config/breadcrumbs";
 import { requirePermission } from "@/lib/auth/get-permissions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("GroupFormPage");
+
+  return { title: t("newTitle") };
+}
 
 export default async function NewGroupPage() {
   await requirePermission({ smallGroups: ["create"] });

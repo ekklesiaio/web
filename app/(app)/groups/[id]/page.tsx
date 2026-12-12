@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { Permissions } from "@/lib/auth/permissions";
 
 import { notFound } from "next/navigation";
@@ -72,6 +73,12 @@ async function loadWatch(
         inApp: unread.ok && unread.value.enabled,
       }
     : null;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageTitles");
+
+  return { title: t("group") };
 }
 
 export default async function GroupDetailPage({

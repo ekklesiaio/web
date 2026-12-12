@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+
 import { getTranslations } from "next-intl/server";
 
 import { SignInForm } from "./_components/sign-in-form";
 
 import { safeReturnPath } from "@/lib/return-path";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("SignInForm");
+
+  return { title: t("title") };
+}
 
 export default async function SignInPage({
   searchParams,

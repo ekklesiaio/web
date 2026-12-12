@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -7,6 +9,12 @@ import { loadGroup } from "@/app/(app)/groups/_lib/load-group";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { groupsBreadcrumb } from "@/config/breadcrumbs";
 import { requirePermission } from "@/lib/auth/get-permissions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("GroupFormPage");
+
+  return { title: t("editTitle") };
+}
 
 export default async function EditGroupPage({
   params,

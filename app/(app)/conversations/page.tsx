@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ConversationInboxTab } from "@/api/conversations-api/types";
 
 import { notFound } from "next/navigation";
@@ -27,6 +28,12 @@ const TABS: readonly ConversationInboxTab[] = [
 
 function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Conversations");
+
+  return { title: t("title") };
 }
 
 export default async function ConversationsPage({

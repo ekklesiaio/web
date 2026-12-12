@@ -2,6 +2,15 @@
   "Metadata": {
     "description": "Gestiona personal, grupos y reportes de forma eficiente."
   },
+  "PageTitles": {
+    "member": "Miembro",
+    "memberTimeline": "Historial del miembro",
+    "group": "Grupo",
+    "guest": "Invitado",
+    "guestTimeline": "Historial del invitado",
+    "report": "Reporte",
+    "user": "Usuario"
+  },
   "Nav": {
     "dashboard": "Panel",
     "dashboardForYou": "Para ti",
@@ -578,6 +587,7 @@
   },
   "ReportForm": {
     "newTitle": "Nuevo reporte",
+    "continueTitle": "Continuar reporte",
     "stepMeeting": "Reunión",
     "stepPeople": "Personas",
     "stepGroup": "El grupo",
