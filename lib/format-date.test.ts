@@ -63,4 +63,11 @@ describe("format-date", () => {
       /^mié,? 7 oct,? 20:30$/,
     );
   });
+
+  it("returns an empty string for an empty or invalid moment", () => {
+    expect(formatZonedDateTime("", "en", "UTC")).toBe("");
+    expect(formatZonedDateTime("not a date", "es", "UTC")).toBe("");
+    expect(formatZonedDay("", "es", "America/Costa_Rica")).toBe("");
+    expect(formatZonedDay("2026-13-45T99:00:00Z", "en", "UTC")).toBe("");
+  });
 });

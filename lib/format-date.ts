@@ -256,14 +256,14 @@ export function formatZonedDateTime(
   locale: Locale,
   timeZone: string,
 ): string {
-  return new Intl.DateTimeFormat(locale, {
+  return formatLocal(iso, locale, {
     weekday: "short",
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
     timeZone,
-  }).format(new Date(iso));
+  });
 }
 
 // "Oct 8" ("8 oct") for a moment, with the calendar day taken in an explicit time zone.
@@ -272,9 +272,5 @@ export function formatZonedDay(
   locale: Locale,
   timeZone: string,
 ): string {
-  return new Intl.DateTimeFormat(locale, {
-    month: "short",
-    day: "numeric",
-    timeZone,
-  }).format(new Date(iso));
+  return formatLocal(iso, locale, { month: "short", day: "numeric", timeZone });
 }
