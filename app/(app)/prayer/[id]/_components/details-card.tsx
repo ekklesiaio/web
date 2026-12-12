@@ -85,7 +85,7 @@ export function DetailsCard({
             {canChange && (
               <dd>
                 <button
-                  className="text-[13.5px] font-semibold text-heading underline underline-offset-[3px]"
+                  className="text-[13.5px] font-semibold text-heading underline underline-offset-[3px] max-md:-my-3 max-md:py-3"
                   type="button"
                   onClick={() => setDialog("visibility")}
                 >
@@ -100,7 +100,7 @@ export function DetailsCard({
             {canChange && (
               <dd>
                 <button
-                  className="text-[13.5px] font-semibold text-heading underline underline-offset-[3px]"
+                  className="text-[13.5px] font-semibold text-heading underline underline-offset-[3px] max-md:-my-3 max-md:py-3"
                   type="button"
                   onClick={() => setDialog("others")}
                 >

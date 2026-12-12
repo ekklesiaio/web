@@ -67,7 +67,7 @@ function GroupFilter({
       <Label className="text-[13px] font-semibold text-heading">
         {t("group")}
       </Label>
-      <Select.Trigger className="h-10 min-h-10 items-center rounded-control py-0">
+      <Select.Trigger className="h-10 min-h-10 items-center rounded-control py-0 max-md:h-11 max-md:min-h-11">
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>

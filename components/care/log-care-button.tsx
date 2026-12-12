@@ -175,7 +175,7 @@ export function LogCareButton({
           ref={trigger}
           aria-label={ariaLabel}
           className={clsx(
-            "inline-flex min-h-8 items-center text-[13.5px] font-semibold text-heading underline decoration-gold-500 underline-offset-4",
+            "inline-flex min-h-8 items-center max-md:min-h-11 text-[13.5px] font-semibold text-heading underline decoration-gold-500 underline-offset-4",
             className,
           )}
           type="button"
@@ -190,7 +190,7 @@ export function LogCareButton({
           className={clsx(
             "font-semibold",
             variant === "primary" && "h-11 gap-2 px-4 text-[14.5px]",
-            variant === "record" && "h-9 px-3.5 text-[13.5px]",
+            variant === "record" && "h-9 px-3.5 text-[13.5px] max-md:h-11",
             className,
           )}
           variant={variant === "outline" ? "outline" : "primary"}

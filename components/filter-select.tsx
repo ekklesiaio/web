@@ -24,7 +24,7 @@ export function FilterSelect<TKey extends string>({
         if (key !== null) onChange(String(key) as TKey);
       }}
     >
-      <Select.Trigger className="h-10 min-h-10 items-center rounded-control py-0">
+      <Select.Trigger className="h-10 min-h-10 items-center rounded-control py-0 max-md:h-11 max-md:min-h-11">
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>

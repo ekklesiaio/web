@@ -19,6 +19,8 @@ const crumbClasses = [
   "[&_[data-slot=link]]:text-[13.5px] [&_[data-slot=link]]:font-normal [&_[data-slot=link]]:text-muted",
   "[&_[data-slot=link][data-current=true]]:font-semibold [&_[data-slot=link][data-current=true]]:text-heading",
   "[&_[data-slot=breadcrumbs-separator]]:text-subtle",
+  // Below md the link is a 44px target; the negative margin keeps the row as tall as before.
+  "max-md:[&_[data-slot=link]]:-my-3 max-md:[&_[data-slot=link]]:inline-flex max-md:[&_[data-slot=link]]:min-h-11 max-md:[&_[data-slot=link]]:items-center",
 ].join(" ");
 
 export function StaffAppBreadcrumbs({

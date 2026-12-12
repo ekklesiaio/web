@@ -100,7 +100,7 @@ function SortableRosterRow({
         {...listeners}
         aria-label={tm("dragHandle", { name: member.person.name })}
         className={clsx(
-          "flex h-10 w-7 shrink-0 touch-none items-center justify-center rounded-lg transition-colors",
+          "flex h-10 w-7 max-md:w-10 shrink-0 touch-none items-center justify-center rounded-lg transition-colors",
           isDragging
             ? "cursor-grabbing bg-surface-secondary text-heading"
             : "cursor-grab text-subtle hover:bg-surface-secondary hover:text-heading",

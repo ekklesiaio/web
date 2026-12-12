@@ -220,7 +220,7 @@ export function RequestStream({
                   <span className="flex shrink-0 gap-1">
                     <button
                       aria-label={t("editUpdate")}
-                      className="flex size-9 items-center justify-center rounded-lg text-muted hover:bg-surface-secondary hover:text-heading"
+                      className="flex size-9 items-center max-md:size-11 justify-center rounded-lg text-muted hover:bg-surface-secondary hover:text-heading"
                       type="button"
                       onClick={() => open(entry, "edit")}
                     >
@@ -232,7 +232,7 @@ export function RequestStream({
                     </button>
                     <button
                       aria-label={t("deleteUpdate")}
-                      className="flex size-9 items-center justify-center rounded-lg text-muted hover:bg-surface-secondary hover:text-heading"
+                      className="flex size-9 items-center max-md:size-11 justify-center rounded-lg text-muted hover:bg-surface-secondary hover:text-heading"
                       type="button"
                       onClick={() => open(entry, "delete")}
                     >

@@ -294,7 +294,7 @@ export const Sidebar = ({
           </NextLink>
           <button
             aria-label={t("closeMenu")}
-            className="rounded-lg p-1 text-muted-on-dark hover:bg-white/5 hover:text-white lg:hidden"
+            className="-m-2 rounded-lg p-3 text-muted-on-dark hover:bg-white/5 hover:text-white lg:hidden"
             onClick={onNavigate}
           >
             <CloseIcon size={20} />

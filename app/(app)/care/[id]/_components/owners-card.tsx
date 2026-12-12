@@ -130,7 +130,7 @@ export function OwnersCard({
               {editable && (
                 <button
                   aria-label={t("removeOwner", { name: owner.name })}
-                  className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-default disabled:opacity-50"
+                  className="flex size-9 shrink-0 items-center max-md:size-11 justify-center rounded-lg text-muted hover:bg-default disabled:opacity-50"
                   disabled={busy}
                   type="button"
                   onClick={() => void remove(owner)}

@@ -68,7 +68,10 @@ export function GroupDetailsCard({ group }: { group: SmallGroupDetail }) {
         {!closedAt && (
           <NextLink
             aria-label={t("editLabel")}
-            className={textLink({ className: "text-sm font-semibold" })}
+            className={textLink({
+              className:
+                "text-sm font-semibold max-md:-my-3 max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-end",
+            })}
             href={`/groups/${id}/edit`}
           >
             {t("edit")}

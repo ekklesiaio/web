@@ -27,7 +27,7 @@ export function EditCareButton({
   return (
     <>
       <Button
-        className="h-9 gap-1.5 self-start px-3 font-semibold"
+        className="h-9 gap-1.5 self-start px-3 font-semibold max-md:h-11"
         size="sm"
         variant="outline"
         onPress={() => setOpen(true)}
