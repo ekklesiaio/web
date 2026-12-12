@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/locale-shared";
 import { useLocale, useTranslations } from "next-intl";
 
 import { StatusBadge } from "@/components/status-badge";
+import { formatCalendarShortDate } from "@/lib/format-date";
 
 // Last time at a meeting: a success pill, or a warning pill when they have missed 2 or more in a row.
 const MISSED_WARNING_FROM = 2;
@@ -26,11 +27,7 @@ export function GuestLastSeen({ guest }: { guest: GuestListItem }) {
     return <span className="text-subtle">{t("neverSeen")}</span>;
   }
 
-  const date = new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(new Date(`${lastAttendedDate}T00:00:00Z`));
+  const date = formatCalendarShortDate(lastAttendedDate, locale);
   const missed = missedStreak !== null && missedStreak >= MISSED_WARNING_FROM;
 
   return (

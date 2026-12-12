@@ -11,6 +11,7 @@ import type {
 } from "@/api/small-groups-api/types";
 import type { CareRef } from "@/api/care-cases-api/types";
 import type { ConversationResult } from "@/app/(app)/groups/reports/_actions/conversation-actions";
+import type { Locale } from "@/lib/locale-shared";
 
 import {
   useEffect,
@@ -46,6 +47,7 @@ import {
   resolveConversationAction,
 } from "@/app/(app)/groups/reports/_actions/conversation-actions";
 import { useSessionDraft } from "@/lib/use-session-draft";
+import { formatZonedDateTime, formatZonedDay } from "@/lib/format-date";
 import { CareChips } from "@/components/care/care-chips";
 import { CareMenu } from "@/components/care/care-menu";
 import { initialsOf } from "@/components/initials-avatar";
@@ -123,25 +125,6 @@ function draftKey(reportId: number, id: string) {
   return `conversation-draft:${reportId}:${id}`;
 }
 
-function formatWhen(iso: string, locale: string, timeZone: string) {
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone,
-  }).format(new Date(iso));
-}
-
-function formatDay(iso: string, locale: string, timeZone: string) {
-  return new Intl.DateTimeFormat(locale, {
-    month: "short",
-    day: "numeric",
-    timeZone,
-  }).format(new Date(iso));
-}
-
 function AttendancePill({
   yes,
   yesLabel,
@@ -215,7 +198,7 @@ export function ConversationPanel({
   const t = useTranslations("Conversations");
   const tCare = useTranslations("CareLog");
   const tTimeline = useTranslations("ReportTimeline");
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const router = useRouter();
   const isDesktop = useIsDesktop();
   // The viewer's side (rule 6): `smallGroups: all` writes on the elders' side.
@@ -673,8 +656,16 @@ export function ConversationPanel({
                   view={{
                     comment,
                     role: roleOf(comment),
-                    when: formatWhen(comment.createdAt, locale, timeZone),
-                    deletedWhen: formatDay(comment.createdAt, locale, timeZone),
+                    when: formatZonedDateTime(
+                      comment.createdAt,
+                      locale,
+                      timeZone,
+                    ),
+                    deletedWhen: formatZonedDay(
+                      comment.createdAt,
+                      locale,
+                      timeZone,
+                    ),
                   }}
                   onDelete={(commentId) =>
                     startTransition(async () =>
@@ -704,7 +695,7 @@ export function ConversationPanel({
             />
             {t("resolvedBy", {
               name: thread.resolvedBy.name,
-              date: formatDay(thread.resolvedAt, locale, timeZone),
+              date: formatZonedDay(thread.resolvedAt, locale, timeZone),
             })}
           </div>
         )}

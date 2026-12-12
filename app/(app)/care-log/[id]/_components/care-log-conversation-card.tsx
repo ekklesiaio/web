@@ -2,6 +2,7 @@
 
 import type { ConversationThread } from "@/api/conversations-api/types";
 import type { ConversationResult } from "@/app/(app)/groups/reports/_actions/conversation-actions";
+import type { Locale } from "@/lib/locale-shared";
 
 import {
   ArrowPathIcon,
@@ -28,30 +29,12 @@ import { card } from "@/components/primitives";
 import { StatusBadge } from "@/components/status-badge";
 import { can } from "@/lib/auth/permissions";
 import { usePermissions } from "@/lib/contexts/user-context";
+import { formatZonedDateTime, formatZonedDay } from "@/lib/format-date";
 import { notifyNotificationsChanged } from "@/lib/notifications/use-unread-count";
 import { useSessionDraft } from "@/lib/use-session-draft";
 
 function draftKey(entryId: number): string {
   return `care-log-conversation-draft:${entryId}`;
-}
-
-function formatWhen(iso: string, locale: string, timeZone: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone,
-  }).format(new Date(iso));
-}
-
-function formatDay(iso: string, locale: string, timeZone: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    month: "short",
-    day: "numeric",
-    timeZone,
-  }).format(new Date(iso));
 }
 
 /**
@@ -75,7 +58,7 @@ export function CareLogConversationCard({
 }) {
   const t = useTranslations("Conversations");
   const tCareConv = useTranslations("CareLog.conversation");
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
   const eldersSide = can(usePermissions(), { smallGroups: ["all"] });
   const mySide = eldersSide ? "elders" : "leaders";
   const [thread, setThread] = useState(initialThread);
@@ -323,8 +306,16 @@ export function CareLogConversationCard({
                       comment.author.side === "elders"
                         ? t("roleElder")
                         : t("roleLeader"),
-                    when: formatWhen(comment.createdAt, locale, timeZone),
-                    deletedWhen: formatDay(comment.createdAt, locale, timeZone),
+                    when: formatZonedDateTime(
+                      comment.createdAt,
+                      locale,
+                      timeZone,
+                    ),
+                    deletedWhen: formatZonedDay(
+                      comment.createdAt,
+                      locale,
+                      timeZone,
+                    ),
                   }}
                   onDelete={removeComment}
                   onSave={saveEdit}
@@ -345,7 +336,7 @@ export function CareLogConversationCard({
           <span>
             {t("resolvedBy", {
               name: thread.resolvedBy.name,
-              date: formatDay(thread.resolvedAt, locale, timeZone),
+              date: formatZonedDay(thread.resolvedAt, locale, timeZone),
             })}
           </span>
         </div>
