@@ -11,7 +11,7 @@ import clsx from "clsx";
 // tokens. The selected label is heading-colored (not accent, as the theme
 // switch's icons are) so the accent count pill carries the emphasis.
 const segmentButton = clsx(
-  "h-[34px] shrink-0 gap-2 rounded-[7px] px-3.5 text-sm font-semibold",
+  "h-[34px] shrink-0 gap-2 rounded-[7px] px-3.5 text-sm font-semibold max-md:h-10",
   "[--toggle-button-bg:transparent] [--toggle-button-bg-hover:transparent] [--toggle-button-bg-pressed:transparent]",
   "[--toggle-button-fg:var(--muted)] hover:[--toggle-button-fg:var(--foreground)]",
   "[--toggle-button-bg-selected:var(--segment-selected)] [--toggle-button-bg-selected-hover:var(--segment-selected)] [--toggle-button-bg-selected-pressed:var(--segment-selected)]",

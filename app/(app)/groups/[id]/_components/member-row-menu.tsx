@@ -70,7 +70,7 @@ export function MemberRowMenu({
     <Dropdown.Root>
       <Dropdown.Trigger
         aria-label={t("actionsFor", { name: member.person.name })}
-        className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-surface-secondary hover:text-heading aria-expanded:bg-surface-secondary data-pressed:transform-none"
+        className="flex size-9 shrink-0 max-md:size-11 items-center justify-center rounded-full text-muted hover:bg-surface-secondary hover:text-heading aria-expanded:bg-surface-secondary data-pressed:transform-none"
         isDisabled={isDisabled}
       >
         <EllipsisVerticalIcon
