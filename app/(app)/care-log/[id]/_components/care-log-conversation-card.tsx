@@ -29,26 +29,10 @@ import { StatusBadge } from "@/components/status-badge";
 import { can } from "@/lib/auth/permissions";
 import { usePermissions } from "@/lib/contexts/user-context";
 import { notifyNotificationsChanged } from "@/lib/notifications/use-unread-count";
+import { useSessionDraft } from "@/lib/use-session-draft";
 
 function draftKey(entryId: number): string {
   return `care-log-conversation-draft:${entryId}`;
-}
-
-function readDraft(key: string): string {
-  try {
-    return window.sessionStorage.getItem(key) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-function writeDraft(key: string, value: string) {
-  try {
-    if (value) window.sessionStorage.setItem(key, value);
-    else window.sessionStorage.removeItem(key);
-  } catch {
-    // Draft persistence is a convenience.
-  }
 }
 
 function formatWhen(iso: string, locale: string, timeZone: string): string {
@@ -95,19 +79,20 @@ export function CareLogConversationCard({
   const eldersSide = can(usePermissions(), { smallGroups: ["all"] });
   const mySide = eldersSide ? "elders" : "leaders";
   const [thread, setThread] = useState(initialThread);
-  const [draft, setDraft] = useState("");
+  // Read after mount (from this tab's sessionStorage) so the server render matches.
+  const [draft, updateDraft] = useSessionDraft(draftKey(entryId));
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const markedReadId = useRef<number | null>(null);
 
-  useEffect(() => {
-    setThread(initialThread);
-  }, [initialThread]);
+  // A thread that arrives from the server replaces the one shown.
+  const [syncedThread, setSyncedThread] = useState(initialThread);
 
-  useEffect(() => {
-    setDraft(readDraft(draftKey(entryId)));
-  }, [entryId]);
+  if (syncedThread !== initialThread) {
+    setSyncedThread(initialThread);
+    setThread(initialThread);
+  }
 
   useEffect(() => {
     const id = thread?.id;
@@ -121,11 +106,6 @@ export function CareLogConversationCard({
       if (res.ok) notifyNotificationsChanged();
     });
   }, [thread?.id, thread?.firstUnreadCommentId, initialUnread]);
-
-  function updateDraft(value: string) {
-    setDraft(value);
-    writeDraft(draftKey(entryId), value);
-  }
 
   function applyResult(
     result: ConversationResult,

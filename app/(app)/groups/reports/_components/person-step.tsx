@@ -77,7 +77,11 @@ export function PersonStep({
   const tRole = useTranslations("SmallGroupRole");
   const locale = useLocale() as Locale;
   const nameRef = useRef<HTMLHeadingElement>(null);
-  const [noteOpen, setNoteOpen] = useState(false);
+  // The parent keys this step by person, so each person starts fresh: the note box is shown only
+  // if there already is a note.
+  const [noteOpen, setNoteOpen] = useState(
+    (answer?.observation ?? "").length > 0,
+  );
   const [focusNote, setFocusNote] = useState(false);
   const first = firstName(person.name);
   const tCare = useTranslations("CareLog");
@@ -100,13 +104,10 @@ export function PersonStep({
   const missed = person.missedStreak >= MISSED_STREAK_MIN && !suggest;
   const joined = !missed && !added && joinedRecently(person, meetingDate);
 
-  // A new person: focus the name, and show the note box only if there already is a note.
+  // A new person: focus the name.
   useEffect(() => {
     nameRef.current?.focus();
-    setNoteOpen(observation.length > 0);
-    setFocusNote(false);
-    // Only when the person changes, not on each keystroke in the note.
-  }, [key]);
+  }, []);
 
   return (
     <div className="flex max-w-[640px] flex-col gap-3">

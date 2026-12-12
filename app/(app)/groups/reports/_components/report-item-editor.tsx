@@ -489,11 +489,11 @@ export function ReportItemEditor({
   const closePicker = useCallback(() => {
     setPicker(null);
 
-    if (!editor) return;
-
-    exitSuggestion(editor.view);
-    editor.commands.focus();
-  }, [editor]);
+    if (editor) {
+      exitSuggestion(editor.view);
+      editor.commands.focus();
+    }
+  }, [editor, setPicker]);
 
   function pick(person: {
     type: "member" | "guest";

@@ -457,6 +457,7 @@ export function ReportFlow({
     if (saved && JSON.stringify(saved.body) !== JSON.stringify(serverBody)) {
       if (saved.baseVersion === report.version) {
         draftRef.current = saved.form;
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore, on mount, of this device's unsent copy from localStorage (which the server render can't read); the form must show it and the engine resume it together.
         setDraft(saved.form);
         autosave.engine.resume(saved.body, saved.form);
 
@@ -1391,6 +1392,7 @@ export function ReportFlow({
 
         {step === "people" && ready && person && (
           <PersonStep
+            key={personKey(person.person)}
             answer={draft.answers[personKey(person.person)]}
             guests={guestActions.controls}
             index={personIndex}

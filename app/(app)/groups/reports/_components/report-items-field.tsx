@@ -113,9 +113,12 @@ export function ReportItemsField({
   });
 
   // The refusal note stays until the list changes (the refused paste itself changes nothing).
-  useEffect(() => {
+  const [itemsAtRefusal, setItemsAtRefusal] = useState(items);
+
+  if (itemsAtRefusal !== items) {
+    setItemsAtRefusal(items);
     setRefused(false);
-  }, [items]);
+  }
 
   function requestFocus(key: string, position: number | "end") {
     focusId.current += 1;

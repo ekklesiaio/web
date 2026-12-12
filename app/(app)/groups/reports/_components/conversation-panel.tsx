@@ -45,6 +45,7 @@ import {
   reopenConversationAction,
   resolveConversationAction,
 } from "@/app/(app)/groups/reports/_actions/conversation-actions";
+import { useSessionDraft } from "@/lib/use-session-draft";
 import { CareChips } from "@/components/care/care-chips";
 import { CareMenu } from "@/components/care/care-menu";
 import { initialsOf } from "@/components/initials-avatar";
@@ -120,23 +121,6 @@ function anchorId(anchor: ConversationPanelAnchor): string {
 
 function draftKey(reportId: number, id: string) {
   return `conversation-draft:${reportId}:${id}`;
-}
-
-function readDraft(key: string): string {
-  try {
-    return window.sessionStorage.getItem(key) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-function writeDraft(key: string, value: string) {
-  try {
-    if (value) window.sessionStorage.setItem(key, value);
-    else window.sessionStorage.removeItem(key);
-  } catch {
-    // The draft is a convenience.
-  }
 }
 
 function formatWhen(iso: string, locale: string, timeZone: string) {
@@ -240,7 +224,6 @@ export function ConversationPanel({
   const [error, setError] = useState<{ kind: string; message: string } | null>(
     null,
   );
-  const [draft, setDraft] = useState("");
   const [closing, setClosing] = useState(false);
   // Set when the user closes the panel: once it unmounts (the page re-rendered without it), the
   // row's control gets the focus back.
@@ -249,7 +232,8 @@ export function ConversationPanel({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const id = anchorId(anchor);
-  const key = draftKey(reportId, id);
+  // Draft from this tab's sessionStorage; read after mount so the server render matches.
+  const [draft, setDraft] = useSessionDraft(draftKey(reportId, id));
   const apiAnchor: ConversationAnchor =
     anchor.type === "attendance"
       ? personAnchor(anchor.person)
@@ -264,11 +248,6 @@ export function ConversationPanel({
     anchor.type === "attendance"
       ? name.split(/\s+/)[0]
       : t("sectionAbout", { section: anchor.key });
-
-  // Draft from this tab's sessionStorage; read after mount so the server render matches.
-  useEffect(() => {
-    setDraft(readDraft(key));
-  }, [key]);
 
   // Opening on an existing thread marks it read. The "New"
   // divider keeps showing from the thread loaded here.
@@ -373,15 +352,11 @@ export function ConversationPanel({
     startTransition(async () => {
       apply(await addCommentAction(reportId, apiAnchor, body), () => {
         setDraft("");
-        writeDraft(key, "");
       });
     });
   }
 
-  function changeDraft(value: string) {
-    setDraft(value);
-    writeDraft(key, value);
-  }
+  const changeDraft = setDraft;
 
   const liveComments = thread?.comments.filter((c) => !c.deleted) ?? [];
   const newestLiveId = liveComments.at(-1)?.id ?? null;

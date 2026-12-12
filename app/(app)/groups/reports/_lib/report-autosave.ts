@@ -23,13 +23,7 @@ import type {
 } from "@/app/(app)/groups/reports/_actions/report-actions";
 import type { ReportConflict } from "@/lib/api-error-message";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 /** Quick taps (yes / no, mode, an item added) coalesce into one save. */
 export const TAP_DELAY_MS = 300;
@@ -585,34 +579,47 @@ export class ReportAutosave<TForm> {
 }
 
 /**
+ * Options for the engine whose callbacks always call the newest options given to `update`: the
+ * engine lives for the editor's lifetime, but its callbacks close over props of each render.
+ */
+function latestOptions<TForm>(initial: AutosaveOptions<TForm>) {
+  let current = initial;
+
+  const options: AutosaveOptions<TForm> = {
+    ...initial,
+    save: (...args) => current.save(...args),
+    create: (...args) =>
+      current.create
+        ? current.create(...args)
+        : Promise.reject(new Error("No create for a saved report.")),
+    onCreated: (...args) => current.onCreated?.(...args),
+    onRosterChanged: () => current.onRosterChanged?.() ?? Promise.resolve(null),
+    onFailure: (failure) => current.onFailure?.(failure),
+    canSend: (body) => current.canSend?.(body) ?? true,
+  };
+
+  return {
+    options,
+    update(next: AutosaveOptions<TForm>) {
+      current = next;
+    },
+  };
+}
+
+/**
  * The editor's side of auto-save. Create one per report: a new `reportId` (after the first save of
  * a new report) keeps the same engine, which already moved to it.
  */
 export function useReportAutosave<TForm>(options: AutosaveOptions<TForm>) {
   // The callbacks run later (after a request), so they read the latest options.
-  const latest = useRef(options);
+  const [latest] = useState(() => latestOptions(options));
 
   useEffect(() => {
-    latest.current = options;
+    latest.update(options);
   });
 
   // One engine for the editor's lifetime.
-  const [instance] = useState(
-    () =>
-      new ReportAutosave<TForm>({
-        ...options,
-        save: (...args) => latest.current.save(...args),
-        create: (...args) =>
-          latest.current.create
-            ? latest.current.create(...args)
-            : Promise.reject(new Error("No create for a saved report.")),
-        onCreated: (...args) => latest.current.onCreated?.(...args),
-        onRosterChanged: () =>
-          latest.current.onRosterChanged?.() ?? Promise.resolve(null),
-        onFailure: (failure) => latest.current.onFailure?.(failure),
-        canSend: (body) => latest.current.canSend?.(body) ?? true,
-      }),
-  );
+  const [instance] = useState(() => new ReportAutosave<TForm>(latest.options));
 
   const state = useSyncExternalStore(
     instance.subscribe,
