@@ -460,7 +460,7 @@ function EntryItem({
           )}
           <TimelineNotes notes={entry.notes} viewerMemberId={viewerMemberId} />
           {entry.source && (
-            <span className="text-subtle">
+            <span className="text-muted">
               <SourceLine source={entry.source} />
             </span>
           )}

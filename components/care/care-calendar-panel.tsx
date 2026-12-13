@@ -262,7 +262,7 @@ function PanelBody({
           notes={entry.notes}
           viewerMemberId={viewerMemberId}
         />
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-subtle">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted">
           {entry.careCase ? (
             <CareChip care={entry.careCase} />
           ) : (

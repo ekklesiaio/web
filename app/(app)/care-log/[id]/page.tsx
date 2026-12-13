@@ -429,7 +429,7 @@ export default async function CareLogEntryPage({
               </p>
             </div>
           )}
-          <p className="flex flex-wrap items-center gap-x-[18px] gap-y-1.5 border-t border-separator pt-3.5 text-[13px] text-subtle">
+          <p className="flex flex-wrap items-center gap-x-[18px] gap-y-1.5 border-t border-separator pt-3.5 text-[13px] text-muted">
             {entry.careCase ? (
               <CareChip care={entry.careCase} />
             ) : entry.visibility !== null ? (

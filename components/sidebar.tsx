@@ -282,28 +282,20 @@ export const Sidebar = ({
           isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex items-center justify-between gap-2 px-5 pt-5 pb-4">
-          <NextLink
-            aria-label={t("home")}
-            className="flex items-center rounded-lg"
-            href="/"
-            prefetch={prefetchFor("/")}
-            onClick={onNavigate}
-          >
-            <EkklesiaioLogo size={21} tone="on-dark" />
-          </NextLink>
+        {/* The church leads the rail: its card is the header, the same height as the top bar,
+            with the bottom line continuing the top bar's border. ekklesiaio signs at the foot. */}
+        <div className="flex h-(--topbar-height) shrink-0 items-center gap-1 border-b border-white/8 px-3">
+          <ChurchContextCard className="min-w-0 flex-1" context={context} />
           <button
             aria-label={t("closeMenu")}
-            className="-m-2 rounded-lg p-3 text-muted-on-dark hover:bg-white/5 hover:text-white lg:hidden"
+            className="flex size-11 shrink-0 items-center justify-center rounded-lg text-muted-on-dark hover:bg-white/5 hover:text-white lg:hidden"
             onClick={onNavigate}
           >
             <CloseIcon size={20} />
           </button>
         </div>
 
-        <ChurchContextCard className="mx-3.5 mb-3.5" context={context} />
-
-        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-1.5">
+        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-3">
           {navItems.map((item) =>
             item.items ? (
               <CollapsibleItem
@@ -332,9 +324,10 @@ export const Sidebar = ({
           )}
         </nav>
 
-        <p className="px-5 pt-4 pb-5 text-xs text-muted-on-dark">
-          {t("footer", { version: process.env.NEXT_PUBLIC_APP_VERSION ?? "" })}
-        </p>
+        {/* Lined up with the nav icons (x = 24). The version is in the account menu. */}
+        <div className="flex h-12 shrink-0 items-center border-t border-white/8 px-6">
+          <EkklesiaioLogo size={14} tone="quiet-on-dark" />
+        </div>
       </aside>
     </>
   );

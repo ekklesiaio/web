@@ -24,7 +24,7 @@ export function GuestLastSeen({ guest }: { guest: GuestListItem }) {
   }
 
   if (!lastAttendedDate) {
-    return <span className="text-subtle">{t("neverSeen")}</span>;
+    return <span className="text-muted">{t("neverSeen")}</span>;
   }
 
   const date = formatCalendarShortDate(lastAttendedDate, locale);

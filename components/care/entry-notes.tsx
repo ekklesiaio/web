@@ -192,7 +192,7 @@ export function EntryNotes({
             <Description className="min-w-[200px] flex-1 text-[13px] text-muted">
               {t("whoSees")}
             </Description>
-            <span className="text-[12.5px] tabular-nums text-subtle">
+            <span className="text-[12.5px] tabular-nums text-muted">
               {t("counter", { count: String(draft.length) })}
             </span>
           </span>
@@ -256,7 +256,7 @@ export function EntryNotes({
                 <span className="text-[14.5px] font-semibold text-heading">
                   {labels.name(note)}
                 </span>
-                <span className="text-[13px] text-subtle">
+                <span className="text-[13px] text-muted">
                   {labels.meta(note)}
                 </span>
               </span>

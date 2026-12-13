@@ -35,9 +35,7 @@
     "prayer": "Oración"
   },
   "Sidebar": {
-    "home": "Inicio de ekklesiaio",
-    "closeMenu": "Cerrar menú",
-    "footer": "App del personal · v{version}"
+    "closeMenu": "Cerrar menú"
   },
   "ChurchContext": {
     "churchCount": "{count, plural, one {# iglesia} other {# iglesias}}",
@@ -47,7 +45,6 @@
   },
   "Topbar": {
     "openMenu": "Abrir menú",
-    "home": "Inicio de ekklesiaio",
     "search": "Buscar",
     "searchPlaceholder": "Buscar miembros…",
     "searchResults": "Miembros",
@@ -1085,7 +1082,8 @@
     "profileSection": "Perfil",
     "myProfile": "Mi perfil",
     "sessionSection": "Sesión",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "appVersion": "App del personal · v{version}"
   },
   "ChurchBlocked": {
     "churchNotSetUp": {

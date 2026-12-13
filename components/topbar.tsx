@@ -13,7 +13,7 @@ import {
   useSyncExternalStore,
   useTransition,
 } from "react";
-import { Dropdown, Header, Kbd, useMediaQuery } from "@heroui/react";
+import { Dropdown, Header, Kbd } from "@heroui/react";
 import {
   ArrowRightStartOnRectangleIcon,
   CheckIcon,
@@ -22,14 +22,13 @@ import {
   UserCircleIcon,
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
-import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { tv } from "tailwind-variants";
 
-import { THEME_OPTIONS, ThemeSwitch } from "@/components/theme-switch";
-import { EkklesiaioMark } from "@/components/brand/ekklesiaio-logo";
+import { THEME_OPTIONS } from "@/components/theme-switch";
+import { MinistryMark } from "@/components/brand/church-context";
 import { MenuIcon } from "@/components/icons";
 import { InitialsAvatar, initialsOf } from "@/components/initials-avatar";
 import { MemberSearch } from "@/components/member-search";
@@ -134,11 +133,6 @@ export const Topbar = ({
   // setLocale's revalidation, or the old one if the action refused (a revert).
   const [optimisticLocale, setOptimisticLocale] = useOptimistic(locale);
   const [, startLocaleTransition] = useTransition();
-  // Tailwind's `sm` (40rem). Below it the segmented theme switch is hidden to
-  // make room for the church label, and its options move into the account
-  // menu. A media query rather than `sm:hidden`: hidden items would still be
-  // in the menu's keyboard order.
-  const isSmUp = useMediaQuery("(min-width: 40rem)");
   // Below `sm` the search field is collapsed behind an icon button.
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -191,40 +185,43 @@ export const Topbar = ({
   return (
     // Below lg: tighter gaps and padding (OptionB-Phone) so the church label
     // fits at 390px; the 44px buttons carry their own padding on the left.
-    <header className="sticky top-0 z-30 flex min-h-(--topbar-height) flex-wrap items-center gap-2 border-b border-border bg-background/88 py-2.5 pr-4 pl-2 backdrop-blur lg:gap-3 lg:px-8 lg:py-3.5">
+    // One row at every width (exactly --topbar-height, so sticky headers dock
+    // below it), except below sm while the search field is open on its own row.
+    <header
+      className={clsx(
+        "sticky top-0 z-30 flex min-h-(--topbar-height) items-center gap-2 border-b border-border bg-background/88 pr-4 pl-2 backdrop-blur lg:gap-3 lg:px-8",
+        isSearchOpen && "flex-wrap py-2.5 sm:flex-nowrap sm:py-0",
+      )}
+    >
       <button
         aria-label={tTopbar("openMenu")}
-        className="flex size-11 items-center justify-center rounded-[10px] text-muted hover:bg-surface-secondary lg:hidden"
+        className="flex size-11 shrink-0 items-center justify-center rounded-[10px] text-muted hover:bg-surface-secondary lg:hidden"
         onClick={onMenuClick}
       >
         <MenuIcon size={22} />
       </button>
 
-      <NextLink
-        aria-label={tTopbar("home")}
-        className="flex items-center lg:hidden"
-        href="/"
-        prefetch={false}
-      >
-        <EkklesiaioMark size={26} tone="auto" />
-      </NextLink>
-
       {/* Below lg the sidebar (and its church card) is off-canvas, so the
-          topbar says where you are. Text only: switching stays in the card,
-          one tap away behind the hamburger. From sm the search field is the
-          one that grows, so the label only takes its text's width. */}
-      <div className="ml-1 flex min-w-0 flex-1 flex-col sm:flex-initial border-l border-border pl-2.5 lg:hidden">
-        <span
-          className="truncate text-[11.5px] leading-[1.3] text-muted"
-          title={ministry.name}
-        >
-          {ministry.name}
-        </span>
-        <span
-          className="truncate text-[14.5px] leading-[1.3] font-semibold text-heading"
-          title={church.name}
-        >
-          {church.name}
+          topbar says where you are: the church leads here too. Not a control:
+          switching stays in the card, one tap away behind the hamburger. The
+          ministry line joins from sm, where there's room for it. From sm the
+          search field is the one that grows, so the label only takes its
+          text's width. */}
+      <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:flex-initial lg:hidden">
+        <MinistryMark ministry={ministry} size={28} tone="on-light" />
+        <span className="flex min-w-0 flex-col">
+          <span
+            className="hidden truncate text-xs leading-[1.3] text-muted sm:block"
+            title={ministry.name}
+          >
+            {ministry.name}
+          </span>
+          <span
+            className="truncate text-[15px] leading-[1.3] font-semibold text-heading"
+            title={church.name}
+          >
+            {church.name}
+          </span>
         </span>
       </div>
 
@@ -252,7 +249,7 @@ export const Topbar = ({
         />
       )}
 
-      <div className="ml-auto flex items-center gap-2 lg:gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-2 lg:gap-3">
         {canSearch && (
           <button
             aria-expanded={isSearchOpen}
@@ -263,9 +260,6 @@ export const Topbar = ({
             <MagnifyingGlassIcon className="size-5" strokeWidth={1.8} />
           </button>
         )}
-        <div className="hidden sm:block">
-          <ThemeSwitch />
-        </div>
         <NotificationBell initial={notifications} />
         <Dropdown.Root>
           <Dropdown.Trigger
@@ -274,7 +268,7 @@ export const Topbar = ({
             // scales a pressed trigger to 0.97 and react-aria keeps it
             // "pressed" while the menu is open, so cancel that (as the
             // church menu does).
-            className="group flex h-[42px] items-center gap-2.5 rounded-full pr-1 pl-1 hover:bg-surface-secondary aria-expanded:bg-surface-secondary data-pressed:transform-none md:pr-2.5"
+            className="group flex h-[42px] items-center gap-2.5 rounded-full pr-1 pl-1 hover:bg-surface-secondary aria-expanded:bg-surface-secondary data-pressed:transform-none xl:pr-2.5"
           >
             <span
               aria-hidden="true"
@@ -285,7 +279,9 @@ export const Topbar = ({
             >
               {initialsOf(currentUser.name)}
             </span>
-            <span className="hidden flex-col items-start leading-tight md:flex">
+            {/* Name and role only from xl: below it they'd crowd the bar, and the
+                menu's header shows both. */}
+            <span className="hidden flex-col items-start leading-tight xl:flex">
               <span className="text-sm font-semibold text-heading">
                 {currentUser.name}
               </span>
@@ -293,7 +289,7 @@ export const Topbar = ({
             </span>
             <ChevronDownIcon
               aria-hidden="true"
-              className="hidden size-3.5 text-muted transition-transform group-aria-expanded:rotate-180 md:block"
+              className="hidden size-3.5 text-muted transition-transform group-aria-expanded:rotate-180 xl:block"
               strokeWidth={2}
             />
           </Dropdown.Trigger>
@@ -338,49 +334,49 @@ export const Topbar = ({
             {/* No padding or gap on the menu itself: each group carries
                 its own top border and padding. */}
             <Dropdown.Menu aria-label={t("menu")} className="gap-0 p-0">
-              {!isSmUp && (
-                <Dropdown.Section
-                  disallowEmptySelection
-                  className={menuGroup}
-                  selectedKeys={[theme ?? "system"]}
-                  selectionMode="single"
-                  onSelectionChange={(keys) => {
-                    const [next] = keys === "all" ? [] : [...keys];
+              {/* The theme is set once and rarely changed, so it lives here at
+                  every width rather than in the bar. */}
+              <Dropdown.Section
+                disallowEmptySelection
+                className={menuGroup}
+                selectedKeys={[theme ?? "system"]}
+                selectionMode="single"
+                onSelectionChange={(keys) => {
+                  const [next] = keys === "all" ? [] : [...keys];
 
-                    if (typeof next === "string") setTheme(next);
-                  }}
-                >
-                  <Header className="px-2.5 pt-1.5 pb-1 text-xs font-semibold text-muted">
-                    {tTheme("label")}
-                  </Header>
-                  {THEME_OPTIONS.map(({ key, icon: Icon }) => (
-                    <Dropdown.Item
-                      key={key}
-                      className={item()}
-                      id={key}
-                      textValue={tTheme(key)}
-                    >
-                      {({ isSelected }) => (
-                        <>
-                          <Icon
+                  if (typeof next === "string") setTheme(next);
+                }}
+              >
+                <Header className="px-2.5 pt-1.5 pb-1 text-xs font-semibold text-muted">
+                  {tTheme("label")}
+                </Header>
+                {THEME_OPTIONS.map(({ key, icon: Icon }) => (
+                  <Dropdown.Item
+                    key={key}
+                    className={item()}
+                    id={key}
+                    textValue={tTheme(key)}
+                  >
+                    {({ isSelected }) => (
+                      <>
+                        <Icon
+                          aria-hidden="true"
+                          className={itemIcon()}
+                          strokeWidth={1.8}
+                        />
+                        <span className="flex-1">{tTheme(key)}</span>
+                        {isSelected && (
+                          <CheckIcon
                             aria-hidden="true"
-                            className={itemIcon()}
-                            strokeWidth={1.8}
+                            className="size-4 shrink-0 text-accent"
+                            strokeWidth={2.2}
                           />
-                          <span className="flex-1">{tTheme(key)}</span>
-                          {isSelected && (
-                            <CheckIcon
-                              aria-hidden="true"
-                              className="size-4 shrink-0 text-accent"
-                              strokeWidth={2.2}
-                            />
-                          )}
-                        </>
-                      )}
-                    </Dropdown.Item>
-                  ))}
-                </Dropdown.Section>
-              )}
+                        )}
+                      </>
+                    )}
+                  </Dropdown.Item>
+                ))}
+              </Dropdown.Section>
               <Dropdown.Section
                 disallowEmptySelection
                 className={menuGroup}
@@ -470,6 +466,12 @@ export const Topbar = ({
                 </Dropdown.Item>
               </Dropdown.Section>
             </Dropdown.Menu>
+            {/* Moved here from the rail's foot, where the ekklesiaio mark signs now. */}
+            <p className="border-t border-separator px-4 py-2.5 text-xs text-muted">
+              {t("appVersion", {
+                version: process.env.NEXT_PUBLIC_APP_VERSION ?? "",
+              })}
+            </p>
           </Dropdown.Popover>
         </Dropdown.Root>
       </div>

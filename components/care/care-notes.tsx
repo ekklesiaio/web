@@ -116,7 +116,7 @@ function CompactNoteList({
             <span className="text-[13.5px] font-semibold text-heading">
               {labels.name(note)}
             </span>
-            <span className="text-[12.5px] text-subtle">
+            <span className="text-[12.5px] text-muted">
               {labels.meta(note)}
             </span>
           </span>

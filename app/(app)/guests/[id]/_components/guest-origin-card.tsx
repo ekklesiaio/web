@@ -27,7 +27,7 @@ export function GuestOriginCard({
   const t = useTranslations("GuestOriginCard");
   const locale = useLocale() as Locale;
   const { firstVisitDate, invitedBy, createdBy, createdAt } = guest;
-  const notProvided = <span className="text-subtle">{t("notProvided")}</span>;
+  const notProvided = <span className="text-muted">{t("notProvided")}</span>;
   const person = (ref: { id: number; name: string }) =>
     canViewMembers ? (
       <NextLink className={textLink()} href={`/members/${ref.id}`}>

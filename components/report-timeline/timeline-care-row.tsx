@@ -243,7 +243,7 @@ export function TimelineCareRow({
               viewerMemberId={viewerMemberId}
             />
           )}
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-subtle">
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted">
             {entry.careCase ? (
               <CareChip care={entry.careCase} />
             ) : (

@@ -117,7 +117,7 @@ export async function SharedEldersCard({
                       <span className="text-[14.5px] font-semibold text-heading">
                         {you(recipient)}
                       </span>
-                      <span className="text-[12.5px] text-subtle">
+                      <span className="text-[12.5px] text-muted">
                         {t("openedOn", {
                           date: formatCalendarShortDate(
                             churchDateOf(timeZone, recipient.seenAt!),
@@ -135,7 +135,7 @@ export async function SharedEldersCard({
                 ))}
               </ul>
             ) : (
-              <span className="text-sm text-subtle">{t("noOneYet")}</span>
+              <span className="text-sm text-muted">{t("noOneYet")}</span>
             )}
           </div>
 
@@ -166,7 +166,7 @@ export async function SharedEldersCard({
                 ))}
               </ul>
             ) : (
-              <span className="text-sm text-subtle">{t("everyone")}</span>
+              <span className="text-sm text-muted">{t("everyone")}</span>
             )}
           </div>
         </div>

@@ -5,13 +5,17 @@ import clsx from "clsx";
  * "on-light": navy figure for paper/white backgrounds.
  * "auto": follows the theme (navy in light, white in dark). The mark is the one
  * place a `dark:` switch is allowed, because it isn't page content.
+ * "quiet-on-dark": muted figure on navy, for the rail's foot, where ekklesiaio
+ * signs rather than leads ("io" stays gold).
  */
-export type BrandTone = "on-dark" | "on-light" | "auto";
+export type BrandTone = "on-dark" | "on-light" | "auto" | "quiet-on-dark";
 
 const toneClass: Record<BrandTone, string> = {
   "on-dark": "text-white",
   "on-light": "text-navy-900",
   auto: "text-navy-900 dark:text-white",
+  // A signature, not a header: the rail's foot, where the church leads.
+  "quiet-on-dark": "text-muted-on-dark",
 };
 
 type EkklesiaioMarkProps = {
@@ -25,6 +29,10 @@ type EkklesiaioMarkProps = {
  * `landing-page/public/brand/icon.svg` without its navy background tile.
  * The figure uses `currentColor` so the tone is just a text-color class;
  * the cross is always gold. Decorative: pair it with visible or aria text.
+ *
+ * The viewBox is cropped to the drawing itself (strokes included), so `size`
+ * is the size you see. It used to carry the icon tile's padding, and the
+ * figure filled only about half its box.
  */
 export const EkklesiaioMark = ({
   size = 32,
@@ -36,44 +44,42 @@ export const EkklesiaioMark = ({
     className={clsx("shrink-0", toneClass[tone], className)}
     focusable="false"
     height={size}
-    viewBox="6 6 88 88"
+    viewBox="17 4 46 46"
     width={size}
   >
-    <g transform="translate(6 20.575) scale(1.1)">
-      <path
-        d="M22 42V27c0-4 2-7 5-9l13-9 13 9c3 2 5 5 5 9v15"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="5.5"
-      />
-      <path
-        className="stroke-gold-500"
-        d="M40 7v16M34 15h12"
-        fill="none"
-        strokeLinecap="round"
-        strokeWidth="5.5"
-      />
-      <circle cx="40" cy="30" fill="currentColor" r="4.2" />
-      <circle cx="29" cy="32" fill="currentColor" r="3.2" />
-      <circle cx="51" cy="32" fill="currentColor" r="3.2" />
-      <path d="M32 48c0-7 3.3-11 8-11s8 4 8 11" fill="currentColor" />
-      <path
-        d="M23 47c0-5 2.3-8 6-8 2.2 0 3.8 1.1 4.8 3.1"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="4.5"
-      />
-      <path
-        d="M57 47c0-5-2.3-8-6-8-2.2 0-3.8 1.1-4.8 3.1"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="4.5"
-      />
-    </g>
+    <path
+      d="M22 42V27c0-4 2-7 5-9l13-9 13 9c3 2 5 5 5 9v15"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="5.5"
+    />
+    <path
+      className="stroke-gold-500"
+      d="M40 7v16M34 15h12"
+      fill="none"
+      strokeLinecap="round"
+      strokeWidth="5.5"
+    />
+    <circle cx="40" cy="30" fill="currentColor" r="4.2" />
+    <circle cx="29" cy="32" fill="currentColor" r="3.2" />
+    <circle cx="51" cy="32" fill="currentColor" r="3.2" />
+    <path d="M32 48c0-7 3.3-11 8-11s8 4 8 11" fill="currentColor" />
+    <path
+      d="M23 47c0-5 2.3-8 6-8 2.2 0 3.8 1.1 4.8 3.1"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="4.5"
+    />
+    <path
+      d="M57 47c0-5-2.3-8-6-8-2.2 0-3.8 1.1-4.8 3.1"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="4.5"
+    />
   </svg>
 );
 
@@ -98,15 +104,16 @@ export const EkklesiaioLogo = ({
   <span
     aria-label="ekklesiaio"
     className={clsx(
-      "inline-flex items-center gap-[0.48em] font-logo leading-none font-[650] tracking-[-0.037em]",
+      "inline-flex items-center gap-[0.36em] font-logo leading-none font-[650] tracking-[-0.037em]",
       toneClass[tone],
       className,
     )}
     role="img"
     style={{ fontSize: size }}
   >
-    {/* Mark is ~1.43x the wordmark size (30px mark next to a 21px wordmark). */}
-    <EkklesiaioMark size={Math.round(size * (30 / 21))} tone={tone} />
+    {/* As in logo-horizontal.svg: the figure stands a little taller than the
+        wordmark's font size, with a ~0.36em gap. */}
+    <EkklesiaioMark size={Math.round(size * 1.1)} tone={tone} />
     <span aria-hidden="true">
       ekklesia<span className="text-gold-500">io</span>
     </span>
