@@ -195,7 +195,7 @@ export const Topbar = ({
     >
       <button
         aria-label={tTopbar("openMenu")}
-        className="flex size-11 items-center justify-center rounded-[10px] text-muted hover:bg-surface-secondary lg:hidden"
+        className="flex size-11 shrink-0 items-center justify-center rounded-[10px] text-muted hover:bg-surface-secondary lg:hidden"
         onClick={onMenuClick}
       >
         <MenuIcon size={22} />
@@ -249,7 +249,7 @@ export const Topbar = ({
         />
       )}
 
-      <div className="ml-auto flex items-center gap-2 lg:gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-2 lg:gap-3">
         {canSearch && (
           <button
             aria-expanded={isSearchOpen}

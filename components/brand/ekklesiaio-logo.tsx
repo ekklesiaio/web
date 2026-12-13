@@ -5,6 +5,8 @@ import clsx from "clsx";
  * "on-light": navy figure for paper/white backgrounds.
  * "auto": follows the theme (navy in light, white in dark). The mark is the one
  * place a `dark:` switch is allowed, because it isn't page content.
+ * "quiet-on-dark": muted figure on navy, for the rail's foot, where ekklesiaio
+ * signs rather than leads ("io" stays gold).
  */
 export type BrandTone = "on-dark" | "on-light" | "auto" | "quiet-on-dark";
 
@@ -45,41 +47,39 @@ export const EkklesiaioMark = ({
     viewBox="17 4 46 46"
     width={size}
   >
-    <g>
-      <path
-        d="M22 42V27c0-4 2-7 5-9l13-9 13 9c3 2 5 5 5 9v15"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="5.5"
-      />
-      <path
-        className="stroke-gold-500"
-        d="M40 7v16M34 15h12"
-        fill="none"
-        strokeLinecap="round"
-        strokeWidth="5.5"
-      />
-      <circle cx="40" cy="30" fill="currentColor" r="4.2" />
-      <circle cx="29" cy="32" fill="currentColor" r="3.2" />
-      <circle cx="51" cy="32" fill="currentColor" r="3.2" />
-      <path d="M32 48c0-7 3.3-11 8-11s8 4 8 11" fill="currentColor" />
-      <path
-        d="M23 47c0-5 2.3-8 6-8 2.2 0 3.8 1.1 4.8 3.1"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="4.5"
-      />
-      <path
-        d="M57 47c0-5-2.3-8-6-8-2.2 0-3.8 1.1-4.8 3.1"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="4.5"
-      />
-    </g>
+    <path
+      d="M22 42V27c0-4 2-7 5-9l13-9 13 9c3 2 5 5 5 9v15"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="5.5"
+    />
+    <path
+      className="stroke-gold-500"
+      d="M40 7v16M34 15h12"
+      fill="none"
+      strokeLinecap="round"
+      strokeWidth="5.5"
+    />
+    <circle cx="40" cy="30" fill="currentColor" r="4.2" />
+    <circle cx="29" cy="32" fill="currentColor" r="3.2" />
+    <circle cx="51" cy="32" fill="currentColor" r="3.2" />
+    <path d="M32 48c0-7 3.3-11 8-11s8 4 8 11" fill="currentColor" />
+    <path
+      d="M23 47c0-5 2.3-8 6-8 2.2 0 3.8 1.1 4.8 3.1"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="4.5"
+    />
+    <path
+      d="M57 47c0-5-2.3-8-6-8-2.2 0-3.8 1.1-4.8 3.1"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="4.5"
+    />
   </svg>
 );
 
