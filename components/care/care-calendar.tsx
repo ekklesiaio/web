@@ -670,7 +670,7 @@ export function CareCalendar({
                               </StatusBadge>
                             )}
                             {entry.visibility === "private" && (
-                              <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-subtle">
+                              <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-muted">
                                 <LockClosedIcon
                                   aria-hidden="true"
                                   className="size-3"

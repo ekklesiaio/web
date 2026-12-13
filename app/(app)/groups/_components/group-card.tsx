@@ -44,7 +44,7 @@ function Row({
       <dd
         className={clsx(
           "min-w-0 break-words text-sm leading-[1.4]",
-          missing ? "text-subtle" : "text-foreground",
+          missing ? "text-muted" : "text-foreground",
           clamp && "line-clamp-2",
         )}
       >

@@ -89,12 +89,13 @@ Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEn
   layout itself.
 - **Dashboard shell** — `components/app-shell.tsx` (client; holds the mobile
   sidebar open state + body scroll lock) composes `components/sidebar.tsx`
-  (navy brand rail in both modes: logo, `ChurchContextCard`, Heroicons-outline nav
-  items, collapsible groups via HeroUI `Disclosure`, off-canvas + backdrop below
-  `lg`) and `components/topbar.tsx` (search with Ctrl/⌘ K hint, segmented
-  `ThemeSwitch`, notification bell, account menu (header, Language, My profile, Sign out); below `lg`
-  hamburger + mark + a read-only ministry › church label; below `sm` search collapses
-  behind an icon and the theme options move into the account menu).
+  (navy brand rail in both modes: the church leads, so `ChurchContextCard` is the rail's
+  header, `--topbar-height` tall; Heroicons-outline nav items, collapsible groups via HeroUI
+  `Disclosure`; a quiet ekklesiaio logo signs at the foot; off-canvas + backdrop below `lg`)
+  and `components/topbar.tsx` (one row, exactly `--topbar-height`: search with Ctrl/⌘ K hint,
+  notification bell, account menu (header, Theme, Language, My profile, Sign out, app
+  version); name and role beside the avatar from `xl`; below `lg` hamburger + a read-only
+  church label with the ministry tile; below `sm` search collapses behind an icon).
 - **Brand components** — `components/brand/` holds `EkklesiaioMark` /
   `EkklesiaioLogo` (`tone: "on-dark" | "on-light" | "auto"`) and
   `ChurchContextCard` / `MinistryMark` (ministry › church card on the rail; the

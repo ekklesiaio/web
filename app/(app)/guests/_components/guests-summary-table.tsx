@@ -40,7 +40,7 @@ export default function GuestsSummaryTable({
   const locale = useLocale() as Locale;
   const { root, column, row, cell } = dataTable();
 
-  const notProvided = <span className="text-subtle">{t("notProvided")}</span>;
+  const notProvided = <span className="text-muted">{t("notProvided")}</span>;
 
   return (
     <Table

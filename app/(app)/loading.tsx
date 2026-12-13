@@ -10,7 +10,7 @@ export default function Loading() {
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6">
-      <EkklesiaioMark size={64} tone="auto" />
+      <EkklesiaioMark size={40} tone="auto" />
       <ProgressBar isIndeterminate aria-label={t("label")} className="w-72">
         <ProgressBar.Track>
           <ProgressBar.Fill />

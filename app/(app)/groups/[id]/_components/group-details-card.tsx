@@ -51,7 +51,7 @@ export function GroupDetailsCard({ group }: { group: SmallGroupDetail }) {
   const t = useTranslations("GroupDetailsCard");
   const tDay = useTranslations("Weekdays");
   const { id, meetingDay, meetingAddress, closedAt, members } = group;
-  const notSet = <span className="text-subtle">{t("notSet")}</span>;
+  const notSet = <span className="text-muted">{t("notSet")}</span>;
   const leader = members.find((member) => member.role === "leader");
   const coLeaders = members.filter((member) => member.role === "co_leader");
 
@@ -89,14 +89,14 @@ export function GroupDetailsCard({ group }: { group: SmallGroupDetail }) {
           {leader ? (
             <MemberLink id={leader.person.id} name={leader.person.name} />
           ) : (
-            <span className="text-subtle">
+            <span className="text-muted">
               {closedAt ? t("noActiveLeader") : t("noLeader")}
             </span>
           )}
         </Field>
         <Field icon={UsersIcon} label={t("coLeaders")}>
           {coLeaders.length === 0 ? (
-            <span className="text-subtle">{t("none")}</span>
+            <span className="text-muted">{t("none")}</span>
           ) : (
             coLeaders.map((member, index) => (
               <span key={member.person.id}>

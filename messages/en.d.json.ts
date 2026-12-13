@@ -38,9 +38,7 @@ declare const messages: {
     "prayer": "Prayer"
   },
   "Sidebar": {
-    "home": "ekklesiaio home",
-    "closeMenu": "Close menu",
-    "footer": "Staff app · v{version}"
+    "closeMenu": "Close menu"
   },
   "ChurchContext": {
     "churchCount": "{count, plural, one {# church} other {# churches}}",
@@ -50,7 +48,6 @@ declare const messages: {
   },
   "Topbar": {
     "openMenu": "Open menu",
-    "home": "ekklesiaio home",
     "search": "Search",
     "searchPlaceholder": "Search members…",
     "searchResults": "Members",
@@ -1088,7 +1085,8 @@ declare const messages: {
     "profileSection": "Profile",
     "myProfile": "My profile",
     "sessionSection": "Session",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "appVersion": "Staff app · v{version}"
   },
   "ChurchBlocked": {
     "churchNotSetUp": {

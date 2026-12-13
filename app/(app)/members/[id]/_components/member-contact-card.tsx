@@ -64,7 +64,7 @@ export function MemberContactCard({
   const tSelf = useTranslations("MyProfilePage");
   const locale = useLocale() as Locale;
   const { id, email, phone, address, birthDate, sex } = member;
-  const notProvided = <span className="text-subtle">{t("notProvided")}</span>;
+  const notProvided = <span className="text-muted">{t("notProvided")}</span>;
   const age = birthDate ? ageFromCalendarDate(birthDate) : null;
   const self = variant === "self";
 

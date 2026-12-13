@@ -38,7 +38,7 @@ export default function MembersSummaryTable({
   const locale = useLocale();
   const { root, column, row, cell } = dataTable();
 
-  const notProvided = <span className="text-subtle">{t("notProvided")}</span>;
+  const notProvided = <span className="text-muted">{t("notProvided")}</span>;
 
   return (
     <Table

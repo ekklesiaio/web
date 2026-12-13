@@ -44,7 +44,7 @@ export function GuestContactCard({
 }) {
   const t = useTranslations("GuestContactCard");
   const { id, email, phone, address, sex } = guest;
-  const notProvided = <span className="text-subtle">{t("notProvided")}</span>;
+  const notProvided = <span className="text-muted">{t("notProvided")}</span>;
 
   return (
     <section

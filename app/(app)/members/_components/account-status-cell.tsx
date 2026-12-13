@@ -37,5 +37,5 @@ export function AccountStatusCell({
     );
   }
 
-  return <span className="text-sm text-subtle">{t("none")}</span>;
+  return <span className="text-sm text-muted">{t("none")}</span>;
 }

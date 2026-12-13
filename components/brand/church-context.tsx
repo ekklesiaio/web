@@ -71,7 +71,7 @@ export const MinistryMark = ({
 
 // The card's surface, shared by the static label and the menu trigger.
 const cardClass =
-  "flex items-center gap-2.5 rounded-tile bg-white/6 py-2.5 pr-2.5 pl-3 text-left";
+  "flex items-center gap-3 rounded-tile bg-white/6 py-2 pr-2.5 pl-3 text-left";
 
 type CardLabelProps = {
   context: ChurchContext;
@@ -79,23 +79,23 @@ type CardLabelProps = {
   isPending?: boolean;
 };
 
-/** Logo, ministry (muted, up to two lines) and church (bold, one line). */
+/** Logo, ministry (muted) and church (bold), one line each: the card is the rail's 72px header. */
 const CardLabel = ({ context, isPending = false }: CardLabelProps) => {
   const { ministry, church } = context;
 
   return (
     <>
-      <MinistryMark ministry={ministry} />
+      <MinistryMark ministry={ministry} size={36} />
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
-          className="line-clamp-2 text-xs leading-[1.3] font-medium text-muted-on-dark"
+          className="truncate text-xs leading-[1.3] font-medium text-muted-on-dark"
           title={ministry.name}
         >
           {ministry.name}
         </span>
         <span
           className={clsx(
-            "truncate text-sm leading-[1.3] font-semibold text-white transition-opacity",
+            "truncate text-[15px] leading-[1.3] font-semibold text-white transition-opacity",
             isPending && "opacity-60",
           )}
           title={church.name}
@@ -113,7 +113,7 @@ type ChurchContextCardProps = {
 };
 
 /**
- * Ministry › church card under the sidebar logo. Styled for the navy rail only
+ * Ministry › church card, the sidebar's header. Styled for the navy rail only
  * (same in light and dark).
  *
  * With one church it's a static label (not focusable). With more, the whole
