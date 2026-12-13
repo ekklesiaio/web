@@ -59,6 +59,7 @@
     ]
   },
   "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "stripe@anthropic-plugin-directory": true
   }
 }
