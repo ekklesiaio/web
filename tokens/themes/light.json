@@ -206,7 +206,7 @@
   "rail": {
     "$type": "color",
     "$value": "{color.navy-900}",
-    "$description": "custom: sidebar, same in both modes"
+    "$description": "custom: sidebar, brand navy (dark theme sets a deeper navy)"
   },
   "rail-edge": {
     "$type": "color",

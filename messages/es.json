@@ -1068,7 +1068,7 @@
   "StatTile": {
     "loadError": "No se pudo cargar"
   },
-  "ThemeSwitch": {
+  "ThemeOptions": {
     "label": "Tema",
     "light": "Claro",
     "dark": "Oscuro",

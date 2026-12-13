@@ -7,7 +7,7 @@ import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 
-// The segmented treatment from StatusTabs / ThemeSwitch, sized to fill half of
+// The segmented treatment from StatusTabs, sized to fill half of
 // a 40px group so it lines up with the Birth date input next to it.
 const segmentButton = clsx(
   "h-[34px] w-full min-w-0 justify-center rounded-[7px] px-3.5 text-sm font-semibold",

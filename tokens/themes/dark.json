@@ -186,7 +186,8 @@
   },
   "rail": {
     "$type": "color",
-    "$value": "{color.navy-900}"
+    "$value": "#030C18",
+    "$description": "custom: sidebar in dark, a step below the page (navy-950) so the rail recedes and doesn't read as one more navy-900 card"
   },
   "rail-edge": {
     "$type": "color",

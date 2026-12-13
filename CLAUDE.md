@@ -237,7 +237,7 @@ The ESLint config (`eslint.config.mjs`) auto-fixes and will flag:
 - **`react/jsx-no-literals`** (warning, `app/` and `components/`) — hard-coded JSX text;
   see "Adding UI text".
 - `no-console` is a warning; unused vars prefixed with `_` are allowed.
-- Client components need `"use client"` (see `app-shell.tsx`, `sidebar.tsx`, `topbar.tsx`, `providers.tsx`, `theme-switch.tsx`, `error.tsx`).
+- Client components need `"use client"` (see `app-shell.tsx`, `sidebar.tsx`, `topbar.tsx`, `providers.tsx`, `error.tsx`).
 - `@next/eslint-plugin-next` and `@tanstack/eslint-plugin-query` ship native
   ESLint 9 flat configs and are wired in directly as their own config blocks
   in `eslint.config.mjs` (not via `compat.extends(...)`), since routing a

@@ -6,10 +6,10 @@ import { useEffect, useRef } from "react";
 import { ToggleButton, ToggleButtonGroup } from "@heroui/react";
 import clsx from "clsx";
 
-// Same segmented-control treatment as ThemeSwitch: HeroUI's ToggleButton reads
-// its colors from --toggle-button-* variables, set here to the --segment
-// tokens. The selected label is heading-colored (not accent, as the theme
-// switch's icons are) so the accent count pill carries the emphasis.
+// Segmented control: HeroUI's ToggleButton reads its colors from
+// --toggle-button-* variables, set here to the --segment tokens. The selected
+// label is heading-colored (not accent) so the accent count pill carries the
+// emphasis.
 const segmentButton = clsx(
   "h-[34px] shrink-0 gap-2 rounded-[7px] px-3.5 text-sm font-semibold max-md:h-10",
   "[--toggle-button-bg:transparent] [--toggle-button-bg-hover:transparent] [--toggle-button-bg-pressed:transparent]",

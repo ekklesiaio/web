@@ -1071,7 +1071,7 @@ declare const messages: {
   "StatTile": {
     "loadError": "Couldn't load"
   },
-  "ThemeSwitch": {
+  "ThemeOptions": {
     "label": "Theme",
     "light": "Light",
     "dark": "Dark",

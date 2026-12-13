@@ -72,7 +72,7 @@ export const CLIENT_NAMESPACES = [
   "SmallGroupRole",
   "SignUpForm",
   "SimilarGuests",
-  "ThemeSwitch",
+  "ThemeOptions",
   "Topbar",
   "UserAccountActions",
   "UserMemberActions",

@@ -57,7 +57,7 @@
     --heading: #0B2341; /* custom: page/card titles */
     --eyebrow: #8A5B00; /* custom: gold-800 eyebrow text */
     --subtle: #8D9AAB; /* custom: decorative only (chevrons, hollow dots), not text */
-    --rail: #0B2341; /* custom: sidebar, same in both modes */
+    --rail: #0B2341; /* custom: sidebar, brand navy (dark theme sets a deeper navy) */
     --rail-edge: #0B2341; /* = color.navy-900 */
     --segment: #F1F4F8; /* custom: segmented controls (theme switch). Track and selected pill swap surfaces between modes, so they need their own tokens. */
     --segment-selected: #FFFFFF; /* = color.white */
@@ -115,7 +115,7 @@
     --heading: #F4F6F9; /* = color.heading-on-dark */
     --eyebrow: #F2B544; /* = color.gold-500 */
     --subtle: #5E7391;
-    --rail: #0B2341; /* = color.navy-900 */
+    --rail: #030C18; /* custom: sidebar in dark, a step below the page (navy-950) so the rail recedes and doesn't read as one more navy-900 card */
     --rail-edge: #1F3B60; /* = color.line-on-dark */
     --segment: #0B2341; /* = color.navy-900 */
     --segment-selected: #13325A; /* = color.navy-800 */

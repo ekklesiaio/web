@@ -27,7 +27,7 @@ import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { tv } from "tailwind-variants";
 
-import { THEME_OPTIONS } from "@/components/theme-switch";
+import { THEME_OPTIONS } from "@/components/theme-options";
 import { MinistryMark } from "@/components/brand/church-context";
 import { MenuIcon } from "@/components/icons";
 import { InitialsAvatar, initialsOf } from "@/components/initials-avatar";
@@ -119,7 +119,7 @@ export const Topbar = ({
   const t = useTranslations("AccountMenu");
   const tTopbar = useTranslations("Topbar");
   const tRoles = useTranslations("Roles");
-  const tTheme = useTranslations("ThemeSwitch");
+  const tTheme = useTranslations("ThemeOptions");
   const router = useRouter();
   const currentUser = useCurrentUser();
   // Their roles in the current church (one or more), joined for the menu header.
