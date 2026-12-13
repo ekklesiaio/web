@@ -205,11 +205,6 @@
     "$type": "shadow",
     "$value": "none"
   },
-  "segment-icon-selected": {
-    "$type": "color",
-    "$value": "{color.gold-500}",
-    "$description": "gold-500"
-  },
   "marker-ring": {
     "$type": "color",
     "$value": "rgb(242 181 68 / 0.22)",

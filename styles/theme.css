@@ -59,10 +59,9 @@
     --subtle: #8D9AAB; /* custom: decorative only (chevrons, hollow dots), not text */
     --rail: #0B2341; /* custom: sidebar, brand navy (dark theme sets a deeper navy) */
     --rail-edge: #0B2341; /* = color.navy-900 */
-    --segment: #F1F4F8; /* custom: segmented controls (theme switch). Track and selected pill swap surfaces between modes, so they need their own tokens. */
+    --segment: #F1F4F8; /* custom: segmented controls (StatusTabs, the member form's sex field). Track and selected pill swap surfaces between modes, so they need their own tokens. */
     --segment-selected: #FFFFFF; /* = color.white */
     --segment-shadow: 0 1px 2px rgb(11 35 65 / 0.12);
-    --segment-icon-selected: #8A5B00; /* gold-800 outline around the gold fill: gold-500 alone is ~1.7:1 on white */
     --marker-ring: #FDF1D8; /* custom: halo around the gold "current" timeline marker gold-100 */
     --overlay-border: #E2E5EA; /* custom: menus that sit on the page (church menu). HeroUI popovers have no border, and its --overlay-shadow is shared with modals, selects, tooltips and toasts, so these are scoped to the menus that use them. = --border */
     --overlay-menu-shadow: 0 12px 32px rgb(11 35 65 / 0.16), 0 2px 6px rgb(11 35 65 / 0.08);
@@ -120,7 +119,6 @@
     --segment: #0B2341; /* = color.navy-900 */
     --segment-selected: #13325A; /* = color.navy-800 */
     --segment-shadow: none;
-    --segment-icon-selected: #F2B544; /* gold-500 */
     --marker-ring: rgb(242 181 68 / 0.22); /* gold-500 at 22% */
     --overlay-border: #2E4A70; /* = --field-border: --border vanishes on navy-800 */
     --overlay-menu-shadow: 0 12px 32px rgb(0 0 0 / 0.45);

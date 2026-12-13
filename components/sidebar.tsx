@@ -276,7 +276,7 @@ export const Sidebar = ({
           // --focus covers HeroUI controls (ring-focus); --shadow-focus covers
           // our plain links (the global :focus-visible rule).
           "fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-rail-edge bg-rail text-on-dark",
-          "[--focus:var(--color-gold-500)] [--shadow-focus:0_0_0_2px_var(--color-navy-900),0_0_0_4px_var(--color-gold-500)]",
+          "[--focus:var(--color-gold-500)] [--shadow-focus:0_0_0_2px_var(--rail),0_0_0_4px_var(--color-gold-500)]",
           "transition-transform duration-200 ease-out",
           "lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",

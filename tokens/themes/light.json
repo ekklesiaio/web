@@ -215,7 +215,7 @@
   "segment": {
     "$type": "color",
     "$value": "{color.navy-50}",
-    "$description": "custom: segmented controls (theme switch). Track and selected pill swap surfaces between modes, so they need their own tokens."
+    "$description": "custom: segmented controls (StatusTabs, the member form's sex field). Track and selected pill swap surfaces between modes, so they need their own tokens."
   },
   "segment-selected": {
     "$type": "color",
@@ -224,11 +224,6 @@
   "segment-shadow": {
     "$type": "shadow",
     "$value": "0 1px 2px rgb(11 35 65 / 0.12)"
-  },
-  "segment-icon-selected": {
-    "$type": "color",
-    "$value": "{color.gold-800}",
-    "$description": "gold-800 outline around the gold fill: gold-500 alone is ~1.7:1 on white"
   },
   "marker-ring": {
     "$type": "color",
