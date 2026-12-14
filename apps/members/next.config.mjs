@@ -1,3 +1,5 @@
+import path from "node:path";
+
 import createNextIntlPlugin from "next-intl/plugin";
 
 // Finds i18n/request.ts (next-intl's per-request locale + messages) by its
@@ -23,6 +25,7 @@ const nextConfig = {
   // actually loads, for a small container image. public/ and .next/static are NOT included;
   // the Dockerfile must copy them, or pages render without JS/CSS while /api/health stays 200.
   output: "standalone",
+  outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   // Shown in the sidebar footer. pnpm sets npm_package_version when it runs a
   // package.json script (dev/build), so this is the version at build time.
   env: {

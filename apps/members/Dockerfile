@@ -34,13 +34,14 @@ RUN --mount=type=cache,target=/root/.npm \
 RUN --mount=type=bind,source=package.json,target=package.json \
     --mount=type=bind,source=pnpm-lock.yaml,target=pnpm-lock.yaml \
     --mount=type=bind,source=pnpm-workspace.yaml,target=pnpm-workspace.yaml \
+    --mount=type=bind,source=apps/members/package.json,target=apps/members/package.json \
     --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
 # After the install, so editing source doesn't reinstall dependencies.
 COPY . .
 # No env vars: config is validated on first use at run time (getEnv() in lib/env/server.ts).
-RUN pnpm run build
+RUN pnpm --filter @ekklesiaio/members... build
 
 ################################################################################
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS final
@@ -55,20 +56,20 @@ ENV NODE_ENV=production \
 
 # standalone/ holds server.js plus the traced node_modules. It leaves out .next/static and public/;
 # without them pages render with no CSS/JS while /api/health stays 200.
-COPY --from=build /usr/src/app/.next/standalone ./
-COPY --from=build /usr/src/app/.next/static ./.next/static
-COPY --from=build /usr/src/app/public ./public
+COPY --from=build /usr/src/app/apps/members/.next/standalone ./
+COPY --from=build /usr/src/app/apps/members/.next/static ./apps/members/.next/static
+COPY --from=build /usr/src/app/apps/members/public ./apps/members/public
 
 # Code stays root-owned, so the app can't modify it. Only Next's two cache directories are
 # writable: /_next/image writes optimized images to .next/cache, and since Next 16.5 prerendered
 # routes (/manifest.webmanifest, /icon.svg) update .next/server/route-cache. The rest of
 # .next/server is compiled code and stays read-only.
-RUN mkdir -p .next/cache .next/server/route-cache \
-    && chown node:node .next/cache .next/server/route-cache
+RUN mkdir -p apps/members/.next/cache apps/members/.next/server/route-cache \
+    && chown node:node apps/members/.next/cache apps/members/.next/server/route-cache
 
 USER node
 
 EXPOSE 3000
 
 # Exec form, so node runs as PID 1 and receives SIGTERM directly.
-CMD ["node", "server.js"]
+CMD ["node", "apps/members/server.js"]

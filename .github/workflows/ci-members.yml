@@ -1,0 +1,50 @@
+name: CI (members)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/members/**
+      - packages/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .github/workflows/ci-members.yml
+  pull_request:
+    paths:
+      - apps/members/**
+      - packages/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .github/workflows/ci-members.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-members-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @ekklesiaio/members test
+
+      - run: pnpm --filter @ekklesiaio/members exec tsc --noEmit
+
+      - run: pnpm --filter @ekklesiaio/members exec eslint .
+
+      - run: pnpm tokens --check

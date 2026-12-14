@@ -58,22 +58,24 @@ change to colors, fonts, radii, shadows or the theme, read "Design tokens" below
 Package manager is **pnpm 12.29.0**, pinned in `package.json` (`devEngines` + `packageManager`).
 Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEngines`.
 
+This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run from `web/` unless noted.
+
 - `pnpm install` — install dependencies
-- `pnpm dev` — dev server at http://localhost:3001
-- `pnpm build` — production build
-- `pnpm start` — serve the production build
+- `pnpm dev` — dev server at http://localhost:3001 (`@ekklesiaio/members`)
+- `pnpm build` — production build (`@ekklesiaio/members`)
+- `pnpm start` — serve the production build (`@ekklesiaio/members`)
 - `pnpm tokens` — regenerate `styles/brand.css` and `styles/theme.css` from `tokens/`
   (`pnpm tokens --check` exits 1 if they're out of date; run it before committing token changes)
-- `pnpm lint` — ESLint with `--fix` (auto-formats; there is no separate Prettier script — Prettier runs through `eslint-plugin-prettier`)
-- `pnpm test` — run unit and integration tests with Vitest (`pnpm test:watch` for watch mode; configured in `vitest.config.ts`)
-- `pnpm exec tsc --noEmit` — type-check (tsconfig is `noEmit`, so this is the only way to check types without a build)
-- `docker build -t web:dev .` then `pnpm smoke web:dev` — build the production image and
+- `pnpm lint` — ESLint with `--fix` across all workspace packages (auto-formats; there is no separate Prettier script — Prettier runs through `eslint-plugin-prettier`)
+- `pnpm test` — run unit and integration tests with Vitest for `@ekklesiaio/members` (`pnpm test:all` runs across all workspace packages; configured in `vitest.config.ts`)
+- `pnpm --filter @ekklesiaio/members exec tsc --noEmit` — type-check (tsconfig is `noEmit`, so this is the only way to check types without a build)
+- `docker build -f apps/members/Dockerfile -t web:dev .` then `pnpm smoke web:dev` — build the production image and
   smoke-test it (health, a `/_next/static` CSS file, `/_next/image` through sharp). Run it after any
   change to the `Dockerfile`, `.dockerignore`, `next.config.mjs` or dependencies
 
 ## Architecture
 
-- **Next.js 16 App Router** (`app/`). There are three layouts:
+- **Next.js 16 App Router** (`apps/members/app/`). There are three layouts:
   - `app/layout.tsx` (root): fonts, metadata and `Providers` only.
   - `app/(app)/layout.tsx`: the session check (redirects to `/sign-in`,
     `/needs-verification` or `/needs-role`), `UserProvider`, and `<AppShell>`
@@ -168,7 +170,7 @@ Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEn
   `--font-figtree` → `font-sans`), Newsreader (`--font-newsreader` →
   `font-display`), Inter (wordmark only, `--font-inter` → `font-logo`); all three
   `.variable`s go on `<html>` (`brand.css` reads them on `:root`).
-- **Path alias** — `@/*` maps to the repo root (`@/config/site`, `@/components/sidebar`).
+- **Path alias** — `@/*` maps to `apps/members/` (`@/config/site`, `@/components/sidebar`).
 
 ## Design tokens
 

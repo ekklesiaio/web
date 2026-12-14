@@ -24,13 +24,20 @@ const fail = (msg) => {
 };
 const details = (r) => [r.error?.message, r.stdout, r.stderr].filter(Boolean).join('\n') || `Exit status: ${r.status}`;
 
+const pkgDirFor = (rel) => {
+  const m = rel.match(/^((?:apps|packages)\/[^/]+)\//);
+  return m ? path.join(root, m[1]) : null;
+};
+
 if (input.hook_event_name === 'PostToolUse') {
   const name = input.tool_input?.file_path || input.tool_input?.path;
   if (!name || !lintable(name)) process.exit(0);
   const file = path.resolve(root, name);
-  const relative = path.relative(root, file);
+  const relative = path.relative(root, file).replaceAll('\\', '/');
   if (relative.startsWith('..') || path.isAbsolute(relative)) process.exit(0);
-  const r = run('pnpm', ['exec', 'eslint', '--quiet', file]);
+  const pkgDir = pkgDirFor(relative);
+  if (!pkgDir) process.exit(0);
+  const r = run('pnpm', ['--dir', pkgDir, 'exec', 'eslint', '--quiet', file]);
   if (r.status !== 0) fail(`ESLint failed for ${file}:\n${details(r)}`);
   process.exit(0);
 }
@@ -43,14 +50,20 @@ if (diff.status !== 0 || untracked.status !== 0) fail(`Could not list changed fi
 const changed = [...diff.stdout.split('\n'), ...untracked.stdout.split('\n')]
   .filter((f) => f && existsSync(path.join(root, f)));
 const errors = [];
-const files = changed.filter(lintable);
-if (files.length) {
-  const r = run('pnpm', ['exec', 'eslint', '--quiet', ...files]);
-  if (r.status !== 0) errors.push(`ESLint:\n${details(r)}`);
-  const t = run('pnpm', ['exec', 'tsc', '--noEmit', '--pretty', 'false']);
-  if (t.status !== 0) errors.push(`tsc:\n${details(t).split('\n').slice(0, 40).join('\n')}`);
+const filesByPkg = new Map();
+for (const f of changed.filter(lintable)) {
+  const pkgDir = pkgDirFor(f);
+  if (!pkgDir) continue;
+  if (!filesByPkg.has(pkgDir)) filesByPkg.set(pkgDir, []);
+  filesByPkg.get(pkgDir).push(path.join(root, f));
 }
-if (changed.some((f) => f.startsWith('tokens/') || /^styles\/(brand|theme)\.css$/.test(f))) {
+for (const [pkgDir, pkgFiles] of filesByPkg) {
+  const r = run('pnpm', ['--dir', pkgDir, 'exec', 'eslint', '--quiet', ...pkgFiles]);
+  if (r.status !== 0) errors.push(`ESLint (${path.relative(root, pkgDir)}):\n${details(r)}`);
+  const t = run('pnpm', ['--dir', pkgDir, 'exec', 'tsc', '--noEmit', '--pretty', 'false']);
+  if (t.status !== 0) errors.push(`tsc (${path.relative(root, pkgDir)}):\n${details(t).split('\n').slice(0, 40).join('\n')}`);
+}
+if (changed.some((f) => /^(?:apps|packages)\/[^/]+\/(?:tokens\/|styles\/(brand|theme)\.css$)/.test(f))) {
   const k = run('pnpm', ['tokens', '--check']);
   if (k.status !== 0) errors.push(`pnpm tokens --check failed (edit tokens/*.json, then run pnpm tokens):\n${details(k)}`);
 }

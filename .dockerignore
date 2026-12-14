@@ -11,19 +11,19 @@
 
 # Host installs and build output. node_modules has native binaries for the host OS.
 **/node_modules
-.next
-next-env.d.ts
-*.tsbuildinfo
+**/.next
+**/next-env.d.ts
+**/*.tsbuildinfo
 
 # Docker's own files and dev-only tooling: next build doesn't run ESLint or Prettier.
-Dockerfile
+**/Dockerfile
 .dockerignore
 .editorconfig
 .gitattributes
 .gitignore
 .prettierrc
-eslint.config.mjs
-scripts
+**/eslint.config.mjs
+**/scripts
 
 # Docs and editor/agent/CI config.
 **/*.md

@@ -141,14 +141,14 @@ const landingHeader = (notes) =>
 
 // The landing repo (GitHub ekklesiaio/landing) is cloned as `landing`; older clones used the other names.
 const LANDING_FOLDERS = ["landing", "ekklesiaio-landing", "landing-page"];
-const landingFolder = LANDING_FOLDERS.find((name) => existsSync(join(root, "..", name, "brand")));
+const landingFolder = LANDING_FOLDERS.find((name) => existsSync(join(root, "..", "..", "..", name, "brand")));
 
 const outputs = [
   ["styles/brand.css", brandCss()],
   ["styles/theme.css", themeCss()],
 ];
 if (landingFolder) {
-  outputs.push([`../${landingFolder}/brand/theme.css`, brandCss(LANDING_NOTES, LANDING_ALIASES, landingHeader)]);
+  outputs.push([`../../../${landingFolder}/brand/theme.css`, brandCss(LANDING_NOTES, LANDING_ALIASES, landingHeader)]);
 } else {
   console.log(
     `tokens: the landing repo (../${LANDING_FOLDERS.join(" or ../")}) is not next to web, skipping the landing copy`,
