@@ -17,7 +17,24 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | --- | --- | --- |
 | 1.1 Workspace root + move into `apps/members` | ✅ | `b403324` |
 | 1.2 Extract `packages/ui` (`@ekklesiaio/ui`) | ✅ | `f3d28c8` |
-| 1.3 Review fixes (next-intl precompile, `MemberStatus`, docs) | ✅ | (committed in review fixes) |
+| 1.3 Review fixes (next-intl precompile, `MemberStatus`, docs) | ✅ | `8f2d8de` |
+
+### Browser checks
+
+Verified locally (`http://localhost:3001`, signed in as Admin `lrpalaciosdev@gmail.com`) via `browser-verifier` on `feature/web-monorepo`:
+
+| Check | Viewports | Result | Notes |
+| --- | --- | --- | --- |
+| 1. Dashboard (`/`) | 1440, 1024, 390 | PASS | `es` & `en` nav, greeting, search placeholder, NotificationBell; zero raw ICU syntax, no horizontal overflow (Chrome clamped 390px window to 819px CSS width at 125% zoom) |
+| 2. Members list (`/members`) | 1440, 1024, 390 | PASS | `Miembros`, `DataTable` (`Mostrando 1–54 de 54`, 54 `Abrir` actions), zero raw ICU syntax |
+| 3. Group detail (`/groups` → `/groups/1`) | 1440, 1024, 390 | PASS | `GP - #1` and detail cards rendered cleanly, no overflow |
+| 4. Report detail (`/groups/reports/14`) | 1440, 1024, 390 | PASS | Local date/time, author line, report sections & care section rendered cleanly |
+| 5. Guest detail (`/guests` → `/guests/1`) | 1440, 1024, 390 | PASS | `Ana Rivas Cuadra`, `Invitado` badge, `PersonTabs` (`Perfil`/`Historial`) |
+| 6. User menu, church switcher, `en`/`es` & dark mode | 1440 | PASS | Account menu (`en`/`es`), `Staff app · v0.0.1` / `App del personal · v0.0.1`, dark mode (`html.dark`, bg `rgb(8, 26, 49)`), `ChurchContextCard` switcher; restored to `es` + light |
+
+- **Console errors:** none
+- **Failed requests:** none
+- **Not checked:** other user roles (open-only check on signed-in Admin session); inactive guest badge/reason chip (`/guests/1` is active).
 
 ### Decisions and deviations
 
