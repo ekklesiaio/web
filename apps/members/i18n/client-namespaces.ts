@@ -37,7 +37,6 @@ export const CLIENT_NAMESPACES = [
   "MemberAccountActions",
   "MemberForm",
   "MembersBrowser",
-  "MemberStatus",
   "ReactivateGuestDialog",
   "ReactivateMemberDialog",
   "MemberStatusCard",

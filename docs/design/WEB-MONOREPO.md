@@ -16,7 +16,8 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | Stage | Status | Commit |
 | --- | --- | --- |
 | 1.1 Workspace root + move into `apps/members` | ✅ | `b403324` |
-| 1.2 Extract `packages/ui` (`@ekklesiaio/ui`) | ✅ | (committed in Stage 1.2) |
+| 1.2 Extract `packages/ui` (`@ekklesiaio/ui`) | ✅ | `f3d28c8` |
+| 1.3 Review fixes (next-intl precompile, `MemberStatus`, docs) | ✅ | (committed in review fixes) |
 
 ### Decisions and deviations
 

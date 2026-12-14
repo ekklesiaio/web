@@ -14,7 +14,7 @@ const withNextIntl = createNextIntlPlugin({
     // Compiles ICU messages at build time, so the message parser stays out of the client bundle.
     messages: {
       format: "json",
-      path: "./messages",
+      path: ["./messages", "../../packages/ui/messages"],
       locales: ["en", "es"],
       precompile: true,
     },

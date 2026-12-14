@@ -13,6 +13,7 @@ export const UI_CLIENT_NAMESPACES = [
   "ErrorState",
   "GuestInactiveReason",
   "GuestStatus",
+  "MemberStatus",
   "Nav",
   "Notifications",
   "Roles",

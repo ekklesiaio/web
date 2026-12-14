@@ -64,7 +64,7 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
 - `pnpm dev` — dev server at http://localhost:3001 (`@ekklesiaio/members`)
 - `pnpm build` — production build (`@ekklesiaio/members`)
 - `pnpm start` — serve the production build (`@ekklesiaio/members`)
-- `pnpm tokens` — regenerate `styles/brand.css` and `styles/theme.css` from `tokens/`
+- `pnpm tokens` — regenerate `packages/ui/styles/brand.css` and `packages/ui/styles/theme.css` from `packages/ui/tokens/`
   (`pnpm tokens --check` exits 1 if they're out of date; run it before committing token changes)
 - `pnpm lint` — ESLint with `--fix` across all workspace packages (auto-formats; there is no separate Prettier script — Prettier runs through `eslint-plugin-prettier`)
 - `pnpm test` — run unit and integration tests with Vitest for `@ekklesiaio/members` (`pnpm test:all` runs across all workspace packages; configured in `vitest.config.ts`)
@@ -131,13 +131,13 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
   `TextField` + `InputGroup.Prefix/Input/Suffix`, `Kbd.Abbr/Content` in
   `components/topbar.tsx`; `Disclosure.Trigger/Content/Body/Indicator` in
   `components/sidebar.tsx`). Check current v3 docs rather than assuming v2 props.
-- **Tailwind CSS v4** — configured entirely in `styles/globals.css` via
-  `@import "tailwindcss"`, `@import "@heroui/styles"`, `@import "./brand.css"`
+- **Tailwind CSS v4** — configured entirely in `apps/members/styles/globals.css` via
+  `@import "tailwindcss"`, `@import "@heroui/styles"`, `@import "@ekklesiaio/ui/styles/brand.css"`
   (brand palette, fonts, display sizes, radii, shadows as `@theme` variables),
-  `@import "./theme.css"` (the brand mapped onto HeroUI's theme variables, light +
+  `@import "@ekklesiaio/ui/styles/theme.css"` (the brand mapped onto HeroUI's theme variables, light +
   dark), a `dark` custom variant, the focus-halo rule and an `@theme inline` block
   exposing custom semantic tokens as utilities. **`brand.css` and `theme.css` are
-  generated from `tokens/`** (see "Design tokens"). There is no `tailwind.config.*`
+  generated from `packages/ui/tokens/`** (see "Design tokens"). There is no `tailwind.config.*`
   file. PostCSS uses `@tailwindcss/postcss`.
 - **Roles and permissions** — what a role can do is decided only in auth-server's
   `src/permissions/statements.ts`, which ships the computed `permissions` in the session
@@ -170,18 +170,18 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
   `--font-figtree` → `font-sans`), Newsreader (`--font-newsreader` →
   `font-display`), Inter (wordmark only, `--font-inter` → `font-logo`); all three
   `.variable`s go on `<html>` (`brand.css` reads them on `:root`).
-- **Path alias** — `@/*` maps to `apps/members/` (`@/config/site`, `@/components/sidebar`).
+- **Path alias** — `@/*` maps to `apps/members/` (`@/config/site`, `@ekklesiaio/ui/shell`).
 
 ## Design tokens
 
-`tokens/` (W3C DTCG JSON) is the **source of truth for the ekklesiaio brand**, for this app and
+`packages/ui/tokens/` (W3C DTCG JSON) is the **source of truth for the ekklesiaio brand**, for this app and
 for the design system and landing page that are synced from it. Full guide:
 `docs/design/README.md`.
 
-- `tokens/brand.json` → `styles/brand.css` (`@theme`: `--color-navy-900` → `bg-navy-900`, …),
+- `packages/ui/tokens/brand.json` → `packages/ui/styles/brand.css` (`@theme`: `--color-navy-900` → `bg-navy-900`, …),
   and also → `../landing/brand/theme.css` (or `../ekklesiaio-landing/`, `../landing-page/`) when that sibling repo is checked out (commit it
-  there too; it keeps the landing page's own names via `LANDING_ALIASES` in `tokens/build.mjs`).
-  `tokens/themes/{light,dark}.json` → `styles/theme.css` (`--background`, `--accent`, …).
+  there too; it keeps the landing page's own names via `LANDING_ALIASES` in `packages/ui/tokens/build.mjs`).
+  `packages/ui/tokens/themes/{light,dark}.json` → `packages/ui/styles/theme.css` (`--background`, `--accent`, …).
 - **Never edit `styles/brand.css` or `styles/theme.css`.** Change the JSON, run `pnpm tokens`,
   commit the JSON and the generated CSS together (`pnpm tokens --check` must pass).
 - A new semantic token goes in both `themes/light.json` and `themes/dark.json`, with a
