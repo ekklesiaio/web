@@ -1,4 +1,4 @@
-import { title } from "@/components/primitives";
+import { title } from "@ekklesiaio/ui/components/primitives";
 
 // Eyebrow + display title at the top of a detail-page card.
 export function DetailCardHeading({

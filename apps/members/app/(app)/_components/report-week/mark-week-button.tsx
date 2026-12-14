@@ -4,11 +4,10 @@ import { useState } from "react";
 import { Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { CalendarXIcon } from "@ekklesiaio/ui/components/icons";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { MarkWeekDialog, type MarkWeekTarget } from "./mark-week-dialog";
-
-import { CalendarXIcon } from "@/components/icons";
-import { showToast } from "@/components/toast-host";
 
 const buttonClass = "h-11 gap-2 px-4 font-semibold max-sm:w-full";
 

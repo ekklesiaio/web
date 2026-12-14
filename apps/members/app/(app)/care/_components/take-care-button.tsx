@@ -4,9 +4,9 @@ import { Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { takeCareAction } from "@/app/(app)/_actions/care-actions";
-import { showToast } from "@/components/toast-host";
 
 /**
  * *Take it* on a care nobody owns (rule 25): posts `take`, then opens the care. A care someone

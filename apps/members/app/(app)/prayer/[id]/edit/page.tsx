@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { RequestForm } from "../../_components/request-form";
 
-import { ApiError } from "@/api/api-client";
 import { getPrayerRequest } from "@/api/prayer-requests-api/client";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -1,28 +1,34 @@
 "use client";
 
 import type { ChurchPerson, OpenInvitation } from "../_lib/church-users";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useMemo, useState } from "react";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, Table } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
+import {
+  DataTableFooter,
+  dataTable,
+} from "@ekklesiaio/ui/components/data-table";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
+import {
+  useCurrentUser,
+  usePermissions,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatLocalDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { PersonMenu, useCanActOn } from "./person-menu";
 import { RoleBadges } from "./role-badge";
+import { PersonMenu, useCanActOn } from "./person-menu";
 
-import { DataTableFooter, dataTable } from "@/components/data-table";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { SavedToast } from "@/components/saved-toast";
 import { SearchField } from "@/components/search-field";
-import { StatusBadge } from "@/components/status-badge";
-import { card, title } from "@/components/primitives";
-import { authClient } from "@/lib/auth/auth-client";
-import { can } from "@/lib/auth/permissions";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
-import { useCurrentUser, usePermissions } from "@/lib/contexts/user-context";
-import { formatLocalDate } from "@/lib/format-date";
 import { normalizeText } from "@/lib/normalize-text";
 
 type Notice = (message: string, tone?: "success" | "danger") => void;

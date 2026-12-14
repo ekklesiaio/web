@@ -1,12 +1,14 @@
 "use client";
 
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useState, useTransition } from "react";
 import { ArrowUturnLeftIcon } from "@heroicons/react/24/outline";
 import { Button, Modal } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
+import { formatCalendarRange } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   type MarkedWeek,
@@ -17,8 +19,6 @@ import {
 } from "./week-dialog";
 
 import { undoNoMeetingWeekAction } from "@/app/(app)/_actions/no-meeting-week-actions";
-import { showToast } from "@/components/toast-host";
-import { formatCalendarRange } from "@/lib/format-date";
 
 /**
  * **Undo** on the week banner and its confirm: deletes the no meetings still linked to the week.

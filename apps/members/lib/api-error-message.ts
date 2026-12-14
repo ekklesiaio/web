@@ -3,10 +3,9 @@ import "server-only";
 import type { CareDraftFailure } from "@/api/care-log-api/types";
 
 import { getTranslations } from "next-intl/server";
-
-import { ApiError } from "@/api/api-client";
-import { formatCalendarDate } from "@/lib/format-date";
-import { getLocale } from "@/lib/locale";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
 
 /** The report errors the form tells apart (cross-repo spec, "Errors the staff app tells apart"). */
 export type ReportErrorKind =

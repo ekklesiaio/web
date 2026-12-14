@@ -1,8 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-
-import { StatusBadge } from "@/components/status-badge";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 // Neutral with a hollow dot: out of the church's current life, but not an error.
 export function InactiveBadge() {

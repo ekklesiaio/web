@@ -1,11 +1,10 @@
 import type { GuestListItem } from "@/api/guests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-
-import { textLink } from "@/components/primitives";
-import { formatCalendarDate } from "@/lib/format-date";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 // Where a guest is: their group and since when, "Not in a group" with when and why they left, or
 // for an inactive guest the date they left over the reason (private: empty without

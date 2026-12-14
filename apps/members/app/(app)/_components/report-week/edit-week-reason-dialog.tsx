@@ -1,12 +1,14 @@
 "use client";
 
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { PencilIcon } from "@heroicons/react/24/outline";
 import { Button, Modal } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
+import { formatCalendarRange } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   type MarkedWeek,
@@ -18,8 +20,6 @@ import {
 } from "./week-dialog";
 
 import { updateNoMeetingWeekReasonAction } from "@/app/(app)/_actions/no-meeting-week-actions";
-import { showToast } from "@/components/toast-host";
-import { formatCalendarRange } from "@/lib/format-date";
 
 function EditWeekReasonForm({
   week,

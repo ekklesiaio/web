@@ -3,6 +3,8 @@ import type { Settled } from "@/lib/settle";
 
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { hasPermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { NoGroupsCard } from "../no-groups-card";
 
@@ -20,8 +22,6 @@ import { weekTitle } from "./week-title";
 
 import { getMe } from "@/api/members-api/client";
 import { addDays } from "@/app/(app)/groups/reports/_lib/meeting-dates";
-import { textLink, title } from "@/components/primitives";
-import { hasPermission } from "@/lib/auth/get-permissions";
 import { weekAround } from "@/lib/calendar-week";
 
 /**

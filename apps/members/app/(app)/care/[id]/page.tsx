@@ -4,7 +4,7 @@ import type {
   CareVisibility,
 } from "@/api/care-cases-api/types";
 import type { CareLogCare } from "@/components/care/care-log-form";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { ReactNode } from "react";
 
 import {
@@ -18,6 +18,18 @@ import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import {
+  getPermissions,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  formatCalendarShortDate,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { CareActionsBar } from "./_components/care-actions-bar";
 import { CareStream } from "./_components/care-stream";
@@ -25,25 +37,16 @@ import { EditCareButton } from "./_components/edit-care-button";
 import { MarkCareRead } from "./_components/mark-care-read";
 import { OwnersCard } from "./_components/owners-card";
 
-import { ApiError } from "@/api/api-client";
 import { getCare } from "@/api/care-cases-api/client";
 import { getMe } from "@/api/members-api/client";
-import { card } from "@/components/primitives";
 import { SourceLine } from "@/components/report-timeline/timeline-care-row";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { StatusBadge } from "@/components/status-badge";
-import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { careStatusBadge, CHECK_IN_TONE } from "@/lib/care-format";
 import {
   churchDateOf,
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import {
-  formatCalendarShortDate,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
 import { formatListParts } from "@/lib/format-list";
 import { personHref } from "@/lib/person-href";
 

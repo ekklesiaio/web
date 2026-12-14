@@ -8,11 +8,10 @@ import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { title } from "@ekklesiaio/ui/components/primitives";
 
 import { DeactivateMemberDialog } from "./deactivate-member-dialog";
 import { LeaderBlockDialog } from "./leader-block-dialog";
-
-import { title } from "@/components/primitives";
 
 // The danger section at the end of the right column of an active member (same look as *Close this
 // group*). Only rendered with `members: setStatus`. Success reloads the page with `?saved=…`,

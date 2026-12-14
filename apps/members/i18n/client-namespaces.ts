@@ -1,5 +1,7 @@
 import type { Messages } from "next-intl";
 
+import { UI_CLIENT_NAMESPACES } from "@ekklesiaio/ui/i18n/client-namespaces";
+
 /**
  * The only message namespaces sent to the browser. Server Components
  * translate on the server and ship plain text, so their namespaces never
@@ -10,21 +12,15 @@ import type { Messages } from "next-intl";
  * This list is what the client pays for, so keep it reviewable.
  */
 export const CLIENT_NAMESPACES = [
+  ...UI_CLIENT_NAMESPACES,
   "AcceptInvite",
-  "AccountMenu",
   "AccountStatus",
   "AddGuestDialog",
-  "AuthErrors",
   "Care",
   "CareCalendar",
   "CareLog",
-  "ChurchContext",
   "ChurchRoles",
   "ChurchUsers",
-  "ConfirmDialog",
-  "Conversations",
-  "DataTable",
-  "ErrorState",
   "ForgotPasswordForm",
   "GroupClose",
   "GroupForm",
@@ -33,9 +29,7 @@ export const CLIENT_NAMESPACES = [
   "GroupMembersCard",
   "GroupsBrowser",
   "GuestForm",
-  "GuestInactiveReason",
   "GuestRowMenu",
-  "GuestStatus",
   "GuestStatusCard",
   "GuestStatusToast",
   "GuestsBrowser",
@@ -50,11 +44,9 @@ export const CLIENT_NAMESPACES = [
   "LeaderBlockDialog",
   "DeactivateGuestDialog",
   "DeactivateMemberDialog",
-  "Nav",
   "NeedsRolePage",
   "NoMeetingDialog",
   "NotificationSettings",
-  "Notifications",
   "NoMeetingWeek",
   "PasswordField",
   "PeopleToCheckOn",
@@ -66,14 +58,10 @@ export const CLIENT_NAMESPACES = [
   "ReportTimeline",
   "ResendVerificationButton",
   "ResetPasswordForm",
-  "Roles",
-  "Sidebar",
   "SignInForm",
   "SmallGroupRole",
   "SignUpForm",
   "SimilarGuests",
-  "ThemeOptions",
-  "Topbar",
   "UserAccountActions",
   "UserMemberActions",
   "UserStatus",

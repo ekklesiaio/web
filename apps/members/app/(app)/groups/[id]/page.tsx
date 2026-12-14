@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
-import type { Permissions } from "@/lib/auth/permissions";
+import type { Permissions } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import {
+  can,
+  canWatchGroups,
+  reportAccess,
+} from "@ekklesiaio/ui/lib/auth/permissions";
+import { getCurrentSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/small-group-access";
 
 import { CloseGroupCard } from "./_components/close-group-card";
 import { GroupDetailHeader } from "./_components/group-detail-header";
@@ -19,11 +27,7 @@ import {
   getWatchedGroups,
 } from "@/api/notifications-api/client";
 import { loadGroup } from "@/app/(app)/groups/_lib/load-group";
-import { SavedToast } from "@/components/saved-toast";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can, canWatchGroups, reportAccess } from "@/lib/auth/permissions";
-import { getCurrentSmallGroupAccess } from "@/lib/auth/small-group-access";
 import { settle } from "@/lib/settle";
 
 /**

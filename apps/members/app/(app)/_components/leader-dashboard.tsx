@@ -1,5 +1,5 @@
 import type { ReportSummaryGroup } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { Settled } from "@/lib/settle";
 
 import {
@@ -14,6 +14,10 @@ import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { card, textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { Greeting, TodayDate } from "./dashboard-greeting";
 import { CareNeedingAttentionCard } from "./care-needing-attention-card";
@@ -25,17 +29,13 @@ import { getMe } from "@/api/members-api/client";
 import { getSmallGroupReportSummary } from "@/api/small-groups-api/client";
 import { NoMeetingButton } from "@/app/(app)/groups/reports/_components/no-meeting-button";
 import { weekdayOf } from "@/app/(app)/groups/reports/_lib/meeting-dates";
-import { EmptyState } from "@/components/empty-state";
 import { GuestsBadge } from "@/components/guests-badge";
-import { card, textLink, title } from "@/components/primitives";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { StatusBadge } from "@/components/status-badge";
 import {
   formatChurchTime,
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 import { WEEKDAY_KEYS } from "@/lib/weekdays";
 
 async function GroupCard({

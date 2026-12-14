@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 // Shown while the user loads: header, then the account and linked member cards.
 export default function UserDetailLoading() {

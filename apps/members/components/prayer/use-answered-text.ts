@@ -1,11 +1,11 @@
 "use client";
 
 import type { AnsweredRow } from "@/lib/prayer";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useLocale, useTranslations } from "next-intl";
+import { formatCalendarMediumDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { formatCalendarMediumDate } from "@/lib/format-date";
 import { plainFirstNames } from "@/lib/prayer";
 
 /**

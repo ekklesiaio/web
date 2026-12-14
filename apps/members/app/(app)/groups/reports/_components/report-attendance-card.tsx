@@ -4,12 +4,19 @@ import type {
   ReportAttendance,
   SubmittedReportDetail,
 } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import {
+  formatCalendarDate,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { ConversationIndicator } from "./conversation-indicator";
 import { ConversationSummary } from "./conversation-summary";
@@ -19,15 +26,8 @@ import { formatChurchSunday } from "@/app/(app)/groups/reports/_lib/format-churc
 import { personKey } from "@/app/(app)/groups/reports/_lib/person";
 import { CareChips } from "@/components/care/care-chips";
 import { CareMenu } from "@/components/care/care-menu";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card, title } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
 import { caresForPerson } from "@/lib/care-linked";
 import { personAnchor } from "@/lib/conversation-format";
-import {
-  formatCalendarDate,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
 
 // A streak shows from 2 up (rule 11); a recent joiner gets "In the group since" instead.
 const MIN_STREAK = 2;

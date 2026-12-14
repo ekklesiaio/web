@@ -7,11 +7,11 @@ import { ArchiveBoxArrowDownIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { title } from "@ekklesiaio/ui/components/primitives";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
 
 import { closeGroupAction } from "@/app/(app)/groups/_actions/group-actions";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { title } from "@/components/primitives";
-import { SavedToast } from "@/components/saved-toast";
 
 // Closing ends every membership today and can't be undone, so the button only
 // opens a confirm. On success the page is reloaded with `?saved=closed`: the

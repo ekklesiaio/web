@@ -1,12 +1,11 @@
 import type { TimelineCareEntry } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-
-import { CareIcon } from "@/components/icons";
-import { formatCalendarRowDate } from "@/lib/format-date";
+import { CareIcon } from "@ekklesiaio/ui/components/icons";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
 
 /**
  * *Care started* or *Care closed* in a person's timeline (care spec Part 2, rule 13): the care's

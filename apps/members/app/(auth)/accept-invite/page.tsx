@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
 
 import { AcceptInviteClient } from "./_components/accept-invite-client";
-
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("AcceptInvite");

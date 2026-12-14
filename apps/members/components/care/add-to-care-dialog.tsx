@@ -12,6 +12,7 @@ import { Button, Input, Label, Modal, TextField } from "@heroui/react";
 import clsx from "clsx";
 import { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { MoveNote } from "./move-note";
 
@@ -20,7 +21,6 @@ import {
   linkCareSourceAction,
   listOpenCaresAction,
 } from "@/app/(app)/_actions/care-actions";
-import { showToast } from "@/components/toast-host";
 import { normalizeText } from "@/lib/normalize-text";
 import { firstNameOf } from "@/lib/report-items";
 

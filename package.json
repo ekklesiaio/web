@@ -18,7 +18,7 @@
 		"test": "pnpm --filter @ekklesiaio/members test",
 		"test:all": "pnpm -r test",
 		"lint": "pnpm -r lint",
-		"tokens": "pnpm --filter @ekklesiaio/members tokens",
+		"tokens": "pnpm --filter @ekklesiaio/ui tokens",
 		"smoke": "pnpm --filter @ekklesiaio/members smoke",
 		"prepare": "node -e \"const fs=require('fs'),cp=require('child_process');if(fs.existsSync('.git'))try{cp.execFileSync('git',['config','core.hooksPath','.githooks'],{stdio:'ignore'})}catch{}\""
 	}

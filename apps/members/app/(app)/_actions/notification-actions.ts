@@ -1,20 +1,23 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-
-import { ApiError } from "@/api/api-client";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 import {
-  setGroupWatching,
-  updateNotificationPreferences,
-} from "@/api/notifications-api/client";
-import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless, getPermissions } from "@/lib/auth/get-permissions";
+  forbiddenUnless,
+  getPermissions,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
 import {
   REPORT_REMINDER_CHECK,
   WATCH_GROUPS_CHECK,
   canSeeReportConversationsInbox,
   canWatchGroups,
-} from "@/lib/auth/permissions";
+} from "@ekklesiaio/ui/lib/auth/permissions";
+
+import {
+  setGroupWatching,
+  updateNotificationPreferences,
+} from "@/api/notifications-api/client";
+import { getApiErrorMessage } from "@/lib/api-error-message";
 
 /** A switch's save: the value the server now holds, or text for the inline error. */
 export type ToggleResult =

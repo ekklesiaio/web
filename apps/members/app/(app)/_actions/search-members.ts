@@ -2,8 +2,9 @@
 
 import type { MemberOption } from "@/api/members-api/types";
 
+import { hasPermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
+
 import { searchMembers } from "@/api/members-api/client";
-import { hasPermission } from "@/lib/auth/get-permissions";
 
 /** The API refuses shorter queries (422); the top bar doesn't ask for them either. */
 const MIN_QUERY_LENGTH = 2;

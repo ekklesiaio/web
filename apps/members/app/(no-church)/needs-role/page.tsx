@@ -5,15 +5,14 @@ import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { listMyInvitations } from "@ekklesiaio/ui/api/auth-api/client";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { EkklesiaioLogo } from "@ekklesiaio/ui/components/brand/ekklesiaio-logo";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
-import { MyInvitations } from "./_components/my-invitations";
 import { NoChurchSignOut } from "./_components/no-church-sign-out";
-
-import { listMyInvitations } from "@/api/auth-api/client";
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
-import { EkklesiaioLogo } from "@/components/brand/ekklesiaio-logo";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card, title } from "@/components/primitives";
+import { MyInvitations } from "./_components/my-invitations";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("NeedsRolePage");

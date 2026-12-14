@@ -1,14 +1,14 @@
 import type { CarePrayerSummaryRow } from "@/api/care-cases-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { HeartIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
 
-import { card, textLink } from "@/components/primitives";
 import { churchDateOf, getChurchTimeZone } from "@/lib/church-time";
-import { formatCalendarShortDate } from "@/lib/format-date";
-import { getLocale } from "@/lib/locale";
 
 /**
  * *For prayer* (rule 32): the lines owners chose to share with every leader, with who shared them

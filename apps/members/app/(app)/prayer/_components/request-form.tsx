@@ -11,6 +11,7 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import {
   createPrayerRequestAction,
@@ -26,7 +27,6 @@ import { CareDatePicker } from "@/components/care/care-date-picker";
 import { FilterSelect } from "@/components/filter-select";
 import { ChoiceCards } from "@/components/prayer/choice-cards";
 import { useVisibilityChoices } from "@/components/prayer/use-visibility-choices";
-import { showToast } from "@/components/toast-host";
 
 const OTHERS_MAX = 200;
 const CHURCH = "church";

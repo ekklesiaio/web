@@ -9,6 +9,10 @@ import { LinkIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can, canSeeConversations } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { parseWeekParam } from "../_lib/week-param";
 
@@ -28,11 +32,7 @@ import {
   getSmallGroupReportShared,
   getSmallGroupReportSummary,
 } from "@/api/small-groups-api/client";
-import { EmptyState } from "@/components/empty-state";
-import { textLink, title } from "@/components/primitives";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can, canSeeConversations } from "@/lib/auth/permissions";
 import { weekAround } from "@/lib/calendar-week";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 import { parseSectionParam } from "@/lib/report-sections";

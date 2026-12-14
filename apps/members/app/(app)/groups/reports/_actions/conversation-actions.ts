@@ -10,6 +10,10 @@ import type { ConversationErrorKind } from "@/app/(app)/groups/reports/_lib/conv
 
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
+import {
+  forbiddenUnless,
+  hasPermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import {
   addCareLogConversationComment,
@@ -34,7 +38,6 @@ import {
   getConversationErrorKind,
   getStaleConversation,
 } from "@/app/(app)/groups/reports/_lib/conversation-errors";
-import { forbiddenUnless, hasPermission } from "@/lib/auth/get-permissions";
 import { anchorTarget } from "@/lib/conversation-format";
 
 const MAX_BODY = 4000;

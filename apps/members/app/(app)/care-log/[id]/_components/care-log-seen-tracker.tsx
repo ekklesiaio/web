@@ -2,9 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { notifyNotificationsChanged } from "@ekklesiaio/ui/lib/notifications/use-unread-count";
 
 import { markCareLogEntrySeenAction } from "@/app/(app)/_actions/care-log-actions";
-import { notifyNotificationsChanged } from "@/lib/notifications/use-unread-count";
 
 /**
  * Records that the signed-in user opened a shared care log entry (care-sharing rule 11),

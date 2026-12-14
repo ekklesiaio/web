@@ -5,9 +5,9 @@ import type { MemberOption } from "@/api/members-api/types";
 import { useEffect, useMemo, useState } from "react";
 import { ComboBox, Input, Label, ListBox } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
 
 import { listMembersForPickerAction } from "@/app/(app)/groups/_actions/group-actions";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { normalizeText } from "@/lib/normalize-text";
 
 const MAX_MEMBERS = 6;

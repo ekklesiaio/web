@@ -3,9 +3,11 @@
 import type { ReactNode } from "react";
 
 import { Table } from "@heroui/react";
-
-import { DataTablePrimaryCell, dataTable } from "@/components/data-table";
-import { StatusBadge } from "@/components/status-badge";
+import {
+  DataTablePrimaryCell,
+  dataTable,
+} from "@ekklesiaio/ui/components/data-table";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 export interface AttendanceTableRow {
   /** The person's `personKey`: a member and a guest can share an id. */

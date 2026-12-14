@@ -1,7 +1,6 @@
 import { Skeleton, Table } from "@heroui/react";
 import { useTranslations } from "next-intl";
-
-import { dataTable } from "@/components/data-table";
+import { dataTable } from "@ekklesiaio/ui/components/data-table";
 
 type TableSkeletonProps = {
   rows?: number;

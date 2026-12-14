@@ -30,6 +30,7 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
 import {
   createGroupAction,
@@ -41,7 +42,6 @@ import {
   toFieldErrors,
   WEEKDAYS,
 } from "@/app/(app)/groups/_lib/group-schema";
-import { card, title } from "@/components/primitives";
 import { WEEKDAY_KEYS } from "@/lib/weekdays";
 
 // Single-select chips as a real radio group: native radios give arrow-key

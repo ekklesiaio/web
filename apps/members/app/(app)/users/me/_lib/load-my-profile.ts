@@ -1,16 +1,19 @@
 import "server-only";
 
-import type { AuthSessionUser } from "@/api/auth-api/types";
+import type { AuthSessionUser } from "@ekklesiaio/ui/api/auth-api/types";
 import type { MemberDetail } from "@/api/members-api/types";
-import type { Permissions, SmallGroupAccess } from "@/lib/auth/permissions";
+import type {
+  Permissions,
+  SmallGroupAccess,
+} from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { getSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
-import { ApiError } from "@/api/api-client";
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
 import { getMe, getMember } from "@/api/members-api/client";
-import { getSmallGroupAccess } from "@/lib/auth/permissions";
 
 export interface MyProfile {
   user: AuthSessionUser;

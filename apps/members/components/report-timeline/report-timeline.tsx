@@ -2,7 +2,7 @@ import type {
   PersonTimeline,
   TimelineEntry,
 } from "@/api/small-groups-api/types";
-import type { OpenGroups } from "@/lib/auth/permissions";
+import type { OpenGroups } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { Fragment } from "react";
 

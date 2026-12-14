@@ -1,19 +1,19 @@
 import type { CareCaseList } from "@/api/care-cases-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { Settled } from "@/lib/settle";
 
 import { ClockIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { card, textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { listCares } from "@/api/care-cases-api/client";
-import { card, textLink, title } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { CHECK_IN_TONE } from "@/lib/care-format";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
+import { listCares } from "@/api/care-cases-api/client";
 import { settle } from "@/lib/settle";
 
 const ROWS = 3;

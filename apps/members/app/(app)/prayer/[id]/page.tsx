@@ -3,7 +3,7 @@ import type {
   PrayerRequestDetail,
   PrayerStreamItem,
 } from "@/api/prayer-requests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { StreamEntry } from "./_components/request-stream";
 
 import {
@@ -16,29 +16,29 @@ import {
 import NextLink from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  formatCalendarMediumDate,
+  formatCalendarShortDate,
+} from "@ekklesiaio/ui/lib/format-date";
+import { title as titleStyles } from "@ekklesiaio/ui/components/primitives";
 
 import { DetailsCard } from "./_components/details-card";
 import { RequestActions } from "./_components/request-actions";
 import { RequestStream } from "./_components/request-stream";
 import { UpdateComposer } from "./_components/update-composer";
 
-import { ApiError } from "@/api/api-client";
 import { getPrayerRequest } from "@/api/prayer-requests-api/client";
 import { PrayerStatusBadge } from "@/components/prayer/prayer-status-badge";
 import { PrayerText } from "@/components/prayer/prayer-text";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import {
   churchDateOf,
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import {
-  formatCalendarMediumDate,
-  formatCalendarShortDate,
-} from "@/lib/format-date";
 import { prayedFor } from "@/lib/prayer";
-import { title as titleStyles } from "@/components/primitives";
 
 async function load(id: string): Promise<PrayerRequestDetail> {
   const numeric = Number(id);

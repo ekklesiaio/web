@@ -3,14 +3,13 @@ import type { AccountStatus } from "@/lib/members/account";
 
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { InactiveReasonChip } from "@ekklesiaio/ui/components/inactive-reason-chip";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { AccountStatusCell } from "./account-status-cell";
 import { InactiveBadge } from "./inactive-badge";
-
-import { InactiveReasonChip } from "@/components/inactive-reason-chip";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
-import { formatCalendarDate } from "@/lib/format-date";
+import { AccountStatusCell } from "./account-status-cell";
 
 // Mobile stand-in for a table row: avatar, name and number, then the contact
 // lines that exist. The whole card is the link.

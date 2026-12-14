@@ -2,8 +2,7 @@ import type { CareRef } from "@/api/care-cases-api/types";
 
 import NextLink from "next/link";
 import { useTranslations } from "next-intl";
-
-import { CareIcon } from "@/components/icons";
+import { CareIcon } from "@ekklesiaio/ui/components/icons";
 
 /**
  * "Care: {title}": where an entry, a report row or a note lives once it is in a care (rule 37).

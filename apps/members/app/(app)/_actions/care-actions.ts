@@ -17,8 +17,9 @@ import type {
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import {
   addCareOwner,
   createCare,
@@ -33,7 +34,6 @@ import {
   unlinkCareSource,
   updateCare,
 } from "@/api/care-cases-api/client";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 
 /** What the forms tell apart; `link` and `has_owner` are banners, the rest sit under their field. */
 export type CareFailureCode =

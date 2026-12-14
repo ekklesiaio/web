@@ -1,5 +1,5 @@
 import type { SmallGroupSummary } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   CalendarIcon,
@@ -11,11 +11,11 @@ import {
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { GuestsBadge } from "@/components/guests-badge";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarDate } from "@/lib/format-date";
 import { WEEKDAY_KEYS } from "@/lib/weekdays";
 
 function Row({

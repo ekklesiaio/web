@@ -3,12 +3,11 @@
 import { useState } from "react";
 import { Alert, Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
 
 import { authButton, authStack } from "./auth-styles";
 import { AuthTextField } from "./auth-text-field";
-
-import { authClient } from "@/lib/auth/auth-client";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
 
 export function ResendVerificationButton({
   initialEmail,

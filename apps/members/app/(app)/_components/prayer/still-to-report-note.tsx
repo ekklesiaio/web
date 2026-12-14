@@ -1,12 +1,11 @@
 import type { ReportStillToReport } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ClockIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-
-import { textLink } from "@/components/primitives";
-import { formatCalendarWeekday } from "@/lib/format-date";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarWeekday } from "@ekklesiaio/ui/lib/format-date";
 
 /**
  * The groups that may still add texts this week, or that didn't file in a past week (rule 11).

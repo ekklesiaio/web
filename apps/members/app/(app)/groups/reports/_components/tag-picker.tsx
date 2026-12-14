@@ -12,11 +12,11 @@ import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
 
 import { useTagOptions } from "./use-tag-options";
 
 import { GuestsBadge } from "@/components/guests-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { TAGS_MAX } from "@/lib/report-items";
 
 /** What an item's editor hands the picker to read keys from (the editor keeps the focus). */

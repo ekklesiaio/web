@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { RequestForm } from "../_components/request-form";
 
 import { getMe } from "@/api/members-api/client";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { getCareGroupOptions } from "@/lib/care-groups";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 

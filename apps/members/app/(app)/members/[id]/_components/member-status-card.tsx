@@ -2,11 +2,11 @@ import type { StatusHistoryEntry } from "@/app/(app)/members/_lib/load-status-hi
 
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { useLocale, useTranslations } from "next-intl";
+import { InactiveReasonChip } from "@ekklesiaio/ui/components/inactive-reason-chip";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { InactiveReasonChip } from "@/components/inactive-reason-chip";
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card } from "@/components/primitives";
-import { formatCalendarDate } from "@/lib/format-date";
 
 // Status history, newest first. Only rendered for callers with `members: setStatus`: the reasons
 // and notes in it are private (rule 5), and the API answers 403 to anyone else.

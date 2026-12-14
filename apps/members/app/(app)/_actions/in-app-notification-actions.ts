@@ -1,16 +1,16 @@
 "use server";
 
 import type { UnreadCount } from "@/api/notifications-api/types";
-import type { NotificationViewsPage } from "@/lib/notifications/view-types";
+import type { NotificationViewsPage } from "@ekklesiaio/ui/lib/notifications/view-types";
 
 import { revalidatePath } from "next/cache";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
 
 import {
   getUnreadCount,
   listNotifications,
   markAllNotificationsRead,
 } from "@/api/notifications-api/client";
-import { getLocale } from "@/lib/locale";
 import { toNotificationViews } from "@/lib/notifications/entry";
 
 /**

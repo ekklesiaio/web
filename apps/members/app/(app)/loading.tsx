@@ -1,7 +1,6 @@
 import { ProgressBar } from "@heroui/react";
 import { useTranslations } from "next-intl";
-
-import { EkklesiaioMark } from "@/components/brand/ekklesiaio-logo";
+import { EkklesiaioMark } from "@ekklesiaio/ui/components/brand/ekklesiaio-logo";
 
 // Same centered logo + bar as the auth screens, sized to the main region
 // (not min-h-screen) since the sidebar and top bar stay mounted around it.

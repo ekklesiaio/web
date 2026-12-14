@@ -2,10 +2,10 @@ import { UserIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
 
 import { Greeting, TodayDate } from "./dashboard-greeting";
 
-import { EmptyState } from "@/components/empty-state";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 
 /**

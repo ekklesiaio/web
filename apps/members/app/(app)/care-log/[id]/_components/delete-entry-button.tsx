@@ -4,10 +4,10 @@ import { TrashIcon } from "@heroicons/react/24/outline";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { deleteCareLogAction } from "@/app/(app)/_actions/care-log-actions";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { showToast } from "@/components/toast-host";
 
 /**
  * *Delete* for the entry's author (rule 10): a confirm first, then back to the care calendar. The

@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { getSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { ForYouDashboard } from "./_components/for-you-dashboard";
 import { LeaderDashboard } from "./_components/leader-dashboard";
 import { WelcomeDashboard } from "./_components/welcome-dashboard";
-
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { getSmallGroupAccess } from "@/lib/auth/permissions";
 
 // The tab title follows the nav label of the dashboard this role lands on. Reading the session here
 // costs an extra /get-session whenever a <Link> prefetches this route, and that counts against

@@ -1,21 +1,21 @@
 "use client";
 
 import type { ReportListItem } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ChevronRightIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarMediumDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { NoMeetingButton } from "./no-meeting-button";
 
 import { fileReportHref } from "@/app/(app)/groups/reports/_lib/report-links";
 import { GuestsBadge } from "@/components/guests-badge";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarMediumDate } from "@/lib/format-date";
 
 // Phone stand-in for a table row: date, group and status, then the two counts and "Open" for a
 // filed report, or the not-filed note and "File report".

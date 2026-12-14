@@ -4,8 +4,8 @@ import type { CareLogEntry } from "@/api/care-log-api/types";
 import type { CareFormSource } from "./care-form";
 import type { CareLogPerson, CareLogSourceInfo } from "./care-log-form";
 import type { ComponentType, ReactNode, SVGProps } from "react";
-import type { Permissions } from "@/lib/auth/permissions";
-import type { Locale } from "@/lib/locale-shared";
+import type { Permissions } from "@ekklesiaio/ui/lib/auth/permissions";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   EllipsisHorizontalIcon,
@@ -16,16 +16,19 @@ import { Dropdown } from "@heroui/react";
 import clsx from "clsx";
 import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { CareIcon } from "@ekklesiaio/ui/components/icons";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  usePermissions,
+  useViewerMemberId,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { AddToCareDialog } from "./add-to-care-dialog";
 import { CareFormDialog } from "./care-form";
 import { LogCareDialog } from "./log-care-button";
 
-import { CareIcon } from "@/components/icons";
-import { can } from "@/lib/auth/permissions";
 import { careTitleKey } from "@/lib/care-log-format";
-import { usePermissions, useViewerMemberId } from "@/lib/contexts/user-context";
-import { formatCalendarRowDate } from "@/lib/format-date";
 import { firstNameOf } from "@/lib/report-items";
 
 type Dialog = "log" | "start" | "add";

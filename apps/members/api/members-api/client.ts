@@ -16,10 +16,10 @@ import type {
 } from "@/api/members-api/types";
 
 import { cache } from "react";
+import { authenticatedFetch } from "@ekklesiaio/ui/api/authenticated-fetch";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
 
-import { authenticatedFetch } from "@/api/authenticated-fetch";
 import { readTimeline, timelineQuery } from "@/api/small-groups-api/client";
-import { getEnv } from "@/lib/env/server";
 
 /**
  * `status` defaults to `active`, like the API. Pass `all` when resolving who a user or invite is

@@ -1,13 +1,13 @@
-import type { AuthSessionUser } from "@/api/auth-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { AuthSessionUser } from "@ekklesiaio/ui/api/auth-api/types";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useLocale, useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatLocalDateTime } from "@ekklesiaio/ui/lib/format-date";
 
-import { DetailCardHeading } from "@/components/detail-card-heading";
 import { RoleBadges } from "@/app/(app)/users/_components/role-badge";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { formatLocalDateTime } from "@/lib/format-date";
+import { DetailCardHeading } from "@/components/detail-card-heading";
 
 function Field({
   label,

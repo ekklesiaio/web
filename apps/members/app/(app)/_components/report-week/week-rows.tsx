@@ -4,7 +4,7 @@ import type {
   ReportWeekGroup,
   ReportWeekStatus,
 } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { WeekBadgeStyle } from "./week-status";
 
 import {
@@ -14,6 +14,8 @@ import {
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   WEEK_STATUS_BADGE,
@@ -23,8 +25,6 @@ import {
 
 import { addDays } from "@/app/(app)/groups/reports/_lib/meeting-dates";
 import { GuestsBadge } from "@/components/guests-badge";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 import { WEEKDAY_KEYS } from "@/lib/weekdays";
 
 /** Meetings the "See meetings" link looks back over: reports rule 10's window. */

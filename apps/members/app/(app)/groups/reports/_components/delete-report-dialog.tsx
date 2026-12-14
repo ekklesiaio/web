@@ -3,10 +3,10 @@
 import { useState, useTransition } from "react";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
 
 import { deleteReportAction } from "@/app/(app)/groups/reports/_actions/report-actions";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { SavedToast } from "@/components/saved-toast";
 
 // "Delete" in the header and its confirm. Success redirects to the list (`?saved=deleted`) from the
 // action; a failure keeps the page and says why. Cancel and Escape return focus to the button.

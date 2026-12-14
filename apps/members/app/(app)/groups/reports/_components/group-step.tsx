@@ -16,10 +16,9 @@ import {
 import { Button } from "@heroui/react";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
 import { ReportItemsFields } from "./report-items-field";
-
-import { card, title } from "@/components/primitives";
 
 /** Step 3: what the group shared as a whole (prayer, praise, points for the elders). */
 export function GroupStep({

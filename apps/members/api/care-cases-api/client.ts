@@ -1,4 +1,4 @@
-import type { ApiFetchOptions } from "@/api/api-client";
+import type { ApiFetchOptions } from "@ekklesiaio/ui/api/api-client";
 import type {
   CareCaseDetail,
   CareCaseList,
@@ -16,8 +16,8 @@ import type {
   CareVisibility,
 } from "@/api/care-cases-api/types";
 
-import { authenticatedFetch } from "@/api/authenticated-fetch";
-import { getEnv } from "@/lib/env/server";
+import { authenticatedFetch } from "@ekklesiaio/ui/api/authenticated-fetch";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
 
 function request<TResponse>(
   path: string,

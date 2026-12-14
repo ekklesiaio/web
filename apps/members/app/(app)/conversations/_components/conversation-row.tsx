@@ -1,21 +1,21 @@
 import type { ConversationInboxItem } from "@/api/conversations-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
+import { initialsOf } from "@ekklesiaio/ui/components/initials-avatar";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 import {
   conversationHref,
   excerptText,
   formatActivity,
 } from "@/lib/conversation-format";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 import { CareKindIcon } from "@/components/care/care-kind-icon";
 import { GuestsBadge } from "@/components/guests-badge";
-import { initialsOf } from "@/components/initials-avatar";
 import { ReportSectionTile } from "@/components/report-section-tile";
-import { StatusBadge } from "@/components/status-badge";
 import { formatList } from "@/lib/format-list";
 
 // One conversation in the inbox (and, compact, in the dashboard block). A single link to the report

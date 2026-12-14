@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 // Shown while the guest loads (detail and edit): header, then two columns of cards.
 export default function GuestDetailLoading() {

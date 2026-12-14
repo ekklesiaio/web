@@ -6,9 +6,9 @@ import { PencilIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useViewerMemberId } from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { CareFormDialog } from "@/components/care/care-form";
-import { useViewerMemberId } from "@/lib/contexts/user-context";
 
 /** *Edit care* in the details card, for owners and `care: all` (`canManage`). */
 export function EditCareButton({

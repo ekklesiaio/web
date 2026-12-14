@@ -1,11 +1,11 @@
 import "server-only";
 
-import type { PermissionCheck } from "@/lib/auth/permissions";
+import type { PermissionCheck } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { notFound } from "next/navigation";
+import { requirePermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { getFeatures } from "@/api/members-api/client";
-import { requirePermission } from "@/lib/auth/get-permissions";
 
 /**
  * The guest pages need the church setting on and the caller's permission (the nav item and the

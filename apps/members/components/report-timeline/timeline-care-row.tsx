@@ -1,6 +1,6 @@
 import type { CareLogEntry, CareLogSourceRef } from "@/api/care-log-api/types";
 import type { PersonTimeline } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ChatBubbleLeftIcon,
@@ -11,6 +11,11 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import {
+  formatCalendarRowDate,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { AddToCalendar } from "@/components/care/add-to-calendar";
 import { CareChip } from "@/components/care/care-chip";
@@ -18,16 +23,11 @@ import { EntryActions } from "@/components/care/care-menu";
 import { TimelineNotes } from "@/components/care/care-notes";
 import { CareKindIcon } from "@/components/care/care-kind-icon";
 import { LogCareButton } from "@/components/care/log-care-button";
-import { StatusBadge } from "@/components/status-badge";
 import {
   canRecordNow,
   formatCareTime,
   isPlannableKind,
 } from "@/lib/care-log-format";
-import {
-  formatCalendarRowDate,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
 import { formatList, formatListParts } from "@/lib/format-list";
 import { canAddToCalendar } from "@/lib/care-calendar-event";
 import { personHref } from "@/lib/person-href";

@@ -1,12 +1,11 @@
 "use server";
 
 import { headers } from "next/headers";
-
 import {
   getSession,
   incomingForwardedRequest,
   setActiveChurch,
-} from "@/api/auth-api/client";
+} from "@ekklesiaio/ui/api/auth-api/client";
 
 /**
  * Makes `churchId` the church this user works in: the session's active church, which changes it

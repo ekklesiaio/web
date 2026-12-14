@@ -1,7 +1,7 @@
 // Browser-side Web Push helpers (notifications Part 2). Client code only: nothing here runs on the
 // server, and every function guards the APIs it touches.
 
-import type { PushSubscriptionInput } from "@/api/auth-api/types";
+import type { PushSubscriptionInput } from "@ekklesiaio/ui/api/auth-api/types";
 
 /** The browser has everything push needs: service workers, the Push API and Notification. */
 export function isPushSupported(): boolean {

@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 type CardSkeletonProps = {
   cardKey: string | number;

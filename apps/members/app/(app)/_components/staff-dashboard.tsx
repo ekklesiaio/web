@@ -1,5 +1,7 @@
 import { EnvelopeIcon } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { AddMemberLink } from "../members/_components/add-member-link";
 
@@ -7,8 +9,6 @@ import { Greeting, TodayDate } from "./dashboard-greeting";
 import { StatTile } from "./stat-tile";
 
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { can } from "@/lib/auth/permissions";
-import { getPermissions } from "@/lib/auth/get-permissions";
 import { getOpenInvitations } from "@/lib/church-people";
 import { mapSettled, settle } from "@/lib/settle";
 

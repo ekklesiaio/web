@@ -1,6 +1,10 @@
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
+import {
+  dataTable,
+  smallOutlineButton,
+} from "@ekklesiaio/ui/components/data-table";
 
 import {
   type WeekRowView,
@@ -9,8 +13,6 @@ import {
   WeekObservations,
   WeekStatusCell,
 } from "./week-rows";
-
-import { dataTable, smallOutlineButton } from "@/components/data-table";
 
 export interface WeekLabels {
   weekSummary: string;

@@ -5,14 +5,14 @@ import { ArrowLeftIcon, PencilSquareIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { InactiveBadge } from "@/app/(app)/members/_components/inactive-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { title } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
 import { StaffAppBreadcrumbs } from "@/components/staff-app-breadcrumbs";
 import { membersBreadcrumb } from "@/config/breadcrumbs";
-import { formatCalendarDate } from "@/lib/format-date";
+import { InactiveBadge } from "@/app/(app)/members/_components/inactive-badge";
 
 // The person is the page: avatar, name as the <h1>, a meta line and the
 // actions on the right.

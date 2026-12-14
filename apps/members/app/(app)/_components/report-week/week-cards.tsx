@@ -2,6 +2,7 @@ import type { WeekLabels } from "./week-table";
 
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 import {
   type WeekRowView,
@@ -11,8 +12,6 @@ import {
   WeekObservations,
   WeekStatusCell,
 } from "./week-rows";
-
-import { card } from "@/components/primitives";
 
 /** The week as cards, below `xl`. */
 export function WeekCards({ rows, t }: { rows: WeekRowView[]; t: WeekLabels }) {

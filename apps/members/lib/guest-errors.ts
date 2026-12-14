@@ -2,7 +2,7 @@ import "server-only";
 
 import type { OtherGroup } from "@/api/small-groups-api/types";
 
-import { ApiError } from "@/api/api-client";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 
 /** The guest errors the UI tells apart (cross-repo spec, "Errors the staff app tells apart"). */
 export type GuestErrorKind =

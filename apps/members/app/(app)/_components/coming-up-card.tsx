@@ -1,25 +1,25 @@
 import type { CareLogComingUp, CareLogEntry } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import NextLink from "next/link";
 import { Fragment } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { getCareLogComingUp } from "@/api/care-log-api/client";
 import { AddToCalendar } from "@/components/care/add-to-calendar";
 import { CareKindIcon } from "@/components/care/care-kind-icon";
 import { LogCareButton } from "@/components/care/log-care-button";
-import { card, title } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { can } from "@/lib/auth/permissions";
-import { getPermissions } from "@/lib/auth/get-permissions";
 import {
   canRecordNow,
   formatCareTime,
   isPlannableKind,
 } from "@/lib/care-log-format";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { formatCalendarRowDate } from "@/lib/format-date";
 import { formatList, formatListParts } from "@/lib/format-list";
 import { personHref } from "@/lib/person-href";
 import { type Settled, settle } from "@/lib/settle";

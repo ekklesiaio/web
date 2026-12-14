@@ -2,12 +2,12 @@ import type { MemberDetail } from "@/api/members-api/types";
 
 import { useTranslations } from "next-intl";
 import NextLink from "next/link";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
 
 import { UserMemberActions } from "./user-member-actions";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card, textLink } from "@/components/primitives";
 
 export function UserMemberCard({
   user,

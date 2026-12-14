@@ -3,16 +3,19 @@ import type {
   MemberSmallGroup,
   SmallGroupRole,
 } from "@/api/members-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ChevronRightIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 import { useLocale, useTranslations } from "next-intl";
 import NextLink from "next/link";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
+import {
+  StatusBadge,
+  type StatusBadgeProps,
+} from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card, textLink } from "@/components/primitives";
-import { StatusBadge, type StatusBadgeProps } from "@/components/status-badge";
-import { formatCalendarDate } from "@/lib/format-date";
 
 const ROLE_BADGE: Record<
   SmallGroupRole,

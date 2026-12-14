@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorState } from "@/components/error-state";
+import { ErrorState } from "@ekklesiaio/ui/components/error-state";
 
 // Page errors inside the shell: the sidebar and top bar stay mounted, so the
 // card sits in the main region (sized like loading.tsx, not min-h-dvh).

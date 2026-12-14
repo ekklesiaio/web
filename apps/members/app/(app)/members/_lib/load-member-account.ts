@@ -3,9 +3,10 @@ import "server-only";
 import type { MemberDetail } from "@/api/members-api/types";
 import type { AccountStatus, AccountUser } from "@/lib/members/account";
 
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { canManageLinks, can } from "@ekklesiaio/ui/lib/auth/permissions";
+
 import { listMembers } from "@/api/members-api/client";
-import { canManageLinks, can } from "@/lib/auth/permissions";
 import {
   getBanStates,
   getChurchPeople,

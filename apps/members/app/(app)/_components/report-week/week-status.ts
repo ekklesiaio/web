@@ -1,5 +1,5 @@
 import type { ReportWeekStatus } from "@/api/small-groups-api/types";
-import type { StatusBadgeProps } from "@/components/status-badge";
+import type { StatusBadgeProps } from "@ekklesiaio/ui/components/status-badge";
 
 /** Rule 8: the order rows and count chips run in. */
 export const WEEK_STATUS_ORDER: readonly ReportWeekStatus[] = [

@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "@heroui/styles";
-@import "./brand.css";
-@import "./theme.css";
+@import "@ekklesiaio/ui/styles/brand.css";
+@import "@ekklesiaio/ui/styles/theme.css";
+
+@source "../../../packages/ui";
 
 @custom-variant dark (&:is(.dark *));
 

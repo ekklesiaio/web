@@ -2,8 +2,9 @@
 
 import type { TaggablePerson } from "@/api/small-groups-api/types";
 
+import { hasPermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
+
 import { searchTaggablePeople } from "@/api/small-groups-api/client";
-import { hasPermission } from "@/lib/auth/get-permissions";
 
 /** The API answers `[]` below this; the picker doesn't ask for less either (rule 8). */
 const MIN_QUERY_LENGTH = 2;

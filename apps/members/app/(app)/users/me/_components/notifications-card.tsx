@@ -4,6 +4,8 @@ import type { WatchedGroup } from "@/api/notifications-api/types";
 
 import { Switch } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 import { PushDeviceRow } from "./push-device-row";
 
@@ -21,9 +23,7 @@ import {
   setWatching,
 } from "@/app/(app)/_actions/notification-actions";
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card } from "@/components/primitives";
 import { SettingSwitch, useSavedToggle } from "@/components/setting-switch";
-import { StatusBadge } from "@/components/status-badge";
 
 /** One kind's switches. A channel that is `undefined` has no cell: it is off at the server for
  *  this kind (`available` / `availablePush`). */

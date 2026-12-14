@@ -6,12 +6,12 @@ import { useState, useTransition } from "react";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { Button, Input, Label, Modal } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { AuthRole } from "@ekklesiaio/ui/lib/auth/roles";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
 
-import { inviteMemberAction } from "@/app/(app)/members/_actions/account-actions";
 import { ChurchRolesField } from "@/app/(app)/users/_components/church-roles-field";
-import { AuthRole } from "@/lib/auth/roles";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
+import { inviteMemberAction } from "@/app/(app)/members/_actions/account-actions";
 
 function InviteUserForm({
   defaultEmail,

@@ -4,13 +4,13 @@ import { Button, TextArea } from "@heroui/react";
 import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import {
   deletePrayerUpdateAction,
   editPrayerUpdateAction,
 } from "@/app/(app)/_actions/prayer-actions";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { showToast } from "@/components/toast-host";
 
 const UPDATE_MAX = 2000;
 

@@ -1,8 +1,9 @@
+import { rolesOf } from "@ekklesiaio/ui/lib/auth/roles";
+
 import { type ChurchPerson, type OpenInvitation } from "../_lib/church-users";
 
 import { ChurchUsers } from "./church-users";
 
-import { rolesOf } from "@/lib/auth/roles";
 import {
   getBanStates,
   getChurchPeople,

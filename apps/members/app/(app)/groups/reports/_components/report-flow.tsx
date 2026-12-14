@@ -18,7 +18,7 @@ import type {
   ReportDraft,
   ReportDraftAnswer,
 } from "@/app/(app)/groups/reports/_lib/report-form";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import {
@@ -42,6 +42,15 @@ import {
 } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
+import {
+  formatCalendarFullDate,
+  formatCalendarShortDate,
+  formatCalendarShortWeekdayDate,
+  formatCalendarWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { DateProblemNote } from "./date-problem-note";
 import { GroupStep } from "./group-step";
@@ -99,20 +108,11 @@ import {
   loadLegacyDraft,
 } from "@/app/(app)/groups/reports/_lib/legacy-report-draft";
 import { ADDRESS_MAX } from "@/app/(app)/groups/reports/_lib/report-schema";
-import { card, title } from "@/components/primitives";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import {
   groupsBreadcrumb,
   groupsReportsBreadcrumb,
 } from "@/config/breadcrumbs";
-import {
-  formatCalendarFullDate,
-  formatCalendarShortDate,
-  formatCalendarShortWeekdayDate,
-  formatCalendarWeekdayDate,
-} from "@/lib/format-date";
 
 /** What the roster call said about the chosen group and date. */
 type RosterState =

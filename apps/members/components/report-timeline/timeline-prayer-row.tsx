@@ -1,14 +1,14 @@
 import type { TimelinePrayerEntry } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { PrayerIcon } from "@ekklesiaio/ui/components/icons";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { PrayerIcon } from "@/components/icons";
 import { PrayerStatusBadge } from "@/components/prayer/prayer-status-badge";
 import { PrayerText } from "@/components/prayer/prayer-text";
-import { formatCalendarRowDate } from "@/lib/format-date";
 import { prayerHref } from "@/lib/prayer";
 
 /**

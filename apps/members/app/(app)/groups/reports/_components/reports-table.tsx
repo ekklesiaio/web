@@ -1,25 +1,25 @@
 "use client";
 
 import type { ReportListItem } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ChevronRightIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { Table, buttonVariants } from "@heroui/react";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-
-import { NoMeetingButton } from "./no-meeting-button";
-
-import { fileReportHref } from "@/app/(app)/groups/reports/_lib/report-links";
 import {
   DataTableFooter,
   DataTableOpenLink,
   dataTable,
-} from "@/components/data-table";
+} from "@ekklesiaio/ui/components/data-table";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarMediumDate } from "@ekklesiaio/ui/lib/format-date";
+
+import { NoMeetingButton } from "./no-meeting-button";
+
+import { fileReportHref } from "@/app/(app)/groups/reports/_lib/report-links";
 import { GuestsBadge } from "@/components/guests-badge";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarMediumDate } from "@/lib/format-date";
 
 export default function ReportsTable({
   items,

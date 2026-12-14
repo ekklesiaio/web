@@ -1,15 +1,14 @@
 import type { GuestListItem, GuestStatusFilter } from "@/api/guests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { GuestInactiveBadge } from "@ekklesiaio/ui/components/guest-inactive-badge";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { GuestLastSeen } from "./guest-last-seen";
-
-import { GuestInactiveBadge } from "@/components/guest-inactive-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
-import { formatCalendarDate } from "@/lib/format-date";
 
 // Mobile stand-in for a table row: avatar, name, group line, then last time at a meeting. An
 // inactive guest shows their last group and the Left line instead. The whole card is the link; the

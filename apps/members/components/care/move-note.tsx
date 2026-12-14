@@ -2,7 +2,7 @@
 
 import type { CareMovePreview } from "@/api/care-cases-api/types";
 import type { CareLogKind } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";

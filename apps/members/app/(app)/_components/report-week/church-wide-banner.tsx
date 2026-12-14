@@ -1,15 +1,15 @@
 import type { NoMeetingWeek } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { getLocale, getTranslations } from "next-intl/server";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { CalendarXIcon } from "@ekklesiaio/ui/components/icons";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { hasPermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { EditWeekReasonButton } from "./edit-week-reason-dialog";
 import { UndoWeekButton } from "./undo-week-dialog";
+import { EditWeekReasonButton } from "./edit-week-reason-dialog";
 
-import { card } from "@/components/primitives";
-import { CalendarXIcon } from "@/components/icons";
-import { StatusBadge } from "@/components/status-badge";
-import { hasPermission } from "@/lib/auth/get-permissions";
 import { formatChurchDateTime, getChurchTimeZone } from "@/lib/church-time";
 
 /** Focused after a mark (stage 3's button) so the banner is what's read next. */

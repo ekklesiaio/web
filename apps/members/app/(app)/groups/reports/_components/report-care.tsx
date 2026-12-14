@@ -5,7 +5,7 @@ import type {
   ReportCareDraftRow,
 } from "@/api/care-log-api/types";
 import type { Person } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { ReactNode } from "react";
 
 import { PencilSquareIcon, PlusIcon } from "@heroicons/react/24/outline";
@@ -19,19 +19,19 @@ import {
   useState,
 } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
+import {
+  formatCalendarShortWeekdayDate,
+  formatCalendarRowDate,
+} from "@ekklesiaio/ui/lib/format-date";
+import { useFeatures } from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { listReportCareDraftsAction } from "@/app/(app)/_actions/care-log-actions";
 import { firstName, personKey } from "@/app/(app)/groups/reports/_lib/person";
 import { CareKindIcon } from "@/components/care/care-kind-icon";
 import { CareLogForm } from "@/components/care/care-log-form";
-import { showToast } from "@/components/toast-host";
 import { LogCareDialog } from "@/components/care/log-care-button";
-import {
-  formatCalendarShortWeekdayDate,
-  formatCalendarRowDate,
-} from "@/lib/format-date";
 import { formatCareTime, isPlannableKind } from "@/lib/care-log-format";
-import { useFeatures } from "@/lib/contexts/user-context";
 
 /** A row's person and name: what the form is about. */
 type RowPerson = Pick<Person, "type" | "id"> & { name: string };

@@ -15,21 +15,21 @@ import {
 } from "@heroicons/react/24/outline";
 import { Button, Dropdown, Modal } from "@heroui/react";
 import { useTranslations } from "next-intl";
-
-import { ChurchRolesField } from "./church-roles-field";
-
-import { BanUserDialog } from "@/app/(app)/users/[id]/_components/ban-user-dialog";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { authClient } from "@/lib/auth/auth-client";
-import { can, canBanUser } from "@/lib/auth/permissions";
-import { toOrgRoles } from "@/lib/auth/roles";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { can, canBanUser } from "@ekklesiaio/ui/lib/auth/permissions";
+import { toOrgRoles } from "@ekklesiaio/ui/lib/auth/roles";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
 import {
   useChurch,
   useCurrentUser,
   usePermissions,
   usePlatformRole,
-} from "@/lib/contexts/user-context";
+} from "@ekklesiaio/ui/lib/contexts/user-context";
+
+import { ChurchRolesField } from "./church-roles-field";
+
+import { BanUserDialog } from "@/app/(app)/users/[id]/_components/ban-user-dialog";
 
 type Overlay = "roles" | "remove" | "ban" | "unban" | null;
 

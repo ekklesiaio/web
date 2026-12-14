@@ -7,8 +7,8 @@ import type {
   TimelineRow as Row,
   TimelineStatusEntry,
 } from "@/api/small-groups-api/types";
-import type { OpenGroups } from "@/lib/auth/permissions";
-import type { Locale } from "@/lib/locale-shared";
+import type { OpenGroups } from "@ekklesiaio/ui/lib/auth/permissions";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArchiveBoxIcon,
@@ -20,17 +20,17 @@ import {
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-
-import { ReportPersonChip } from "@/app/(app)/groups/reports/_components/report-person-chip";
 import {
   GuestInactiveReasonChip,
   InactiveReasonChip,
-} from "@/components/inactive-reason-chip";
-import { PrayerPill } from "@/components/prayer/prayer-status-badge";
-import { textLink } from "@/components/primitives";
+} from "@ekklesiaio/ui/components/inactive-reason-chip";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
+
 import { ReportSectionTile } from "@/components/report-section-tile";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarRowDate } from "@/lib/format-date";
+import { PrayerPill } from "@/components/prayer/prayer-status-badge";
+import { ReportPersonChip } from "@/app/(app)/groups/reports/_components/report-person-chip";
 import { personHref } from "@/lib/person-href";
 import { shortNames, toPersonKey } from "@/lib/report-items";
 

@@ -6,15 +6,17 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { canBanUser } from "@ekklesiaio/ui/lib/auth/permissions";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
+import {
+  useCurrentUser,
+  usePlatformRole,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { BanUserDialog } from "./ban-user-dialog";
-
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { SavedToast } from "@/components/saved-toast";
-import { authClient } from "@/lib/auth/auth-client";
-import { canBanUser } from "@/lib/auth/permissions";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
-import { useCurrentUser, usePlatformRole } from "@/lib/contexts/user-context";
 
 type Overlay = "ban" | "unban" | null;
 

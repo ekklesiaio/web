@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { loadMyProfile } from "../_lib/load-my-profile";
 
 import { MemberForm } from "@/app/(app)/members/_components/member-form";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { can } from "@/lib/auth/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("MemberFormPage");

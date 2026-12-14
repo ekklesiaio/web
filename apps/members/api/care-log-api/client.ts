@@ -1,4 +1,4 @@
-import type { ApiFetchOptions } from "@/api/api-client";
+import type { ApiFetchOptions } from "@ekklesiaio/ui/api/api-client";
 import type { ConversationThread } from "@/api/conversations-api/types";
 import type {
   CareLogAudience,
@@ -17,9 +17,9 @@ import type {
   ReportCareDraftReplaceInput,
 } from "@/api/care-log-api/types";
 
-import { ApiError } from "@/api/api-client";
-import { authenticatedFetch } from "@/api/authenticated-fetch";
-import { getEnv } from "@/lib/env/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { authenticatedFetch } from "@ekklesiaio/ui/api/authenticated-fetch";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
 
 function request<TResponse>(
   path: string,

@@ -2,7 +2,7 @@
 
 import type { ConversationThread } from "@/api/conversations-api/types";
 import type { ConversationResult } from "@/app/(app)/groups/reports/_actions/conversation-actions";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArrowPathIcon,
@@ -14,7 +14,18 @@ import { Button } from "@heroui/react";
 import NextLink from "next/link";
 import { Fragment, useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
+import {
+  formatZonedDateTime,
+  formatZonedDay,
+} from "@ekklesiaio/ui/lib/format-date";
+import { notifyNotificationsChanged } from "@ekklesiaio/ui/lib/notifications/use-unread-count";
 
+import { ConversationComposer } from "@/app/(app)/groups/reports/_components/conversation-composer";
+import { ConversationComment } from "@/app/(app)/groups/reports/_components/conversation-comment";
 import {
   addCareLogCommentAction,
   deleteCareLogCommentAction,
@@ -23,14 +34,6 @@ import {
   reopenCareLogConversationAction,
   resolveCareLogConversationAction,
 } from "@/app/(app)/groups/reports/_actions/conversation-actions";
-import { ConversationComment } from "@/app/(app)/groups/reports/_components/conversation-comment";
-import { ConversationComposer } from "@/app/(app)/groups/reports/_components/conversation-composer";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
-import { formatZonedDateTime, formatZonedDay } from "@/lib/format-date";
-import { notifyNotificationsChanged } from "@/lib/notifications/use-unread-count";
 import { useSessionDraft } from "@/lib/use-session-draft";
 
 function draftKey(entryId: number): string {

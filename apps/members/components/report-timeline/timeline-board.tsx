@@ -1,8 +1,8 @@
 "use client";
 
 import type { PersonTimeline } from "@/api/small-groups-api/types";
-import type { OpenGroups } from "@/lib/auth/permissions";
-import type { Locale } from "@/lib/locale-shared";
+import type { OpenGroups } from "@ekklesiaio/ui/lib/auth/permissions";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { TimelineRange, TimelineRangeKind } from "@/lib/timeline-range";
 
 import { useState, useTransition } from "react";
@@ -17,15 +17,15 @@ import {
 import { Button, Label, ListBox, Modal, Select } from "@heroui/react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import {
+  formatCalendarMediumDate,
+  formatCalendarSpan,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { ReportTimeline } from "./report-timeline";
 
 import { GuestDatePicker } from "@/app/(app)/groups/[id]/_components/guest-date-picker";
-import { EmptyState } from "@/components/empty-state";
-import {
-  formatCalendarMediumDate,
-  formatCalendarSpan,
-} from "@/lib/format-date";
 import { firstNameOf } from "@/lib/report-items";
 import { extendRange, isValidRange } from "@/lib/timeline-range";
 

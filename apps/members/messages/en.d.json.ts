@@ -14,54 +14,6 @@ declare const messages: {
     "report": "Report",
     "user": "User"
   },
-  "Nav": {
-    "dashboard": "Dashboard",
-    "dashboardForYou": "For you",
-    "dashboardReportStatus": "Report status",
-    "dashboardPrayer": "Prayer & follow-up",
-    "dashboardAccess": "Staff access",
-    "dashboardMyGroups": "My groups",
-    "dashboardPeople": "People to check on",
-    "dashboardLeaders": "Leader activity",
-    "dashboardActivity": "My activity",
-    "members": "Members",
-    "groups": "Groups",
-    "groupsList": "List",
-    "groupsReports": "Reports",
-    "access": "Access",
-    "users": "Users",
-    "invites": "Invites",
-    "conversations": "Conversations",
-    "guests": "Guests",
-    "care": "Care",
-    "careCalendar": "Care calendar",
-    "prayer": "Prayer"
-  },
-  "Sidebar": {
-    "closeMenu": "Close menu"
-  },
-  "ChurchContext": {
-    "churchCount": "{count, plural, one {# church} other {# churches}}",
-    "menu": "Churches in {ministry}",
-    "menuAll": "Switch church",
-    "switchedByLink": "Now in {church}"
-  },
-  "Topbar": {
-    "openMenu": "Open menu",
-    "search": "Search",
-    "searchPlaceholder": "Search members…",
-    "searchResults": "Members",
-    "searching": "Searching…",
-    "searchEmpty": "No members match “{query}”.",
-    "searchError": "Couldn’t search. Try again."
-  },
-  "Roles": {
-    "admin": "Admin",
-    "user": "User",
-    "smallGroupLeader": "Small Group Leader",
-    "deacon": "Deacon",
-    "elder": "Elder"
-  },
   "GroupsPage": {
     "title": "Small groups",
     "description": "Where members meet during the week. Open a group to see its people and manage who leads it.",
@@ -1071,47 +1023,6 @@ declare const messages: {
   "StatTile": {
     "loadError": "Couldn't load"
   },
-  "ThemeOptions": {
-    "label": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
-  },
-  "AccountMenu": {
-    "trigger": "Account menu, {name}",
-    "menu": "Account",
-    "language": "Language",
-    "languageDefault": "Default: your browser",
-    "profileSection": "Profile",
-    "myProfile": "My profile",
-    "sessionSection": "Session",
-    "signOut": "Sign out",
-    "appVersion": "Staff app · v{version}"
-  },
-  "ChurchBlocked": {
-    "churchNotSetUp": {
-      "title": "This church isn’t set up yet",
-      "body": "Its settings are missing. Ask an ekklesiaio administrator to finish setting it up, or switch to another church."
-    },
-    "noActiveChurch": {
-      "title": "No church selected",
-      "body": "Reload the page. If it keeps happening, switch church from the menu or sign in again."
-    }
-  },
-  "ErrorState": {
-    "title": "Something went wrong",
-    "body": "This page couldn't load. Try again, and if it keeps happening, let your administrator know.",
-    "retry": "Try again"
-  },
-  "ConfirmDialog": {
-    "cancel": "Cancel"
-  },
-  "DataTable": {
-    "open": "Open",
-    "showing": "Showing {start, number}–{end, number} of {total, number}",
-    "previous": "Previous",
-    "next": "Next"
-  },
   "Loading": {
     "label": "Loading"
   },
@@ -1121,33 +1032,6 @@ declare const messages: {
     "headlineEmphasis": "Care for them well.",
     "body": "Groups, members and the people behind them, all in one place for your church's staff.",
     "privacy": "Privacy"
-  },
-  "AuthErrors": {
-    "generic": "Something went wrong. Try again.",
-    "invalidCredentials": "Incorrect email or password.",
-    "invalidEmail": "Enter a valid email address.",
-    "userAlreadyExists": "An account with this email already exists. Sign in instead.",
-    "passwordTooShort": "That password is too short.",
-    "passwordTooLong": "That password is too long.",
-    "emailNotVerified": "Verify your email before signing in.",
-    "invalidToken": "This link is no longer valid.",
-    "tooManyRequests": "Too many attempts. Wait a moment and try again.",
-    "cannotChangeOwnRole": "You can’t change your own role.",
-    "cannotBanYourself": "You can’t ban yourself.",
-    "cannotAssignAdmin": "Only an admin can assign the Admin role.",
-    "cannotManageAdmin": "Only an admin can change or remove a church admin.",
-    "cannotRemoveYourself": "You can’t remove yourself from the church.",
-    "invalidRole": "Choose valid roles.",
-    "churchRequired": "Choose a church first.",
-    "notAChurchMember": "You don’t belong to that church.",
-    "cannotSeePeople": "You don’t have permission to see this church’s people.",
-    "alreadyMember": "That person is already in this church.",
-    "alreadyInvited": "That person already has an open invitation.",
-    "notInvitationRecipient": "This invitation was sent to another email. Sign in with the email you were invited with.",
-    "invitationNotFound": "This invitation is no longer valid. Ask to be invited again.",
-    "notAllowed": "You don’t have permission to do that.",
-    "verifyEmailFirst": "Verify your email first, then accept the invitation.",
-    "bannedUser": "This account has been banned. Contact your church staff if you think this is a mistake."
   },
   "PasswordField": {
     "show": "Show password",
@@ -1447,55 +1331,6 @@ declare const messages: {
     "deviceIosHint": "To get notifications on this iPhone or iPad, add the app to your Home Screen: tap <b>Share</b><share></share>, then <b>Add to Home Screen</b>, and open it from there.",
     "deviceTurnOnFailed": "Couldn’t turn on notifications on this device. Try again.",
     "deviceTurnOffFailed": "Couldn’t turn off notifications on this device. Try again."
-  },
-  "Notifications": {
-    "bell": "Notifications",
-    "bellUnread": "Notifications, {count} unread",
-    "title": "Notifications",
-    "subtitle": "Activity on reports and conversations that concerns you. Kept for 90 days.",
-    "unreadLine": "{count} unread",
-    "markAll": "Mark all read",
-    "markAllFailed": "Couldn’t mark them as read. Try again.",
-    "seeAll": "See all",
-    "showMore": "Show more",
-    "today": "Today",
-    "yesterday": "Yesterday",
-    "emptyTitle": "You’re all caught up",
-    "emptyBody": "New activity on reports and conversations will show here.",
-    "loadFailed": "Couldn’t load your notifications. Try again.",
-    "retry": "Try again",
-    "listLabel": "Notifications list",
-    "kindConversation": "Conversation",
-    "kindSubmitted": "Report submitted",
-    "kindNoMeeting": "Didn’t meet",
-    "kindReminder": "Reminder",
-    "kindCareShared": "Care shared with the elders",
-    "unreadSuffix": ", unread",
-    "sectionPrayer": "prayer requests",
-    "sectionPraise": "praise reports",
-    "sectionFollowUp": "items for the elders to follow up",
-    "conversationNewPerson": "{actor} started a conversation about someone",
-    "conversationNewSection": "{actor} commented on the {section}",
-    "conversationReply": "{actor} replied in a conversation",
-    "conversationSecondary": "{group} · report for {date}",
-    "submittedHeld": "{group} submitted its report",
-    "submittedHeldSecondary": "{date} · {attended} of {people} attended · by {submitter}",
-    "submittedNoMeeting": "{group} didn’t meet",
-    "submittedNoMeetingSecondary": "{date} · reported by {submitter}",
-    "reminderOne": "Time to submit the {group} report",
-    "reminderOneDraft": "Your {group} report is still a draft",
-    "reminderMany": "Time to submit {count} small group reports",
-    "careKindCall": "Call",
-    "careKindMessage": "Messages",
-    "careKindMeeting": "Meeting",
-    "careKindVisit": "Visit",
-    "careKindHeard": "Someone told us",
-    "careKindNote": "Note",
-    "careSharedTitle": "{actor} shared with the elders",
-    "careSharedSecondary": "{kind} · {date}",
-    "careConversationNew": "{actor} started a conversation on a care log entry",
-    "careConversationReply": "{actor} replied on a care log entry",
-    "reminderSecondary": "Week of {weekStart}"
   },
   "UserStatus": {
     "banned": "Banned"
@@ -1951,17 +1786,6 @@ declare const messages: {
     "created": "Guest added",
     "updated": "Changes saved"
   },
-  "GuestStatus": {
-    "inactive": "Inactive",
-    "inactiveSince": "Inactive since <strong>{date}</strong>"
-  },
-  "GuestInactiveReason": {
-    "moved_away": "Moved away",
-    "stopped_attending": "Stopped attending",
-    "joined_another_church": "Joined another church",
-    "deceased": "Deceased",
-    "other": "Other"
-  },
   "GuestInactiveBanner": {
     "title": "{name} is an inactive guest",
     "body": "Left {date} · <strong>{reason}</strong>. They're not in a guest group and can't be tagged in reports. Leaders still find them when they search, so nobody adds them twice.",
@@ -2063,18 +1887,6 @@ declare const messages: {
     "title": "Is this the same person?",
     "open": "Open",
     "openGuest": "Open {name}"
-  },
-  "MemberStatus": {
-    "inactive": "Inactive",
-    "inactiveSince": "Inactive since {date}",
-    "reason": {
-      "moved_away": "Moved away",
-      "transferred": "Transferred to another church",
-      "stopped_attending": "Stopped attending",
-      "church_discipline": "Church discipline",
-      "deceased": "Deceased",
-      "other": "Other"
-    }
   },
   "MemberInactiveBanner": {
     "title": "{name} is an inactive member",
@@ -2962,10 +2774,6 @@ declare const messages: {
     "you": "you",
     "openPage": "Open page",
     "close": "Close"
-  },
-  "PersonTabs": {
-    "profile": "Profile",
-    "timeline": "Timeline"
   },
   "Prayer": {
     "title": "Prayer",

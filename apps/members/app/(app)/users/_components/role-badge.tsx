@@ -1,9 +1,8 @@
-import type { StatusBadgeProps } from "@/components/status-badge";
+import type { StatusBadgeProps } from "@ekklesiaio/ui/components/status-badge";
 
 import { useTranslations } from "next-intl";
-
-import { StatusBadge } from "@/components/status-badge";
-import { AuthRole } from "@/lib/auth/roles";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { AuthRole } from "@ekklesiaio/ui/lib/auth/roles";
 // `AuthRole` is both the const and its type.
 
 // The roles have no severity ordering between them, so they share the neutral badge; only Admin

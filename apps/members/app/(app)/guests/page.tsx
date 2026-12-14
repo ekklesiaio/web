@@ -3,6 +3,7 @@ import type { GuestStatusFilter } from "@/api/guests-api/types";
 
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { hasPermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { AddGuestLink } from "./_components/add-guest-link";
 import GuestsList from "./_components/guests-list";
@@ -11,7 +12,6 @@ import { requireGuests } from "./_lib/require-guests";
 
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { guestsBreadcrumb } from "@/config/breadcrumbs";
-import { hasPermission } from "@/lib/auth/get-permissions";
 
 const STATUSES: readonly GuestStatusFilter[] = ["active", "inactive", "all"];
 

@@ -1,13 +1,13 @@
 import { UsersIcon } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { can, canManageLinks } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { AddMemberLink } from "./add-member-link";
 import MembersBrowser from "./members-browser";
 
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
 import { listMembers } from "@/api/members-api/client";
-import { EmptyState } from "@/components/empty-state";
-import { can, canManageLinks } from "@/lib/auth/permissions";
 import { getBanStates, getOpenInvitations } from "@/lib/church-people";
 import { getAccountStatus, type AccountStatus } from "@/lib/members/account";
 

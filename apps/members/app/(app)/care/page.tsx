@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import {
+  getPermissions,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { CareBody } from "./_components/care-body";
 import { StartCareButton } from "./_components/start-care-button";
 
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import TabbedListSkeleton from "@/components/skeleton/tabbed-list-skeleton";
-import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 
 export async function generateMetadata(): Promise<Metadata> {

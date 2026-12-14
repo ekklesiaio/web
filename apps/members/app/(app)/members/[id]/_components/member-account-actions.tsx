@@ -7,19 +7,19 @@ import { useState, useTransition } from "react";
 import { Button } from "@heroui/react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
 
-import { InviteUserDialog } from "./invite-user-dialog";
 import { LinkUserDialog } from "./link-user-dialog";
+import { InviteUserDialog } from "./invite-user-dialog";
 
 import {
   cancelMemberInviteAction,
   listLinkableUsersAction,
   unlinkMemberUserAction,
 } from "@/app/(app)/members/_actions/account-actions";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { SavedToast } from "@/components/saved-toast";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
 
 type Overlay = "link" | "invite" | "unlink" | "cancel" | null;
 

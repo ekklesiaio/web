@@ -1,7 +1,8 @@
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
+
 import { NotificationsList } from "./notifications-list";
 
 import { listNotifications } from "@/api/notifications-api/client";
-import { getLocale } from "@/lib/locale";
 import { toNotificationViews } from "@/lib/notifications/entry";
 
 const PAGE_SIZE = 20;

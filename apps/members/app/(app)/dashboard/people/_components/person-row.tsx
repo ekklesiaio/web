@@ -1,15 +1,15 @@
 import type { PersonToCheckOn } from "@/api/insights-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { MainReason, ReasonText } from "@/components/insights/reason-line";
 import { PersonCareActions } from "@/components/insights/person-care-actions";
-import { formatCalendarShortDate } from "@/lib/format-date";
 import { personHref } from "@/lib/person-href";
 
 /**

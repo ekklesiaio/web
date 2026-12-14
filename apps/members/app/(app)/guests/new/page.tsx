@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { hasPermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { GuestForm } from "../_components/guest-form";
 import { requireGuests } from "../_lib/require-guests";
@@ -9,7 +10,6 @@ import { listSmallGroups } from "@/api/small-groups-api/client";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { guestsBreadcrumb } from "@/config/breadcrumbs";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { hasPermission } from "@/lib/auth/get-permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("GuestFormPage");

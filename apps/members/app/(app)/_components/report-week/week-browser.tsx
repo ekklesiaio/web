@@ -6,12 +6,12 @@ import type { WeekPill } from "./week-counts";
 import { useMemo, useState } from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { InputGroup, TextField } from "@heroui/react";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 import { type WeekRowView } from "./week-rows";
 import { WeekCards } from "./week-cards";
 import { type WeekLabels, WeekTable } from "./week-table";
 
-import { StatusBadge } from "@/components/status-badge";
 import { normalizeText } from "@/lib/normalize-text";
 
 /**

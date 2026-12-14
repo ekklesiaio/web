@@ -2,13 +2,12 @@
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
-
 import {
   incomingForwardedRequest,
   updateUserLocale,
-} from "@/api/auth-api/client";
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
-import { isLocale, LOCALE_COOKIE } from "@/lib/locale";
+} from "@ekklesiaio/ui/api/auth-api/client";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { isLocale, LOCALE_COOKIE } from "@ekklesiaio/ui/lib/locale";
 
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
 

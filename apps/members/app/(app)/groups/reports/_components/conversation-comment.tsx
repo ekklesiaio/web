@@ -7,8 +7,7 @@ import { Button, Dropdown } from "@heroui/react";
 import { EllipsisHorizontalIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-
-import { initialsOf } from "@/components/initials-avatar";
+import { initialsOf } from "@ekklesiaio/ui/components/initials-avatar";
 
 export interface CommentView {
   comment: Comment;

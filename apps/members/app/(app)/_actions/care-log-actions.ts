@@ -20,8 +20,9 @@ import type { MemberOption } from "@/api/members-api/types";
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import { listMemberOptions } from "@/api/members-api/client";
 import {
   cancelCareLogEntry,
@@ -41,7 +42,6 @@ import {
   searchCareLogPeople,
   updateCareLogEntry,
 } from "@/api/care-log-api/client";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 
 /** What the form tells apart; `link` is a banner, the rest sit under the field they belong to. */
 export type CareLogFailureCode =

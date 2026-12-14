@@ -1,14 +1,13 @@
 "use client";
 
 import type { SmallGroupDetail } from "@/api/small-groups-api/types";
-import type { SmallGroupAccess } from "@/lib/auth/permissions";
+import type { SmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { useState } from "react";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { GroupGuestsCard } from "./group-guests-card";
 import { canReorderGroup, GroupMembersCard } from "./group-members-card";
-
-import { usePermissions } from "@/lib/contexts/user-context";
 
 /**
  * Coordinates the two cards of a guest group: out of reorder mode, guests and members sit in

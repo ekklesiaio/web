@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { reportAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { NewReportLink } from "./_components/new-report-link";
 import ReportsList from "./_components/reports-list";
@@ -10,14 +13,11 @@ import ReportsListSkeleton from "./_components/reports-list-skeleton";
 import { parseReportFilters } from "./_lib/report-filters";
 
 import { getMe } from "@/api/members-api/client";
-import { SavedToast } from "@/components/saved-toast";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import {
   groupsBreadcrumb,
   groupsReportsBreadcrumb,
 } from "@/config/breadcrumbs";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { reportAccess } from "@/lib/auth/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Nav");

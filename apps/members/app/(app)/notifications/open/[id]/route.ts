@@ -1,7 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
+import { safeReturnPath } from "@ekklesiaio/ui/lib/return-path";
 
 import { markNotificationRead } from "@/api/notifications-api/client";
-import { safeReturnPath } from "@/lib/return-path";
 
 /** Where an entry that can't be opened goes (not the caller's, gone, or anything else wrong). */
 const LIST = "/notifications";

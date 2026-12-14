@@ -3,10 +3,9 @@
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { Description, Label, ListBox, Select } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { ASSIGNABLE_ROLES, AuthRole } from "@ekklesiaio/ui/lib/auth/roles";
 
 import { RoleBadge } from "./role-badge";
-
-import { ASSIGNABLE_ROLES, AuthRole } from "@/lib/auth/roles";
 
 /**
  * Choose a person's roles in the church (multi-tenancy rule 14): one or more of Admin, Elder,

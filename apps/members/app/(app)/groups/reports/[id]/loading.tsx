@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 // Shown while a report loads: header, three tiles, the shared card and the attendance card.
 export default function ReportDetailLoading() {

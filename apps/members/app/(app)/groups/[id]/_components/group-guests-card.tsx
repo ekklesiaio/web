@@ -1,7 +1,7 @@
 "use client";
 
 import type { SmallGroupDetail } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useState, useTransition } from "react";
 import {
@@ -12,20 +12,23 @@ import {
 import { Button } from "@heroui/react";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  useFeatures,
+  usePermissions,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { AddGuestDialog } from "./add-guest-dialog";
-import { GuestRowMenu } from "./guest-row-menu";
 import { RemoveGuestDialog } from "./remove-guest-dialog";
+import { GuestRowMenu } from "./guest-row-menu";
+import { AddGuestDialog } from "./add-guest-dialog";
 
 import { removeGuestAction } from "@/app/(app)/groups/_actions/guest-actions";
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
-import { SavedToast } from "@/components/saved-toast";
-import { StatusBadge } from "@/components/status-badge";
-import { can } from "@/lib/auth/permissions";
-import { useFeatures, usePermissions } from "@/lib/contexts/user-context";
-import { formatCalendarDate } from "@/lib/format-date";
 import { GUEST_STOPPED_COMING_SUGGEST_AFTER, isNewGuest } from "@/lib/guests";
 
 interface ToastState {

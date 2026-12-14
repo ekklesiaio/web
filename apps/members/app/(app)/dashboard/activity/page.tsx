@@ -4,15 +4,18 @@ import type { Activity } from "@/api/insights-api/types";
 import { LinkIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import {
+  getPermissions,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { getSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
-import { ApiError } from "@/api/api-client";
 import { getMyActivity } from "@/api/insights-api/client";
 import { parseActivityWeeks } from "@/api/insights-api/types";
 import { ActivityView } from "@/components/insights/activity/activity-view";
-import { EmptyState } from "@/components/empty-state";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
-import { getSmallGroupAccess } from "@/lib/auth/permissions";
 import { pageTitle } from "@/lib/page-title";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import {
+  getPermissions,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
-import { ApiError } from "@/api/api-client";
 import { getCareCounts } from "@/api/care-cases-api/client";
 import { listCareLogEntries } from "@/api/care-log-api/client";
 import { getMe } from "@/api/members-api/client";
@@ -11,8 +16,6 @@ import { CareCalendar } from "@/components/care/care-calendar";
 import { CareTabs } from "@/components/care/care-tabs";
 import { LogCareButton } from "@/components/care/log-care-button";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { monthBounds, parseCalendarQuery } from "@/lib/care-calendar";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 import { settle } from "@/lib/settle";

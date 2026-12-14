@@ -2,7 +2,7 @@
 // shows. Dates are church dates, "YYYY-MM-DD", handled in UTC so no time zone moves a day.
 
 import type { CareLogKind } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { isCalendarDate } from "@/lib/calendar-week";
 

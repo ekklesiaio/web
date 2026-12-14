@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import type { Activity } from "@/api/insights-api/types";
 
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import {
+  hasPermission,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import { getLeaderActivity } from "@/api/insights-api/client";
 import { parseActivityWeeks } from "@/api/insights-api/types";
 import { ActivityView } from "@/components/insights/activity/activity-view";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { hasPermission, requirePermission } from "@/lib/auth/get-permissions";
 import { getCareGroupOptions } from "@/lib/care-groups";
 import { pageTitle } from "@/lib/page-title";
 

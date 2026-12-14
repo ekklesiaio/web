@@ -13,8 +13,9 @@ import type {
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import { listMemberOptions } from "@/api/members-api/client";
 import {
   addSmallGroupMember,
@@ -33,7 +34,6 @@ import {
   toFieldErrors,
 } from "@/app/(app)/groups/_lib/group-schema";
 import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 
 /** A failed form save. Success never returns: it redirects to the detail page. */
 export interface GroupFormFailure {

@@ -2,8 +2,8 @@ import type { PrayerStatus } from "@/api/prayer-requests-api/types";
 
 import NextLink from "next/link";
 import { useTranslations } from "next-intl";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
-import { StatusBadge } from "@/components/status-badge";
 import { PRAYER_STATUS_BADGE, prayerHref } from "@/lib/prayer";
 
 /** The request's status as a dot and a word (praying, answered, no longer needed). */

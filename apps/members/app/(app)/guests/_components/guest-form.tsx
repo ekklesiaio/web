@@ -26,6 +26,7 @@ import { Label } from "@heroui/react/label";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
 import { InvitedByField } from "./invited-by-field";
 import { SimilarGuests } from "./similar-guests";
@@ -48,7 +49,6 @@ import {
   OTHER_COUNTRY,
   parsePhone,
 } from "@/app/(app)/members/_lib/phone-countries";
-import { card, title } from "@/components/primitives";
 
 const NO_GROUP = "__none__";
 

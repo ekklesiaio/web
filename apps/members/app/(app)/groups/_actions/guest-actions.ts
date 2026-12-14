@@ -9,6 +9,7 @@ import type {
 import type { GuestErrorKind } from "@/lib/guest-errors";
 
 import { revalidatePath } from "next/cache";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { searchGuests } from "@/api/guests-api/client";
 import {
@@ -16,7 +17,6 @@ import {
   removeSmallGroupGuest,
 } from "@/api/small-groups-api/client";
 import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 import { getGuestErrorKind, getOtherGroup } from "@/lib/guest-errors";
 
 export interface GuestActionFailure {

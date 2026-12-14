@@ -1,5 +1,5 @@
 import type { CareLogShare } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArrowPathIcon,
@@ -7,13 +7,16 @@ import {
   PaperAirplaneIcon,
 } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
+import {
+  InitialsAvatar,
+  initialsOf,
+} from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { PendingSharePoller } from "./pending-share-poller";
 
-import { InitialsAvatar, initialsOf } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
 import { churchDateOf, getChurchTimeZone } from "@/lib/church-time";
-import { formatCalendarShortDate } from "@/lib/format-date";
 
 /**
  * The *Shared with the elders* card on `/care-log/[id]` (care-sharing rule 12).

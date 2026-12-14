@@ -12,9 +12,10 @@ import type {
   GuestUpdateInput,
 } from "@/api/guests-api/types";
 
-import { authenticatedFetch } from "@/api/authenticated-fetch";
+import { authenticatedFetch } from "@ekklesiaio/ui/api/authenticated-fetch";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
+
 import { readTimeline, timelineQuery } from "@/api/small-groups-api/client";
-import { getEnv } from "@/lib/env/server";
 
 function guestPath(id: number | string): string {
   return `/guests/${encodeURIComponent(String(id))}`;

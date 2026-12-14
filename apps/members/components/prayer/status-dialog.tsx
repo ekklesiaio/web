@@ -6,20 +6,20 @@ import type {
   PrayerStatusInput,
 } from "@/api/prayer-requests-api/types";
 import type { ReportSegment } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { Button, Label, Modal, TextArea, TextField } from "@heroui/react";
 import clsx from "clsx";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
+import { useMediaQuery } from "@ekklesiaio/ui/lib/use-media-query";
 
 import { ChoiceCards } from "./choice-cards";
 import { PrayerText } from "./prayer-text";
 
 import { setPrayerStatusAction } from "@/app/(app)/_actions/prayer-actions";
 import { CareDatePicker } from "@/components/care/care-date-picker";
-import { formatCalendarShortDate } from "@/lib/format-date";
-import { useMediaQuery } from "@/lib/use-media-query";
 
 /** The API's limit for the answer and for a note. */
 const TEXT_MAX = 2000;

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { title } from "@/components/primitives";
+import { title } from "@ekklesiaio/ui/components/primitives";
 
 // The <h1> and one muted line at the top of every auth screen.
 export function AuthHeading({

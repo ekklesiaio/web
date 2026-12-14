@@ -33,6 +33,8 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
+import { useMediaQuery } from "@ekklesiaio/ui/lib/use-media-query";
 
 import { CareDatePicker } from "./care-date-picker";
 import { CarePickerPanel } from "./care-picker-panel";
@@ -45,10 +47,8 @@ import {
   updateCareAction,
 } from "@/app/(app)/_actions/care-actions";
 import { searchCareLogPeopleAction } from "@/app/(app)/_actions/care-log-actions";
-import { showToast } from "@/components/toast-host";
 import { addDays } from "@/lib/care-format";
 import { firstNameOf } from "@/lib/report-items";
-import { useMediaQuery } from "@/lib/use-media-query";
 
 const MAX_PEOPLE = 20;
 const SEARCH_DELAY_MS = 250;

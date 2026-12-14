@@ -1,15 +1,15 @@
 "use client";
 
 import type { CareLogEntry } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { AddToCalendar } from "./add-to-calendar";
 
-import { formatCalendarRowDate } from "@/lib/format-date";
 import { formatCareTime, isPlannableKind } from "@/lib/care-log-format";
 
 const EVENT = "ekk:plan-saved";

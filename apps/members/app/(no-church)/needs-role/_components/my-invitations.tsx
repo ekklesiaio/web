@@ -4,11 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { rolesOf } from "@ekklesiaio/ui/lib/auth/roles";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
 
 import { RoleBadges } from "@/app/(app)/users/_components/role-badge";
-import { authClient } from "@/lib/auth/auth-client";
-import { rolesOf } from "@/lib/auth/roles";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
 
 export interface InvitationRow {
   id: string;

@@ -5,9 +5,9 @@ import type { AccountUser } from "@/lib/members/account";
 
 import { cache } from "react";
 import { notFound } from "next/navigation";
+import { requirePermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { getMember, listMembers } from "@/api/members-api/client";
-import { requirePermission } from "@/lib/auth/get-permissions";
 import { getBanStates, getChurchPeople } from "@/lib/church-people";
 import { toAccountUser } from "@/lib/members/account";
 

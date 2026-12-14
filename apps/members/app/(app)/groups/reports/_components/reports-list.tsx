@@ -2,6 +2,7 @@ import { ChartBarIcon, UserGroupIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
 
 import ReportsBrowser from "./reports-browser";
 
@@ -16,7 +17,6 @@ import {
   REPORT_PAGE_SIZE,
   type ReportFilters,
 } from "@/app/(app)/groups/reports/_lib/report-filters";
-import { EmptyState } from "@/components/empty-state";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 
 /** Fetches the page the filters ask for and picks the table, or the right empty state. */

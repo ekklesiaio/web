@@ -41,9 +41,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm --filter @ekklesiaio/members test
+      - run: pnpm test:all
+
+      - run: pnpm --filter @ekklesiaio/ui exec tsc --noEmit
 
       - run: pnpm --filter @ekklesiaio/members exec tsc --noEmit
+
+      - run: pnpm --filter @ekklesiaio/ui exec eslint .
 
       - run: pnpm --filter @ekklesiaio/members exec eslint .
 

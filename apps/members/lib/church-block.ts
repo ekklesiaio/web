@@ -1,4 +1,4 @@
-import { ApiError } from "@/api/api-client";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 
 /** Why members-api won't serve the current church (multi-tenancy, *Claims*). */
 export type ChurchBlock = "noActiveChurch" | "churchNotSetUp";

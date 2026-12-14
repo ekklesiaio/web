@@ -1,15 +1,15 @@
 import type { AccountUser } from "@/lib/members/account";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useLocale, useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { formatLocalDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { UserAccountActions } from "./user-account-actions";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
 import { RoleBadges } from "@/app/(app)/users/_components/role-badge";
 import { UserStatusChips } from "@/app/(app)/users/_components/user-status-chips";
-import { card } from "@/components/primitives";
-import { formatLocalDate } from "@/lib/format-date";
 
 function Field({
   label,

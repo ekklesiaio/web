@@ -13,6 +13,7 @@ import {
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 import {
   DotRow,
@@ -25,8 +26,6 @@ import {
   type Segment,
 } from "./figures";
 import { REPLY_HOURS_LIMIT, roundTenth } from "./format";
-
-import { card } from "@/components/primitives";
 
 /** Up to this many people, "People reached" is one dot per person; beyond it, a meter. */
 const DOT_LIMIT = 24;

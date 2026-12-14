@@ -7,19 +7,25 @@ import type {
 } from "@/api/care-cases-api/types";
 import type { CareLogEntry } from "@/api/care-log-api/types";
 import type { CareLogCare } from "@/components/care/care-log-form";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { useChurchTimeZone } from "@ekklesiaio/ui/lib/contexts/user-context";
+import {
+  formatCalendarRowDate,
+  formatCalendarShortDate,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { AddToCalendar } from "@/components/care/add-to-calendar";
 import { CareKindIcon } from "@/components/care/care-kind-icon";
 import { TimelineNotes } from "@/components/care/care-notes";
 import { LogCareButton } from "@/components/care/log-care-button";
 import { SourceLine } from "@/components/report-timeline/timeline-care-row";
-import { StatusBadge } from "@/components/status-badge";
 import { canAddToCalendar } from "@/lib/care-calendar-event";
 import {
   canRecordNow,
@@ -27,12 +33,6 @@ import {
   formatCareTime,
 } from "@/lib/care-log-format";
 import { churchDateIn } from "@/lib/care-log-format";
-import { useChurchTimeZone } from "@/lib/contexts/user-context";
-import {
-  formatCalendarRowDate,
-  formatCalendarShortDate,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
 import { formatList } from "@/lib/format-list";
 
 /**

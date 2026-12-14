@@ -1,11 +1,13 @@
 "use client";
 
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { MarkWeekCounts } from "./mark-week-counts";
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Button, Modal } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
+import { CalendarXIcon } from "@ekklesiaio/ui/components/icons";
+import { formatCalendarRange } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   WeekDialog,
@@ -16,8 +18,6 @@ import {
 } from "./week-dialog";
 
 import { markNoMeetingWeekAction } from "@/app/(app)/_actions/no-meeting-week-actions";
-import { CalendarXIcon } from "@/components/icons";
-import { formatCalendarRange } from "@/lib/format-date";
 
 export interface MarkWeekTarget {
   /** The week's Sunday and Saturday, "YYYY-MM-DD". */

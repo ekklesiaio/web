@@ -3,9 +3,9 @@
 import { Button, Label, TextArea, TextField } from "@heroui/react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { addPrayerUpdateAction } from "@/app/(app)/_actions/prayer-actions";
-import { showToast } from "@/components/toast-host";
 
 /** The API's limit for an update. */
 const UPDATE_MAX = 2000;

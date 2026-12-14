@@ -1,12 +1,13 @@
 "use server";
 
-import type { PushSubscriptionInput } from "@/api/auth-api/types";
+import type { PushSubscriptionInput } from "@ekklesiaio/ui/api/auth-api/types";
 
 import {
   deletePushSubscription,
   incomingForwardedRequest,
   putPushSubscription,
-} from "@/api/auth-api/client";
+} from "@ekklesiaio/ui/api/auth-api/client";
+
 import { getApiErrorMessage } from "@/lib/api-error-message";
 
 export type PushSaveResult = { ok: true } | { ok: false; message: string };

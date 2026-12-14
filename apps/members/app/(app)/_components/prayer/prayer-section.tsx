@@ -3,12 +3,12 @@
 import type { PrayerSectionView } from "./prayer-types";
 
 import { Fragment } from "react";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
 import { CopyForWhatsApp } from "./copy-for-whatsapp";
 import { filterPrayerEntries } from "./prayer-types";
 import { whatsappAllText } from "./whatsapp-text";
 
-import { card, title } from "@/components/primitives";
 import {
   REPORT_SECTION_TONES,
   ReportSectionTile,

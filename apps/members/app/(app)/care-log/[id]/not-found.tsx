@@ -2,8 +2,8 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
-import { card, title } from "@/components/primitives";
 import { StaffAppBreadcrumbs } from "@/components/staff-app-breadcrumbs";
 
 /**

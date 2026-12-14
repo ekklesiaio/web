@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { can, canManageLinks } from "@ekklesiaio/ui/lib/auth/permissions";
+import { getChurchContext } from "@ekklesiaio/ui/lib/workspace";
 
 import { MyAccountCard } from "./_components/my-account-card";
 import { MyMemberCard } from "./_components/my-member-card";
@@ -10,9 +13,6 @@ import { loadMyProfile } from "./_lib/load-my-profile";
 
 import { MemberContactCard } from "@/app/(app)/members/[id]/_components/member-contact-card";
 import { MemberGroupsCard } from "@/app/(app)/members/[id]/_components/member-groups-card";
-import { SavedToast } from "@/components/saved-toast";
-import { can, canManageLinks } from "@/lib/auth/permissions";
-import { getChurchContext } from "@/lib/workspace";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("MyProfilePage");

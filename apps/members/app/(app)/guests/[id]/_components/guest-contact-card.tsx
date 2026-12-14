@@ -9,9 +9,9 @@ import {
 } from "@heroicons/react/24/outline";
 import { useTranslations } from "next-intl";
 import NextLink from "next/link";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card, textLink } from "@/components/primitives";
 
 export function DetailField({
   icon: Icon,

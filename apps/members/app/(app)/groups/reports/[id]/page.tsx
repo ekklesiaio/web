@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CareLinkedItem } from "@/api/care-cases-api/types";
 import type { CareLogEntry } from "@/api/care-log-api/types";
 import type { ReportConversations } from "@/api/conversations-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { ReactNode } from "react";
 import type { ConversationTarget } from "@/lib/conversation-format";
 
@@ -16,6 +16,17 @@ import { buttonVariants } from "@heroui/react";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can, canSeeConversations } from "@ekklesiaio/ui/lib/auth/permissions";
+import { getCurrentSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/small-group-access";
+import {
+  formatCalendarDate,
+  formatCalendarFullDate,
+  formatCalendarShortDate,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { ConversationPanel } from "../_components/conversation-panel";
 import { DeleteReportDialog } from "../_components/delete-report-dialog";
@@ -39,27 +50,16 @@ import { getMe } from "@/api/members-api/client";
 import { getConversationEmailsAvailable } from "@/api/notifications-api/client";
 import { getSmallGroup } from "@/api/small-groups-api/client";
 import { isSubmitted } from "@/api/small-groups-api/types";
-import { SavedToast } from "@/components/saved-toast";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { StatusBadge } from "@/components/status-badge";
 import {
   groupsBreadcrumb,
   groupsReportsBreadcrumb,
 } from "@/config/breadcrumbs";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can, canSeeConversations } from "@/lib/auth/permissions";
-import { getCurrentSmallGroupAccess } from "@/lib/auth/small-group-access";
 import {
   formatChurchDateTime,
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import {
-  formatCalendarDate,
-  formatCalendarFullDate,
-  formatCalendarShortDate,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
 import { caresForPerson, caresForSection } from "@/lib/care-linked";
 import { personFocusKey } from "@/lib/conversation-format";
 import {

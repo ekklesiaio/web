@@ -4,7 +4,7 @@ import type {
   Reason,
   ReasonKind,
 } from "@/api/insights-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ChatBubbleBottomCenterTextIcon,
@@ -14,8 +14,7 @@ import {
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-
-import { formatCalendarShortDate } from "@/lib/format-date";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 /** One icon per reason (rules 5 to 8). */
 export const REASON_ICON: Record<

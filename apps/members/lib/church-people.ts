@@ -1,17 +1,19 @@
 import "server-only";
 
-import type { ChurchInvitation, ChurchMember } from "@/api/auth-api/types";
+import type {
+  ChurchInvitation,
+  ChurchMember,
+} from "@ekklesiaio/ui/api/auth-api/types";
 
 import { cache } from "react";
 import { headers } from "next/headers";
-
 import {
   listChurchInvitations,
   listChurchMembers,
   listUsers,
-} from "@/api/auth-api/client";
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
-import { getChurchContext } from "@/lib/workspace";
+} from "@ekklesiaio/ui/api/auth-api/client";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { getChurchContext } from "@ekklesiaio/ui/lib/workspace";
 
 async function cookieAndChurch() {
   const [{ church }, requestHeaders] = await Promise.all([

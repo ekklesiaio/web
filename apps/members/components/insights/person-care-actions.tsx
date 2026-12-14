@@ -8,11 +8,14 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  usePermissions,
+  useViewerMemberId,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { CareFormDialog } from "@/components/care/care-form";
 import { LogCareButton } from "@/components/care/log-care-button";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions, useViewerMemberId } from "@/lib/contexts/user-context";
 
 /**
  * *Log care*, *Start care* and *Timeline* on a row of People to check on (rule 14). Each follows

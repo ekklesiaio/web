@@ -4,8 +4,7 @@ import type { ComponentType, SVGProps } from "react";
 
 import { AlertDialog, Button } from "@heroui/react";
 import clsx from "clsx";
-
-import { title as titleClass } from "@/components/primitives";
+import { title as titleClass } from "@ekklesiaio/ui/components/primitives";
 
 /**
  * The editor's confirms (`Draft-Submit`, `Draft-Discard`, `Draft-NoMeeting`): an icon tile, a

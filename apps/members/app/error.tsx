@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorState } from "@/components/error-state";
+import { ErrorState } from "@ekklesiaio/ui/components/error-state";
 
 // Catches what app/(app)/error.tsx can't: errors in the (app) layout itself
 // (session lookup) and outside the shell. It replaces the whole layout, so the

@@ -1,7 +1,7 @@
 "use client";
 
 import type { CareLogEntry } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useLocale, useTranslations } from "next-intl";
 

@@ -3,9 +3,9 @@
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Button, Description, Label, TextArea, TextField } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
 import { REASON_MAX } from "@/app/(app)/groups/reports/_lib/report-schema";
-import { card, title } from "@/components/primitives";
 
 /**
  * Step 1 when the group didn't meet: an optional reason and the button that saves the date as a

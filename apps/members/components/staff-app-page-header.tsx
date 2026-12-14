@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { subtitle, title } from "@/components/primitives";
+import { subtitle, title } from "@ekklesiaio/ui/components/primitives";
+
 import {
   StaffAppBreadcrumbs,
   type StaffAppBreadcrumbItem,

@@ -1,0 +1,197 @@
+{
+  "AccountMenu": {
+    "trigger": "Menú de cuenta, {name}",
+    "menu": "Cuenta",
+    "language": "Idioma",
+    "languageDefault": "Por defecto: tu navegador",
+    "profileSection": "Perfil",
+    "myProfile": "Mi perfil",
+    "sessionSection": "Sesión",
+    "signOut": "Cerrar sesión",
+    "appVersion": "App del personal · v{version}"
+  },
+  "AuthErrors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "invalidCredentials": "Correo o contraseña incorrectos.",
+    "invalidEmail": "Escribe un correo electrónico válido.",
+    "userAlreadyExists": "Ya existe una cuenta con este correo. Inicia sesión.",
+    "passwordTooShort": "Esa contraseña es demasiado corta.",
+    "passwordTooLong": "Esa contraseña es demasiado larga.",
+    "emailNotVerified": "Verifica tu correo antes de iniciar sesión.",
+    "invalidToken": "Este enlace ya no es válido.",
+    "tooManyRequests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+    "cannotChangeOwnRole": "No puedes cambiar tu propio rol.",
+    "cannotBanYourself": "No puedes bloquearte a ti mismo.",
+    "cannotAssignAdmin": "Solo un administrador puede asignar el rol de Admin.",
+    "cannotManageAdmin": "Solo un administrador puede cambiar o quitar a un administrador de la iglesia.",
+    "cannotRemoveYourself": "No puedes quitarte a ti mismo de la iglesia.",
+    "invalidRole": "Elige roles válidos.",
+    "churchRequired": "Elige una iglesia primero.",
+    "notAChurchMember": "No perteneces a esa iglesia.",
+    "cannotSeePeople": "No tienes permiso para ver a las personas de esta iglesia.",
+    "alreadyMember": "Esa persona ya es parte de esta iglesia.",
+    "alreadyInvited": "Esa persona ya tiene una invitación abierta.",
+    "notInvitationRecipient": "Esta invitación se envió a otro correo. Inicia sesión con el correo con el que te invitaron.",
+    "invitationNotFound": "Esta invitación ya no es válida. Pide que te inviten de nuevo.",
+    "notAllowed": "No tienes permiso para hacer eso.",
+    "verifyEmailFirst": "Verifica tu correo primero y luego acepta la invitación.",
+    "bannedUser": "Esta cuenta ha sido bloqueada. Contacta al personal de tu iglesia si crees que es un error."
+  },
+  "ChurchBlocked": {
+    "churchNotSetUp": {
+      "title": "Esta iglesia aún no está configurada",
+      "body": "Faltan sus ajustes. Pídele a un administrador de ekklesiaio que termine de configurarla, o cambia a otra iglesia."
+    },
+    "noActiveChurch": {
+      "title": "No hay una iglesia seleccionada",
+      "body": "Recarga la página. Si sigue pasando, cambia de iglesia desde el menú o vuelve a iniciar sesión."
+    }
+  },
+  "ChurchContext": {
+    "churchCount": "{count, plural, one {# iglesia} other {# iglesias}}",
+    "menu": "Iglesias de {ministry}",
+    "menuAll": "Cambiar de iglesia",
+    "switchedByLink": "Ahora estás en {church}"
+  },
+  "ConfirmDialog": {
+    "cancel": "Cancelar"
+  },
+  "DataTable": {
+    "open": "Abrir",
+    "showing": "Mostrando {start, number}–{end, number} de {total, number}",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "ErrorState": {
+    "title": "Algo salió mal",
+    "body": "No se pudo cargar esta página. Vuelve a intentarlo y, si sigue pasando, avísale a tu administrador.",
+    "retry": "Reintentar"
+  },
+  "GuestInactiveReason": {
+    "moved_away": "Se mudó",
+    "stopped_attending": "Dejó de asistir",
+    "joined_another_church": "Se unió a otra iglesia",
+    "deceased": "Falleció",
+    "other": "Otro"
+  },
+  "GuestStatus": {
+    "inactive": "Inactivo",
+    "inactiveSince": "Inactivo desde el <strong>{date}</strong>"
+  },
+  "MemberStatus": {
+    "inactive": "Inactivo",
+    "inactiveSince": "Inactivo desde el {date}",
+    "reason": {
+      "moved_away": "Se mudó",
+      "transferred": "Se trasladó a otra iglesia",
+      "stopped_attending": "Dejó de asistir",
+      "church_discipline": "Disciplina eclesiástica",
+      "deceased": "Falleció",
+      "other": "Otro"
+    }
+  },
+  "Nav": {
+    "dashboard": "Panel",
+    "dashboardForYou": "Para ti",
+    "dashboardReportStatus": "Estado de reportes",
+    "dashboardPrayer": "Oración y seguimiento",
+    "dashboardAccess": "Acceso del personal",
+    "dashboardMyGroups": "Mis grupos",
+    "dashboardPeople": "Personas para contactar",
+    "dashboardLeaders": "Actividad de líderes",
+    "dashboardActivity": "Mi actividad",
+    "members": "Miembros",
+    "groups": "Grupos",
+    "groupsList": "Lista",
+    "groupsReports": "Reportes",
+    "access": "Acceso",
+    "users": "Usuarios",
+    "invites": "Invitaciones",
+    "conversations": "Conversaciones",
+    "guests": "Invitados",
+    "care": "Acompañamientos",
+    "careCalendar": "Calendario de cuidado",
+    "prayer": "Oración"
+  },
+  "Notifications": {
+    "bell": "Notificaciones",
+    "bellUnread": "Notificaciones, {count} sin leer",
+    "title": "Notificaciones",
+    "subtitle": "Actividad en reportes y conversaciones que te concierne. Se guardan 90 días.",
+    "unreadLine": "{count} sin leer",
+    "markAll": "Marcar todo como leído",
+    "markAllFailed": "No se pudieron marcar como leídas. Inténtalo de nuevo.",
+    "seeAll": "Ver todas",
+    "showMore": "Ver más",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "emptyTitle": "Estás al día",
+    "emptyBody": "La actividad nueva en reportes y conversaciones aparecerá aquí.",
+    "loadFailed": "No se pudieron cargar tus notificaciones. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "listLabel": "Lista de notificaciones",
+    "kindConversation": "Conversación",
+    "kindSubmitted": "Reporte enviado",
+    "kindNoMeeting": "No se reunió",
+    "kindReminder": "Recordatorio",
+    "kindCareShared": "Cuidado compartido con los ancianos",
+    "unreadSuffix": ", sin leer",
+    "sectionPrayer": "las peticiones de oración",
+    "sectionPraise": "los motivos de alabanza",
+    "sectionFollowUp": "los puntos para seguimiento de los ancianos",
+    "conversationNewPerson": "{actor} inició una conversación sobre una persona",
+    "conversationNewSection": "{actor} comentó en {section}",
+    "conversationReply": "{actor} respondió en una conversación",
+    "conversationSecondary": "{group} · reporte del {date}",
+    "submittedHeld": "{group} envió su reporte",
+    "submittedHeldSecondary": "{date} · Asistieron {attended} de {people} · por {submitter}",
+    "submittedNoMeeting": "{group} no se reunió",
+    "submittedNoMeetingSecondary": "{date} · reportado por {submitter}",
+    "reminderOne": "Es momento de enviar el reporte de {group}",
+    "reminderOneDraft": "El reporte de {group} sigue en borrador",
+    "reminderMany": "Es momento de enviar {count} reportes de grupos pequeños",
+    "careKindCall": "Llamada",
+    "careKindMessage": "Mensajes",
+    "careKindMeeting": "Reunión",
+    "careKindVisit": "Visita",
+    "careKindHeard": "Nos contaron",
+    "careKindNote": "Nota",
+    "careSharedTitle": "{actor} compartió con los ancianos",
+    "careSharedSecondary": "{kind} · {date}",
+    "careConversationNew": "{actor} inició una conversación en un registro de cuidado",
+    "careConversationReply": "{actor} respondió en un registro de cuidado",
+    "reminderSecondary": "Semana del {weekStart}"
+  },
+  "PersonTabs": {
+    "profile": "Perfil",
+    "timeline": "Historial"
+  },
+  "Roles": {
+    "admin": "Administrador",
+    "user": "Usuario",
+    "smallGroupLeader": "Líder de grupo pequeño",
+    "deacon": "Diácono",
+    "elder": "Anciano"
+  },
+  "Sidebar": {
+    "closeMenu": "Cerrar menú",
+    "conversationsBadgeLabel": "{count} esperan tu respuesta",
+    "conversationsUnreadDotLabel": ", actividad sin leer",
+    "careBadgeLabel": "{count} requieren atención"
+  },
+  "ThemeOptions": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "Topbar": {
+    "openMenu": "Abrir menú",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar miembros…",
+    "searchResults": "Miembros",
+    "searching": "Buscando…",
+    "searchEmpty": "Ningún miembro coincide con “{query}”.",
+    "searchError": "No se pudo buscar. Inténtalo de nuevo."
+  }
+}

@@ -1,5 +1,6 @@
+import type uiMessages from "@ekklesiaio/ui/messages/en.json";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type messages from "./messages/en.json";
-import type { Locale } from "@/lib/locale-shared";
 
 // Types next-intl against our own setup. With these, `t("typo")`, an unknown
 // namespace, or a key missing from en.json fails `pnpm exec tsc --noEmit`,
@@ -10,6 +11,6 @@ import type { Locale } from "@/lib/locale-shared";
 declare module "next-intl" {
   interface AppConfig {
     Locale: Locale;
-    Messages: typeof messages;
+    Messages: typeof uiMessages & typeof messages;
   }
 }

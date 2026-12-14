@@ -1,7 +1,7 @@
 "use client";
 
 import type { Weekday } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArrowRightIcon,
@@ -19,6 +19,12 @@ import {
 } from "@heroui/react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
+import { CalendarXIcon } from "@ekklesiaio/ui/components/icons";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import {
+  formatCalendarShortDate,
+  formatCalendarWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import {
   type DateProblem,
@@ -30,12 +36,6 @@ import { NoMeetingCard } from "./no-meeting-card";
 import { YesNoButtons } from "./yes-no-buttons";
 
 import { ADDRESS_MAX } from "@/app/(app)/groups/reports/_lib/report-schema";
-import { CalendarXIcon } from "@/components/icons";
-import { card, title } from "@/components/primitives";
-import {
-  formatCalendarShortDate,
-  formatCalendarWeekdayDate,
-} from "@/lib/format-date";
 import { WEEKDAY_KEYS } from "@/lib/weekdays";
 
 export interface FlowGroup {

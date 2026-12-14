@@ -7,8 +7,7 @@ import { Skeleton } from "@heroui/react/skeleton";
 import { getTranslations } from "next-intl/server";
 import NextLink from "next/link";
 import { tv } from "tailwind-variants";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 export const iconTile = tv({
   base: "flex size-9 shrink-0 items-center justify-center rounded-control",

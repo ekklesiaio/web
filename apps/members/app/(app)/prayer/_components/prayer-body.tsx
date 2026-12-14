@@ -3,27 +3,27 @@ import type {
   PrayerRequestList,
   PrayerTab,
 } from "@/api/prayer-requests-api/types";
-import type { Permissions } from "@/lib/auth/permissions";
-import type { Locale } from "@/lib/locale-shared";
+import type { Permissions } from "@ekklesiaio/ui/lib/auth/permissions";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { getLocale, getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { PrayerIcon } from "@ekklesiaio/ui/components/icons";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { formatCalendarSpan } from "@ekklesiaio/ui/lib/format-date";
 
 import { PrayerFilters } from "./prayer-filters";
 import { PrayerList } from "./prayer-list";
 import { PrayerTabs } from "./prayer-tabs";
 
-import { ApiError } from "@/api/api-client";
 import { getMe } from "@/api/members-api/client";
 import {
   getPrayerCounts,
   listPrayerRequests,
 } from "@/api/prayer-requests-api/client";
-import { EmptyState } from "@/components/empty-state";
-import { PrayerIcon } from "@/components/icons";
-import { can } from "@/lib/auth/permissions";
 import { getCareGroupOptions } from "@/lib/care-groups";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { formatCalendarSpan } from "@/lib/format-date";
 import { settle } from "@/lib/settle";
 import { parseTimelineQuery } from "@/lib/timeline-range";
 

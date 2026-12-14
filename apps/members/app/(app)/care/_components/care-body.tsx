@@ -1,14 +1,16 @@
 import type { CareCaseRow, CareListTab } from "@/api/care-cases-api/types";
-import type { Permissions } from "@/lib/auth/permissions";
+import type { Permissions } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { CareFilters } from "./care-filters";
 import { CareRows } from "./care-rows";
 import { PrayerList } from "./prayer-list";
 
-import { ApiError } from "@/api/api-client";
 import {
   getCareCounts,
   listCarePrayerSummaries,
@@ -16,8 +18,6 @@ import {
 } from "@/api/care-cases-api/client";
 import { getMe } from "@/api/members-api/client";
 import { CareTabs, type CareTabKey } from "@/components/care/care-tabs";
-import { EmptyState } from "@/components/empty-state";
-import { can } from "@/lib/auth/permissions";
 import { getCareGroupOptions } from "@/lib/care-groups";
 import { settle } from "@/lib/settle";
 

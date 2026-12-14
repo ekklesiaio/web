@@ -1,13 +1,13 @@
 import type { PersonTimeline } from "@/api/small-groups-api/types";
-import type { OpenGroups } from "@/lib/auth/permissions";
+import type { OpenGroups } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import NextLink from "next/link";
 import { useTranslations } from "next-intl";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
 
 import { ReportTimeline } from "./report-timeline";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card, textLink } from "@/components/primitives";
 import { firstNameOf } from "@/lib/report-items";
 
 /**

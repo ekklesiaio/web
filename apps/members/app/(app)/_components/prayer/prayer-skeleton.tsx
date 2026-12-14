@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 /** The week heading, the chips and one section card, while the week's texts load. */
 export function PrayerSkeleton() {

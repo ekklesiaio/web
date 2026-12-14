@@ -1,24 +1,24 @@
 "use client";
 
 import type { CareOwner, CareOwnerOption } from "@/api/care-cases-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Button, Input, Label, TextField } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
+import { useChurchTimeZone } from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
+import { churchDateIn } from "@/lib/care-log-format";
 import {
   addCareOwnerAction,
   listCareOwnerOptionsAction,
   removeCareOwnerAction,
 } from "@/app/(app)/_actions/care-actions";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { showToast } from "@/components/toast-host";
-import { churchDateIn } from "@/lib/care-log-format";
-import { useChurchTimeZone } from "@/lib/contexts/user-context";
-import { formatCalendarShortDate } from "@/lib/format-date";
 
 const DEBOUNCE_MS = 250;
 

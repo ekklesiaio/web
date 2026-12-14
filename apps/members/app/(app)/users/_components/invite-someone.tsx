@@ -10,15 +10,17 @@ import {
 } from "@heroicons/react/24/outline";
 import { Button, Input, Label, Modal } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { AuthRole, toOrgRoles } from "@ekklesiaio/ui/lib/auth/roles";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
+import {
+  useChurch,
+  usePermissions,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { ChurchRolesField } from "./church-roles-field";
-
-import { SavedToast } from "@/components/saved-toast";
-import { authClient } from "@/lib/auth/auth-client";
-import { can } from "@/lib/auth/permissions";
-import { AuthRole, toOrgRoles } from "@/lib/auth/roles";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
-import { useChurch, usePermissions } from "@/lib/contexts/user-context";
 
 function InviteForm({
   churchName,

@@ -8,8 +8,12 @@ import type {
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import {
+  forbiddenUnless,
+  hasPermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import {
   createMember,
   updateMember,
@@ -22,7 +26,6 @@ import {
 } from "@/app/(app)/members/_lib/member-schema";
 import { inviteMemberAction } from "@/app/(app)/members/_actions/account-actions";
 import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless, hasPermission } from "@/lib/auth/get-permissions";
 
 /** A failed save. Success never returns: it redirects to the detail page. */
 export interface MemberActionFailure {

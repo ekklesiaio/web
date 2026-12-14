@@ -1,9 +1,9 @@
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { getLocale, getTranslations } from "next-intl/server";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { addDays } from "@/app/(app)/groups/reports/_lib/meeting-dates";
-import { formatCalendarShortDate } from "@/lib/format-date";
 
 /**
  * "This week", "Last week", "Next week", otherwise "Week of Oct 4": Report status and Prayer &

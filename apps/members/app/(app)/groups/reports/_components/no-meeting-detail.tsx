@@ -1,5 +1,5 @@
 import type { SubmittedReportDetail } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   InformationCircleIcon,
@@ -10,6 +10,15 @@ import {
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { card, testimony, title } from "@ekklesiaio/ui/components/primitives";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { reportAccess } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  formatCalendarDate,
+  formatCalendarFullDate,
+  formatCalendarShortDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { DeleteReportDialog } from "./delete-report-dialog";
 import { NoMeetingButton } from "./no-meeting-button";
@@ -17,20 +26,11 @@ import { NoMeetingButton } from "./no-meeting-button";
 import { getMe } from "@/api/members-api/client";
 import { fileReportHref } from "@/app/(app)/groups/reports/_lib/report-links";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import { StatusBadge } from "@/components/status-badge";
-import { card, testimony, title } from "@/components/primitives";
 import {
   groupsBreadcrumb,
   groupsReportsBreadcrumb,
 } from "@/config/breadcrumbs";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { reportAccess } from "@/lib/auth/permissions";
 import { formatChurchDateTime, getChurchTimeZone } from "@/lib/church-time";
-import {
-  formatCalendarDate,
-  formatCalendarFullDate,
-  formatCalendarShortDate,
-} from "@/lib/format-date";
 
 // The detail page of a date marked as no meeting (`held === false`): the reason, the actions and,
 // for someone who can file, the way to replace the mark with a report.

@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import type { Me } from "@/api/members-api/types";
 import type { ReportDetail } from "@/api/small-groups-api/types";
 import type { ResumeInfo } from "../../_components/resume-card";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { reportAccess } from "@ekklesiaio/ui/lib/auth/permissions";
+import { requirePermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { formatCalendarWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { ReportFlow } from "../../_components/report-flow";
 import { listReportedDatesAction } from "../../_actions/report-actions";
@@ -13,9 +17,6 @@ import { loadReport } from "../../_lib/load-report";
 
 import { getMe } from "@/api/members-api/client";
 import { getReportRoster, getSmallGroup } from "@/api/small-groups-api/client";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { reportAccess } from "@/lib/auth/permissions";
-import { requirePermission } from "@/lib/auth/get-permissions";
 import {
   churchDateOf,
   formatChurchDateTime,
@@ -23,7 +24,6 @@ import {
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import { formatCalendarWeekdayDate } from "@/lib/format-date";
 import { firstNameOf } from "@/lib/report-items";
 
 /**

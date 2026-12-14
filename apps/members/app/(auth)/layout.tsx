@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { EkklesiaioLogo } from "@ekklesiaio/ui/components/brand/ekklesiaio-logo";
 
-import { EkklesiaioLogo } from "@/components/brand/ekklesiaio-logo";
 import { siteConfig } from "@/config/site";
 
 // Two panels: the navy brand panel (the same in both modes) and the form.

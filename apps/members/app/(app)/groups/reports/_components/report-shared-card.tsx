@@ -1,6 +1,6 @@
 import type { CareLinkedItem } from "@/api/care-cases-api/types";
 import type { ReportConversations } from "@/api/conversations-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type {
   ReportDetail,
   ReportSectionKey,
@@ -13,16 +13,16 @@ import {
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { getLocale, getTranslations } from "next-intl/server";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { ConversationIndicator } from "./conversation-indicator";
 import { ReportItemList } from "./report-item-list";
 
 import { CareChips } from "@/components/care/care-chips";
 import { CareMenu } from "@/components/care/care-menu";
-import { card, title } from "@/components/primitives";
 import { caresForSection } from "@/lib/care-linked";
 import { taggedPeople } from "@/lib/care-log-source";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 import { REPORT_SECTION_KEYS, reportSectionItems } from "@/lib/report-sections";
 
 const SECTIONS = [

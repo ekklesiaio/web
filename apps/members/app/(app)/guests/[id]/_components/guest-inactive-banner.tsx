@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 
 import { ArchiveBoxIcon } from "@heroicons/react/24/outline";
 import { useLocale, useTranslations } from "next-intl";
-
-import { formatCalendarDate } from "@/lib/format-date";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 // Under the tabs of an inactive guest, on the Profile only. The reason is private (rule 9): the API
 // sends it only to callers with `guests: deactivate`, so without one it's left out of the line.

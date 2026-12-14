@@ -6,11 +6,11 @@ import type {
 } from "@/api/members-api/types";
 
 import { revalidatePath } from "next/cache";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import { deactivateMember, reactivateMember } from "@/api/members-api/client";
 import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 
 /** A group the member leads, from the `leads_group` 409. */
 export interface LeadsGroup {

@@ -5,18 +5,17 @@ import type { AccountStatus } from "@/lib/members/account";
 
 import { Table } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
-
-import { AccountStatusCell } from "./account-status-cell";
-import { InactiveBadge } from "./inactive-badge";
-
-import { InactiveReasonChip } from "@/components/inactive-reason-chip";
+import { InactiveReasonChip } from "@ekklesiaio/ui/components/inactive-reason-chip";
 import {
   DataTableFooter,
   DataTableOpenLink,
   DataTablePrimaryCell,
   dataTable,
-} from "@/components/data-table";
-import { formatCalendarDate } from "@/lib/format-date";
+} from "@ekklesiaio/ui/components/data-table";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
+
+import { InactiveBadge } from "./inactive-badge";
+import { AccountStatusCell } from "./account-status-cell";
 
 export default function MembersSummaryTable({
   data,

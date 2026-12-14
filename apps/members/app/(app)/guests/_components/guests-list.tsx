@@ -3,12 +3,12 @@ import type { GuestStatusFilter } from "@/api/guests-api/types";
 import { HandRaisedIcon } from "@heroicons/react/24/outline";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
 
 import { AddGuestLink } from "./add-guest-link";
 import GuestsBrowser from "./guests-browser";
 
 import { listGuests } from "@/api/guests-api/client";
-import { EmptyState } from "@/components/empty-state";
 
 export const GUESTS_PAGE_SIZE = 25;
 

@@ -1,11 +1,11 @@
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { formatCalendarRange } from "@ekklesiaio/ui/lib/format-date";
 
 import { addDays } from "@/app/(app)/groups/reports/_lib/meeting-dates";
-import { formatCalendarRange } from "@/lib/format-date";
 
 const buttonClass =
   "flex size-10 items-center justify-center rounded-[9px] text-heading transition-colors hover:bg-default";

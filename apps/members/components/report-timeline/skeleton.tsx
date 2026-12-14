@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 /** Placeholder for the timeline card while a person's rows load. */
 export function ReportTimelineSkeleton({ rows = 3 }: { rows?: number }) {

@@ -5,14 +5,13 @@ import { Button } from "@heroui/react";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import {
   NoMeetingDialog,
   type NoMeetingKind,
   type NoMeetingTarget,
 } from "./no-meeting-dialog";
-
-import { showToast } from "@/components/toast-host";
 
 const FOCUSABLE = "a[href], button:not([disabled])";
 

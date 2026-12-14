@@ -11,9 +11,9 @@ import {
 import { Button, Input, Label, Modal } from "@heroui/react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
 
 import { linkMemberUserAction } from "@/app/(app)/members/_actions/account-actions";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { normalizeText } from "@/lib/normalize-text";
 
 const MAX_RESULTS = 6;

@@ -13,8 +13,9 @@ import type {
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import {
   createGuest,
   deactivateGuest,
@@ -27,7 +28,6 @@ import {
   toGuestFieldErrors,
 } from "@/app/(app)/guests/_lib/guest-schema";
 import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 import { getGuestErrorKind } from "@/lib/guest-errors";
 
 /** A failed save. Success never returns: it redirects to the detail page. */

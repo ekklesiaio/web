@@ -5,24 +5,24 @@ import { CheckCircleIcon, FunnelIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import {
+  getPermissions,
+  hasPermission,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { getSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { CheckedOnSection } from "./_components/checked-on-section";
 import { PeopleFilters } from "./_components/people-filters";
 import { PersonRow } from "./_components/person-row";
 
-import { ApiError } from "@/api/api-client";
 import { getPeopleToCheckOn } from "@/api/insights-api/client";
 import { REASON_KINDS } from "@/api/insights-api/types";
 import { getMe } from "@/api/members-api/client";
-import { EmptyState } from "@/components/empty-state";
-import { card } from "@/components/primitives";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
-import {
-  getPermissions,
-  hasPermission,
-  requirePermission,
-} from "@/lib/auth/get-permissions";
-import { getSmallGroupAccess } from "@/lib/auth/permissions";
 import { pageTitle } from "@/lib/page-title";
 import { getCareGroupOptions } from "@/lib/care-groups";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";

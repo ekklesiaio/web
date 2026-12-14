@@ -6,8 +6,8 @@ import type {
   SmallGroupMember,
 } from "@/api/small-groups-api/types";
 import type { GroupActionResult } from "@/app/(app)/groups/_actions/group-actions";
-import type { SmallGroupAccess } from "@/lib/auth/permissions";
-import type { Locale } from "@/lib/locale-shared";
+import type { SmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useId, useState, useTransition } from "react";
 import {
@@ -21,10 +21,18 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { AddMemberDialog, SCOPED_ADD_ROLES } from "./add-member-dialog";
-import { MemberRowMenu, ROLES, SCOPED_ROLES } from "./member-row-menu";
 import { ROLE_BADGE, ReorderRosterList } from "./reorder-roster-list";
+import { MemberRowMenu, ROLES, SCOPED_ROLES } from "./member-row-menu";
+import { AddMemberDialog, SCOPED_ADD_ROLES } from "./add-member-dialog";
 
 import {
   changeGroupMemberRoleAction,
@@ -34,14 +42,6 @@ import {
   setGroupLeaderAction,
 } from "@/app/(app)/groups/_actions/group-actions";
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
-import { SavedToast } from "@/components/saved-toast";
-import { StatusBadge } from "@/components/status-badge";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
-import { formatCalendarDate } from "@/lib/format-date";
 
 interface ToastState {
   id: number;

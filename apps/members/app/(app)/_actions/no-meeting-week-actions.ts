@@ -3,9 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 import { getApiErrorMessage } from "@/lib/api-error-message";
 import {
   deleteNoMeetingWeek,

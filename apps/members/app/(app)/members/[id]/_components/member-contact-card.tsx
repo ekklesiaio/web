@@ -1,5 +1,5 @@
 import type { MemberDetail } from "@/api/members-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
 import {
@@ -12,10 +12,13 @@ import {
 } from "@heroicons/react/24/outline";
 import { useLocale, useTranslations } from "next-intl";
 import NextLink from "next/link";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
+import {
+  ageFromCalendarDate,
+  formatCalendarDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card, textLink } from "@/components/primitives";
-import { ageFromCalendarDate, formatCalendarDate } from "@/lib/format-date";
 
 function Field({
   icon: Icon,

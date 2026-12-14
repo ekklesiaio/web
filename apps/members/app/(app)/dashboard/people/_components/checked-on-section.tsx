@@ -8,8 +8,7 @@ import {
   ChevronRightIcon,
 } from "@heroicons/react/24/outline";
 import { useState } from "react";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 /**
  * The collapsed **Checked on · N** section (rule 13): a full-width toggle, and the rows (server

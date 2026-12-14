@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CareLogEntry } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   CalendarDaysIcon,
@@ -12,6 +12,18 @@ import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import {
+  card,
+  title as titleStyles,
+} from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  formatCalendarRowDate,
+  formatCalendarShortDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { CareLogConversationCard } from "./_components/care-log-conversation-card";
 import { CareLogSeenTracker } from "./_components/care-log-seen-tracker";
@@ -20,7 +32,6 @@ import { DeleteEntryButton } from "./_components/delete-entry-button";
 import { ShareEntryButton } from "./_components/share-entry-button";
 import { SharedEldersCard } from "./_components/shared-elders-card";
 
-import { ApiError } from "@/api/api-client";
 import {
   getCareLogConversation,
   getCareLogEntry,
@@ -32,12 +43,8 @@ import { CareKindIcon } from "@/components/care/care-kind-icon";
 import { CareMenu } from "@/components/care/care-menu";
 import { EntryNotes } from "@/components/care/entry-notes";
 import { LogCareButton } from "@/components/care/log-care-button";
-import { card, title as titleStyles } from "@/components/primitives";
 import { SourceLine } from "@/components/report-timeline/timeline-care-row";
 import { StaffAppBreadcrumbs } from "@/components/staff-app-breadcrumbs";
-import { StatusBadge } from "@/components/status-badge";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 import { canAddToCalendar } from "@/lib/care-calendar-event";
 import {
   canRecordNow,
@@ -49,10 +56,6 @@ import {
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import {
-  formatCalendarRowDate,
-  formatCalendarShortDate,
-} from "@/lib/format-date";
 import { formatList, formatListParts } from "@/lib/format-list";
 import { firstNameOf } from "@/lib/report-items";
 import { personHref } from "@/lib/person-href";

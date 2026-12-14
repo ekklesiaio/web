@@ -3,10 +3,11 @@ import type {
   ReportSectionKey,
   ReportSharedEntry,
 } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { ReactNode } from "react";
 
 import { getLocale } from "next-intl/server";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { getSectionConversation } from "@/api/conversations-api/client";
 import { getConversationEmailsAvailable } from "@/api/notifications-api/client";
@@ -15,7 +16,6 @@ import { isSubmitted } from "@/api/small-groups-api/types";
 import { ConversationPanel } from "@/app/(app)/groups/reports/_components/conversation-panel";
 import { caresForSection } from "@/lib/care-linked";
 import { getChurchTimeZone } from "@/lib/church-time";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 
 /**
  * The conversation panel for `?report=&section=`, opened over this page (rule 15): the same panel

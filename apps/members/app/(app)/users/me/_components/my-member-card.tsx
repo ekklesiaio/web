@@ -2,10 +2,10 @@ import { InformationCircleIcon, LinkIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import { useTranslations } from "next-intl";
 import NextLink from "next/link";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
 
 // The not-linked page: says what linking adds. Admins and elders can start the link from their
 // own user record; everyone else is told who to ask. Read-only, nothing is linked from here.

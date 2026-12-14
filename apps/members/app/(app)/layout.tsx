@@ -1,21 +1,27 @@
-import type { UnreadCount } from "@/api/notifications-api/types";
-import type { ConversationsSignal } from "@/components/sidebar";
+import type { UnreadCount } from "@ekklesiaio/ui/lib/notifications/view-types";
+import type { ConversationsSignal } from "@ekklesiaio/ui/shell";
+
+import { requireStaffSession } from "@ekklesiaio/ui/api/auth-api/helpers/require-staff-session";
+import {
+  ChurchBlocked,
+  ChurchSwitchedToast,
+  ToastHost,
+} from "@ekklesiaio/ui/shell";
+import {
+  can,
+  canSeeConversationsInbox,
+} from "@ekklesiaio/ui/lib/auth/permissions";
+import { UserProvider } from "@ekklesiaio/ui/lib/contexts/user-context";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
+import { getChurchContext } from "@ekklesiaio/ui/lib/workspace";
 
 import { getCareCounts } from "@/api/care-cases-api/client";
 import { getMe } from "@/api/members-api/client";
 import { getConversationCounts } from "@/api/conversations-api/client";
 import { getUnreadCount } from "@/api/notifications-api/client";
-import { requireStaffSession } from "@/api/auth-api/helpers/require-staff-session";
-import { AppShell } from "@/components/app-shell";
+import { MembersAppShell } from "@/components/members-app-shell";
 import { PlanSavedToast } from "@/components/care/plan-saved-toast";
-import { ChurchBlocked } from "@/components/church-blocked";
-import { ChurchSwitchedToast } from "@/components/church-switched-toast";
-import { ToastHost } from "@/components/toast-host";
-import { can, canSeeConversationsInbox } from "@/lib/auth/permissions";
-import { UserProvider } from "@/lib/contexts/user-context";
 import { churchBlockCode } from "@/lib/church-block";
-import { getLocale } from "@/lib/locale";
-import { getChurchContext } from "@/lib/workspace";
 
 export default async function AppLayout({
   children,
@@ -95,7 +101,7 @@ export default async function AppLayout({
       roles={session.roles}
       user={session.user}
     >
-      <AppShell
+      <MembersAppShell
         careBadge={careBadge}
         context={context}
         conversations={conversations}
@@ -103,7 +109,7 @@ export default async function AppLayout({
         notifications={notifications}
       >
         {blocked ? <ChurchBlocked reason={blocked} /> : children}
-      </AppShell>
+      </MembersAppShell>
       <ToastHost />
       <ChurchSwitchedToast />
       <PlanSavedToast />

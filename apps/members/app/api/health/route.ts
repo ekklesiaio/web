@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-
-import { getEnv } from "@/lib/env/server";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
 
 // ALB target-group health check, a readiness check. It is deliberately shallow: it checks only
 // this instance (the process answers and its config is valid), never auth-server or other

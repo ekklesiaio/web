@@ -15,6 +15,7 @@ import {
 import { Dropdown } from "@heroui/react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+import { useChurchTimeZone } from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import {
   buildCalendarEvent,
@@ -25,7 +26,6 @@ import {
   googleCalendarUrl,
   outlookCalendarUrl,
 } from "@/lib/care-calendar-event";
-import { useChurchTimeZone } from "@/lib/contexts/user-context";
 import { isPlannableKind } from "@/lib/care-log-format";
 
 type Placement = "bottom start" | "bottom end" | "top start" | "top end";

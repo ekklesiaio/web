@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { getSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { PrayerDashboard } from "../../_components/prayer-dashboard";
-
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { getSmallGroupAccess } from "@/lib/auth/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PrayerDashboard");

@@ -1,32 +1,32 @@
 "use server";
 
-import type { PermissionCheck } from "@/lib/auth/permissions";
+import type { PermissionCheck } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
-
-import { ApiError } from "@/api/api-client";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 import {
   cancelChurchInvitation,
   incomingForwardedRequest,
   inviteToChurch,
-} from "@/api/auth-api/client";
+} from "@ekklesiaio/ui/api/auth-api/client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { CODE_TO_KEY } from "@ekklesiaio/ui/lib/auth/auth-error-keys";
+import { ASSIGNABLE_ROLES } from "@ekklesiaio/ui/lib/auth/roles";
+import { getChurchContext } from "@ekklesiaio/ui/lib/workspace";
+
 import {
   linkMemberUser,
   listMembers,
   unlinkMemberUser,
 } from "@/api/members-api/client";
 import { getApiErrorMessage } from "@/lib/api-error-message";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
-import { CODE_TO_KEY } from "@/lib/auth/auth-error-keys";
-import { ASSIGNABLE_ROLES } from "@/lib/auth/roles";
 import { getChurchPeople } from "@/lib/church-people";
 import {
   getLinkedUserIds,
   getSuggestedMembers,
   getSuggestedUsers,
 } from "@/lib/members/account";
-import { getChurchContext } from "@/lib/workspace";
 
 /** What the dialogs show on failure, already in the user's language. */
 export interface AccountActionFailure {

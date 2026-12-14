@@ -9,11 +9,10 @@ import {
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
+import { initialsOf } from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 import { IconBadge, Panel, SegmentedBar, StatTile } from "./figures";
-
-import { initialsOf } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
 
 /**
  * One leader over the period (rules 27 to 29): care log, conversation comments, cares owned and

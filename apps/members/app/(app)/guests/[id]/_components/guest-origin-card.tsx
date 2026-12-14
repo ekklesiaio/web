@@ -1,5 +1,5 @@
 import type { GuestDetail } from "@/api/guests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   CalendarDaysIcon,
@@ -8,12 +8,12 @@ import {
 } from "@heroicons/react/24/outline";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { DetailField } from "./guest-contact-card";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { card, textLink } from "@/components/primitives";
-import { formatCalendarDate } from "@/lib/format-date";
 
 // "How they came": first visit, who invited them and who added them. The names link to a member
 // profile only for a viewer who can open members.

@@ -15,8 +15,9 @@ import type {
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { forbiddenUnless } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
-import { ApiError } from "@/api/api-client";
 import {
   addPrayerUpdate,
   createPrayerRequest,
@@ -29,7 +30,6 @@ import {
   setPrayerStatus,
   updatePrayerRequest,
 } from "@/api/prayer-requests-api/client";
-import { forbiddenUnless } from "@/lib/auth/get-permissions";
 
 /** What the screens tell apart; the API's `code` (never its English text), else the status. */
 export type PrayerFailureCode =

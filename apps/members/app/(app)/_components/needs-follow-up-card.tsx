@@ -2,18 +2,18 @@ import type {
   ReportSummaryGroup,
   ReportWeek,
 } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { Settled } from "@/lib/settle";
 
 import { getLocale, getTranslations } from "next-intl/server";
 import NextLink from "next/link";
+import { card, textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { notFiledMeetingsHref } from "./report-week/week-rows";
 
 import { GuestsBadge } from "@/components/guests-badge";
-import { card, textLink, title } from "@/components/primitives";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 
 /** Open groups with at least this many not-filed meetings in the 28-day window need follow-up. */
 export const FOLLOW_UP_MIN_NOT_FILED = 2;

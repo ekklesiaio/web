@@ -1,17 +1,17 @@
 import type { SmallGroupDetail } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ChevronRightIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarMediumDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { listSmallGroupReports } from "@/api/small-groups-api/client";
 import { DetailCardHeading } from "@/components/detail-card-heading";
 import { NoMeetingButton } from "@/app/(app)/groups/reports/_components/no-meeting-button";
-import { card, textLink } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarMediumDate } from "@/lib/format-date";
 
 const RECENT = 4;
 

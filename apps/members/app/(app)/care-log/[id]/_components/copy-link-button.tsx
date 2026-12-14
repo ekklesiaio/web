@@ -3,8 +3,7 @@
 import { LinkIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
-
-import { showToast } from "@/components/toast-host";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 /**
  * *Copy link* (rule 56): the entry's own address. The toast says who can open it, since the link

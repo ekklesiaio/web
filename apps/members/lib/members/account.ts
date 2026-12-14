@@ -1,7 +1,10 @@
-import type { ChurchInvitation, ChurchMember } from "@/api/auth-api/types";
+import type {
+  ChurchInvitation,
+  ChurchMember,
+} from "@ekklesiaio/ui/api/auth-api/types";
 import type { MemberSummary } from "@/api/members-api/types";
 
-import { rolesOf } from "@/lib/auth/roles";
+import { rolesOf } from "@ekklesiaio/ui/lib/auth/roles";
 
 export type AccountStatus = "linked" | "invited" | "none";
 

@@ -27,6 +27,10 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { z } from "zod";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { AuthRole } from "@ekklesiaio/ui/lib/auth/roles";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { PhoneField } from "./phone-field";
 import { SexField } from "./sex-field";
@@ -49,10 +53,6 @@ import {
   parsePhone,
 } from "@/app/(app)/members/_lib/phone-countries";
 import { ChurchRolesField } from "@/app/(app)/users/_components/church-roles-field";
-import { card, title } from "@/components/primitives";
-import { can } from "@/lib/auth/permissions";
-import { AuthRole } from "@/lib/auth/roles";
-import { usePermissions } from "@/lib/contexts/user-context";
 
 interface TextState {
   name: string;

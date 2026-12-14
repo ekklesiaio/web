@@ -1,11 +1,13 @@
 import type { CareLogEntry } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { LockClosedIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 import {
   AddAllToCalendar,
@@ -13,8 +15,6 @@ import {
 } from "@/components/care/add-to-calendar";
 import { CareChip } from "@/components/care/care-chip";
 import { CareKindIcon } from "@/components/care/care-kind-icon";
-import { card, title } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
 import { canAddToCalendar } from "@/lib/care-calendar-event";
 import { careTitleKey, formatCareWhen } from "@/lib/care-log-format";
 import { formatListParts } from "@/lib/format-list";

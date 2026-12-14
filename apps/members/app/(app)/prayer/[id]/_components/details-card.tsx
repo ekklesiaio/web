@@ -8,6 +8,8 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import {
   deletePrayerRequestAction,
@@ -18,8 +20,6 @@ import {
   useVisibilityChoices,
   useVisibilityLabel,
 } from "@/components/prayer/use-visibility-choices";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { showToast } from "@/components/toast-host";
 
 const OTHERS_MAX = 200;
 

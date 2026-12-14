@@ -19,13 +19,13 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { TakeCareButton } from "../../_components/take-care-button";
 
 import { setCareStatusAction } from "@/app/(app)/_actions/care-actions";
 import { CareDatePicker } from "@/components/care/care-date-picker";
 import { LogCareButton } from "@/components/care/log-care-button";
-import { showToast } from "@/components/toast-host";
 import { addDays } from "@/lib/care-format";
 
 /** The API's `closingNote` limit. */

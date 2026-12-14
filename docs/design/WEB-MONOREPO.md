@@ -15,12 +15,15 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 
 | Stage | Status | Commit |
 | --- | --- | --- |
-| 1.1 Workspace root + move into `apps/members` | ✅ | (committed in Stage 1.1) |
-| 1.2 Extract `packages/ui` (`@ekklesiaio/ui`) | ⬜ | |
+| 1.1 Workspace root + move into `apps/members` | ✅ | `b403324` |
+| 1.2 Extract `packages/ui` (`@ekklesiaio/ui`) | ✅ | (committed in Stage 1.2) |
 
 ### Decisions and deviations
 
-- Initialized handoff before starting Stage 1.1.
+- `report-timeline` (`apps/members/components/report-timeline/`) was kept in `apps/members` per Rule 5 ("When unsure, leave it in the app"), as it depends on members-app components (`ReportPersonChip`, `PrayerPill`, `GuestDatePicker`, `LogCareButton`) and `small-groups-api/types`.
+- `AppShell`, `Topbar`, `ChurchContextCard`, and `NotificationBell` were decoupled from `apps/members` via props (`SearchComponent`, `onBeforeSignOut`, `onLocaleChange`, `onSwitchChurch`, `notificationActions`); `apps/members/components/members-app-shell.tsx` wires them along with `<RegisterServiceWorker />` so `packages/ui` never imports from an app.
+- `Sidebar` badge aria-labels (`conversationsBadgeLabel`, `conversationsUnreadDotLabel`, `careBadgeLabel`) were placed under `Sidebar` in `packages/ui/messages/{en,es}.json` (same English/Spanish copy) so `packages/ui` does not depend on `Care` or `Conversations` namespaces.
+- `tokens/build.mjs` landing repo lookup was updated to `../../..` so `pnpm tokens --check` resolves `../landing/brand` from `packages/ui/`.
 
 ## Stage 1.1: Workspace root + move into `apps/members`
 
@@ -44,11 +47,11 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 
 ### Checklist
 
-- [ ] `packages/ui/package.json` (`name: "@ekklesiaio/ui"`, `private: true`, subpath `exports`, `peerDependencies`).
-- [ ] `apps/members/package.json` (`"@ekklesiaio/ui": "workspace:*"`) and `next.config.mjs` (`transpilePackages: ['@ekklesiaio/ui']`).
-- [ ] Move shell, `navigation.ts`, auth/session glue, `lib/env`, i18n + `packages/ui/messages/{en,es}.json`, design tokens + `tokens/build.mjs`, and shared display components.
-- [ ] Update `apps/members/Dockerfile` bind mounts for `packages/ui/package.json`.
-- [ ] `pnpm build`, `pnpm test:all`, `tsc --noEmit`, `eslint`, `pnpm tokens --check` (and Docker + `pnpm smoke` if accessible).
+- [x] `packages/ui/package.json` (`name: "@ekklesiaio/ui"`, `private: true`, subpath `exports`, `peerDependencies`).
+- [x] `apps/members/package.json` (`"@ekklesiaio/ui": "workspace:*"`) and `next.config.mjs` (`transpilePackages: ['@ekklesiaio/ui']`).
+- [x] Move shell, `navigation.ts`, auth/session glue, `lib/env`, i18n + `packages/ui/messages/{en,es}.json`, design tokens + `tokens/build.mjs`, and shared display components.
+- [x] Update `apps/members/Dockerfile` bind mounts for `packages/ui/package.json`.
+- [x] `pnpm build`, `pnpm test:all`, `tsc --noEmit`, `eslint`, `pnpm tokens --check` (and Docker + `pnpm smoke` if accessible).
 
 ## Not in this spec
 

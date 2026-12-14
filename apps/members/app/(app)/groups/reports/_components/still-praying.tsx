@@ -7,12 +7,14 @@ import type {
 } from "@/api/prayer-requests-api/types";
 import type { DraftSegment } from "@/app/(app)/groups/reports/_lib/report-items-draft";
 import type { StatusDialogKind } from "@/components/prayer/status-dialog";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { Button } from "@heroui/react";
 import { CheckIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   listOpenPrayerRequestsAction,
@@ -20,8 +22,6 @@ import {
 } from "@/app/(app)/_actions/prayer-actions";
 import { PrayerText } from "@/components/prayer/prayer-text";
 import { StatusDialog } from "@/components/prayer/status-dialog";
-import { showToast } from "@/components/toast-host";
-import { formatCalendarShortDate } from "@/lib/format-date";
 import { ITEM_MAX, TAGS_MAX, segmentsLength } from "@/lib/report-items";
 
 const COLLAPSED = 5;

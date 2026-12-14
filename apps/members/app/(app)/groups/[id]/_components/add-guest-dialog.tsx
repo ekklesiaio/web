@@ -4,7 +4,7 @@ import type { GuestSearchItem } from "@/api/guests-api/types";
 import type { MemberOption } from "@/api/members-api/types";
 import type { OtherGroup } from "@/api/small-groups-api/types";
 import type { PhoneParts } from "@/app/(app)/members/_lib/phone-countries";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { Key, SubmitEvent } from "react";
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
@@ -25,6 +25,11 @@ import {
   TextField,
 } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
+import { GuestInactiveBadge } from "@ekklesiaio/ui/components/guest-inactive-badge";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { GuestDatePicker } from "./guest-date-picker";
 
@@ -38,11 +43,6 @@ import {
   composePhone,
   DEFAULT_COUNTRY,
 } from "@/app/(app)/members/_lib/phone-countries";
-import { GuestInactiveBadge } from "@/components/guest-inactive-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
-import { formatCalendarDate } from "@/lib/format-date";
 import { normalizeText } from "@/lib/normalize-text";
 
 const NEW_KEY = "__new__";

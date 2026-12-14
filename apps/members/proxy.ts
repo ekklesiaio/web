@@ -2,15 +2,20 @@ import type { NextRequest } from "next/server";
 
 import { NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
-
-import { getSession, setActiveChurch } from "@/api/auth-api/client";
-import { CHURCH_PARAM, CHURCH_SWITCHED_COOKIE } from "@/lib/church-switched";
-import { getEnv } from "@/lib/env/server";
+import {
+  getSession,
+  setActiveChurch,
+} from "@ekklesiaio/ui/api/auth-api/client";
+import {
+  CHURCH_PARAM,
+  CHURCH_SWITCHED_COOKIE,
+} from "@ekklesiaio/ui/lib/church-switched";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
 import {
   RETURN_PATH_HEADER,
   safeReturnPath,
   signInHref,
-} from "@/lib/return-path";
+} from "@ekklesiaio/ui/lib/return-path";
 
 // better-auth's endpoints, forwarded to auth-server. Done here rather than in next.config.mjs's
 // rewrites() because those are evaluated once at `next build` and frozen into

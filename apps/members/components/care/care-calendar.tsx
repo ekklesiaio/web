@@ -3,7 +3,7 @@
 import type { CareLogEntry } from "@/api/care-log-api/types";
 import type { LogCareTarget } from "./log-care-button";
 import type { CalendarQuery } from "@/lib/care-calendar";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   CalendarDaysIcon,
@@ -20,15 +20,23 @@ import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { CareIcon } from "@ekklesiaio/ui/components/icons";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import {
+  formatCalendarDayHeading,
+  formatCalendarMonth,
+  formatCalendarMonthName,
+  formatCalendarShortWeekday,
+  formatCalendarWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
+import { useMediaQuery } from "@ekklesiaio/ui/lib/use-media-query";
 
 import { CareCalendarPanel } from "./care-calendar-panel";
 import { CareKindIcon } from "./care-kind-icon";
 import { LogCareDialog } from "./log-care-button";
 import { useEntryMeta } from "./use-entry-meta";
 
-import { CareIcon } from "@/components/icons";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
 import { shortPersonName } from "@/lib/care-calendar-event";
 import {
   calendarHref,
@@ -42,16 +50,8 @@ import {
   formatCareTime,
   formatShortCareTime,
 } from "@/lib/care-log-format";
-import {
-  formatCalendarDayHeading,
-  formatCalendarMonth,
-  formatCalendarMonthName,
-  formatCalendarShortWeekday,
-  formatCalendarWeekdayDate,
-} from "@/lib/format-date";
 import { formatListParts } from "@/lib/format-list";
 import { personHref } from "@/lib/person-href";
-import { useMediaQuery } from "@/lib/use-media-query";
 
 /** At most this many entries in a month cell; the rest is "+N more", which opens the agenda. */
 const CELL_MAX = 2;

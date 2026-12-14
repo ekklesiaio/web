@@ -26,9 +26,8 @@ import type {
 import type { ReportSubmitResult } from "@/api/care-log-api/types";
 
 import { cache } from "react";
-
-import { authenticatedFetch } from "@/api/authenticated-fetch";
-import { getEnv } from "@/lib/env/server";
+import { authenticatedFetch } from "@ekklesiaio/ui/api/authenticated-fetch";
+import { getEnv } from "@ekklesiaio/ui/lib/env/server";
 
 function groupPath(id: number | string, suffix = ""): string {
   return `/small-groups/${encodeURIComponent(String(id))}${suffix}`;

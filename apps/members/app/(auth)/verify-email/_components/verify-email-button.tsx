@@ -4,12 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
 
 import { authButton, authStack } from "../../_components/auth-styles";
 import { ResendVerificationButton } from "../../_components/resend-verification-button";
-
-import { authClient } from "@/lib/auth/auth-client";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
 
 type VerifyState =
   | { status: "idle" | "verifying" }

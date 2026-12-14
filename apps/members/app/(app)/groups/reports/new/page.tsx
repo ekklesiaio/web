@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { reportAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { ReportFlow } from "../_components/report-flow";
 import {
@@ -12,8 +14,6 @@ import { defaultMeetingDate } from "../_lib/meeting-dates";
 
 import { getMe } from "@/api/members-api/client";
 import { listSmallGroups } from "@/api/small-groups-api/client";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { reportAccess } from "@/lib/auth/permissions";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

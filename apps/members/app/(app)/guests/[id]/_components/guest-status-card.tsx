@@ -6,11 +6,11 @@ import {
   LockClosedIcon,
 } from "@heroicons/react/24/outline";
 import { useLocale, useTranslations } from "next-intl";
+import { GuestInactiveReasonChip } from "@ekklesiaio/ui/components/inactive-reason-chip";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
-import { GuestInactiveReasonChip } from "@/components/inactive-reason-chip";
-import { card } from "@/components/primitives";
-import { formatCalendarDate } from "@/lib/format-date";
 
 // Status history, newest first. The API sends it only to callers with `guests: deactivate` (rule 9).
 export function GuestStatusHistoryCard({

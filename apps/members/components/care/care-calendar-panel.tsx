@@ -1,7 +1,7 @@
 "use client";
 
 import type { CareLogEntry } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArrowRightIcon,
@@ -16,6 +16,8 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { useMediaQuery } from "@ekklesiaio/ui/lib/use-media-query";
 
 import { AddToCalendar } from "./add-to-calendar";
 import { CareChip } from "./care-chip";
@@ -23,7 +25,6 @@ import { CareKindIcon } from "./care-kind-icon";
 import { PanelNotes } from "./care-notes";
 import { useEntryMeta } from "./use-entry-meta";
 
-import { StatusBadge } from "@/components/status-badge";
 import { SourceLine } from "@/components/report-timeline/timeline-care-row";
 import {
   canRecordNow,
@@ -34,7 +35,6 @@ import { formatList, formatListParts } from "@/lib/format-list";
 import { canAddToCalendar } from "@/lib/care-calendar-event";
 import { personHref } from "@/lib/person-href";
 import { firstNameOf } from "@/lib/report-items";
-import { useMediaQuery } from "@/lib/use-media-query";
 
 /**
  * An entry on the care calendar (rule 54): the entry as the timeline row shows it, in a dialog from

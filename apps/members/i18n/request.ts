@@ -1,6 +1,5 @@
 import { getRequestConfig } from "next-intl/server";
-
-import { getLocale } from "@/lib/locale";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
 
 /**
  * next-intl's per-request config, found by the plugin in next.config.mjs.
@@ -14,9 +13,13 @@ import { getLocale } from "@/lib/locale";
  */
 export default getRequestConfig(async () => {
   const locale = await getLocale();
+  const [uiMessages, appMessages] = await Promise.all([
+    import(`@ekklesiaio/ui/messages/${locale}.json`).then((m) => m.default),
+    import(`../messages/${locale}.json`).then((m) => m.default),
+  ]);
 
   return {
     locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
+    messages: { ...uiMessages, ...appMessages },
   };
 });

@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { PersonTabs } from "@ekklesiaio/ui/components/person-tabs";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import {
+  can,
+  getSmallGroupAccess,
+  openGroupsOf,
+  timelineViewer,
+} from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { GuestContactCard } from "./_components/guest-contact-card";
 import { GuestDetailHeader } from "./_components/guest-detail-header";
@@ -16,17 +25,8 @@ import { getMe } from "@/api/members-api/client";
 import { loadGuest } from "@/app/(app)/guests/_lib/load-guest";
 import { loadGuestStatusHistory } from "@/app/(app)/guests/_lib/load-guest-status-history";
 import { requireGuests } from "@/app/(app)/guests/_lib/require-guests";
-import { PersonTabs } from "@/components/person-tabs";
 import { RecentActivityCard } from "@/components/report-timeline/recent-activity-card";
-import { SavedToast } from "@/components/saved-toast";
-import { getPermissions } from "@/lib/auth/get-permissions";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import {
-  can,
-  getSmallGroupAccess,
-  openGroupsOf,
-  timelineViewer,
-} from "@/lib/auth/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageTitles");

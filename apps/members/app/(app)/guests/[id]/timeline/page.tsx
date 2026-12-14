@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-
-import { ApiError } from "@/api/api-client";
-import { getGuestTimeline } from "@/api/guests-api/client";
-import { getMe } from "@/api/members-api/client";
-import { GuestDetailHeader } from "@/app/(app)/guests/[id]/_components/guest-detail-header";
-import { loadGuest } from "@/app/(app)/guests/_lib/load-guest";
-import { requireGuests } from "@/app/(app)/guests/_lib/require-guests";
-import { PersonTabs } from "@/components/person-tabs";
-import { TimelineCard } from "@/components/report-timeline/timeline-card";
-import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { getPermissions } from "@/lib/auth/get-permissions";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { PersonTabs } from "@ekklesiaio/ui/components/person-tabs";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
 import {
   can,
   getSmallGroupAccess,
   openGroupsOf,
   timelineViewer,
-} from "@/lib/auth/permissions";
+} from "@ekklesiaio/ui/lib/auth/permissions";
+
+import { getGuestTimeline } from "@/api/guests-api/client";
+import { getMe } from "@/api/members-api/client";
+import { GuestDetailHeader } from "@/app/(app)/guests/[id]/_components/guest-detail-header";
+import { loadGuest } from "@/app/(app)/guests/_lib/load-guest";
+import { requireGuests } from "@/app/(app)/guests/_lib/require-guests";
+import { TimelineCard } from "@/components/report-timeline/timeline-card";
+import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 import { parseTimelineQuery, toTimelineParams } from "@/lib/timeline-range";
 
 // The Timeline tab of a guest (rule 19): same access and header as the Profile.

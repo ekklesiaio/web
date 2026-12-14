@@ -9,9 +9,9 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
 
 import { InactiveBadge } from "@/app/(app)/members/_components/inactive-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { searchMembersAction } from "@/app/(app)/_actions/search-members";
 
 /** Matches the API's minimum; shorter text never leaves the browser. */

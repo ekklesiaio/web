@@ -1,5 +1,5 @@
 import type { CareCaseRow, CareVisibility } from "@/api/care-cases-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ClockIcon,
@@ -9,23 +9,23 @@ import {
 import clsx from "clsx";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import {
+  formatCalendarShortDate,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
 
 import { TakeCareButton } from "./take-care-button";
 
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { churchDateOf, getChurchTimeZone } from "@/lib/church-time";
 import {
   careRowInitials,
   careRowPeople,
   careStatusBadge,
   CHECK_IN_TONE,
 } from "@/lib/care-format";
-import {
-  formatCalendarShortDate,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
-import { getLocale } from "@/lib/locale";
+import { churchDateOf, getChurchTimeZone } from "@/lib/church-time";
 
 const VISIBILITY_ICON: Record<CareVisibility, typeof LockClosedIcon> = {
   private: LockClosedIcon,

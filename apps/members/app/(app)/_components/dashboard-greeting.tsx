@@ -3,9 +3,8 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { useLocale } from "next-intl";
-
-import { formatLocalLongDate } from "@/lib/format-date";
-import { useMounted } from "@/lib/use-mounted";
+import { formatLocalLongDate } from "@ekklesiaio/ui/lib/format-date";
+import { useMounted } from "@ekklesiaio/ui/lib/use-mounted";
 
 // Both pieces read the browser's clock, locale and time zone, so they fill in
 // after mount (like LocalFormattedDate) to avoid a hydration mismatch.

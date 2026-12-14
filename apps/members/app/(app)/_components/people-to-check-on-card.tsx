@@ -3,14 +3,14 @@ import type { Settled } from "@/lib/settle";
 
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card, textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can, getSmallGroupAccess } from "@ekklesiaio/ui/lib/auth/permissions";
 
-import { getPeopleToCheckOn } from "@/api/insights-api/client";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { MainReason } from "@/components/insights/reason-line";
 import { PersonCareActions } from "@/components/insights/person-care-actions";
-import { card, textLink, title } from "@/components/primitives";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can, getSmallGroupAccess } from "@/lib/auth/permissions";
+import { MainReason } from "@/components/insights/reason-line";
+import { getPeopleToCheckOn } from "@/api/insights-api/client";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
 import { personHref } from "@/lib/person-href";
 import { settle } from "@/lib/settle";

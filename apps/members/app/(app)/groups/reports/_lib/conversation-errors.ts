@@ -2,7 +2,7 @@ import "server-only";
 
 import type { ConversationThread } from "@/api/conversations-api/types";
 
-import { ApiError } from "@/api/api-client";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 
 /** The conversation errors the panel tells apart (cross-repo spec, "Errors the staff app tells apart"). */
 export type ConversationErrorKind =

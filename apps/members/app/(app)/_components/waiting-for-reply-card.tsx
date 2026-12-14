@@ -1,14 +1,14 @@
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
-
-import { listConversations } from "@/api/conversations-api/client";
-import { ConversationRow } from "@/app/(app)/conversations/_components/conversation-row";
-import { card, textLink, title } from "@/components/primitives";
-import { getPermissions } from "@/lib/auth/get-permissions";
+import { card, textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
 import {
   canSeeConversationsInbox,
   getSmallGroupAccess,
-} from "@/lib/auth/permissions";
+} from "@ekklesiaio/ui/lib/auth/permissions";
+
+import { ConversationRow } from "@/app/(app)/conversations/_components/conversation-row";
+import { listConversations } from "@/api/conversations-api/client";
 import { inboxItemKey } from "@/lib/conversation-format";
 import { getChurchTimeZone } from "@/lib/church-time";
 import { type Settled, settle } from "@/lib/settle";

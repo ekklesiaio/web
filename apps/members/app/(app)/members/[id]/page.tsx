@@ -1,6 +1,18 @@
 import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
+import { PersonTabs } from "@ekklesiaio/ui/components/person-tabs";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import {
+  getPermissions,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import {
+  can,
+  getSmallGroupAccess,
+  openGroupsOf,
+  timelineViewer,
+} from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { MemberAccountCard } from "./_components/member-account-card";
 import { MemberContactCard } from "./_components/member-contact-card";
@@ -16,17 +28,8 @@ import { listSmallGroups } from "@/api/small-groups-api/client";
 import { loadMember } from "@/app/(app)/members/_lib/load-member";
 import { loadMemberAccount } from "@/app/(app)/members/_lib/load-member-account";
 import { loadStatusHistory } from "@/app/(app)/members/_lib/load-status-history";
-import { PersonTabs } from "@/components/person-tabs";
 import { RecentActivityCard } from "@/components/report-timeline/recent-activity-card";
-import { SavedToast } from "@/components/saved-toast";
-import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import {
-  can,
-  getSmallGroupAccess,
-  openGroupsOf,
-  timelineViewer,
-} from "@/lib/auth/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageTitles");

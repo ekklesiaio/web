@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
 
-import { authClient } from "@/lib/auth/auth-client";
 import { removePushSubscriptionBeforeSignOut } from "@/lib/push/sign-out-cleanup";
 
 /**

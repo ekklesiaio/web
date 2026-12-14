@@ -6,13 +6,13 @@ import NextLink from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { getPermissions } from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { PrayerBody } from "./_components/prayer-body";
 
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import TabbedListSkeleton from "@/components/skeleton/tabbed-list-skeleton";
-import { getPermissions } from "@/lib/auth/get-permissions";
-import { can } from "@/lib/auth/permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Prayer");

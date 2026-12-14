@@ -2,7 +2,7 @@
 
 import type { ReportRosterPerson } from "@/api/small-groups-api/types";
 import type { ReportDraftAnswer } from "@/app/(app)/groups/reports/_lib/report-form";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -15,6 +15,10 @@ import {
 import { Button, Label, TextArea, TextField } from "@heroui/react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   type ReportGuestControls,
@@ -37,10 +41,6 @@ import {
   personKey,
 } from "@/app/(app)/groups/reports/_lib/person";
 import { TEXT_MAX } from "@/app/(app)/groups/reports/_lib/report-schema";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarShortDate } from "@/lib/format-date";
 
 /**
  * One person at a time: a card with the name, two Yes/No questions and an optional note. There is

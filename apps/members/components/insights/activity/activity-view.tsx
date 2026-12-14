@@ -1,6 +1,7 @@
 import type { Activity, ActivityWeeks } from "@/api/insights-api/types";
 
 import { useLocale, useTranslations } from "next-intl";
+import { title } from "@ekklesiaio/ui/components/primitives";
 
 import { ActivityGroupFilter } from "./activity-group-filter";
 import { ActivityPeriod } from "./activity-period";
@@ -8,8 +9,6 @@ import { ChurchTotals } from "./church-totals";
 import { makeActivityFormats } from "./format";
 import { GroupActivityCard } from "./group-activity-card";
 import { LeaderActivityCard } from "./leader-activity-card";
-
-import { title } from "@/components/primitives";
 
 /**
  * The body of *Leader activity* and *My activity* (insights rules 22 to 32): the controls, for

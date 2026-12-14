@@ -2,23 +2,27 @@ import type {
   EmailKinds,
   NotificationPreferences,
 } from "@/api/notifications-api/types";
-import type { Permissions } from "@/lib/auth/permissions";
+import type { Permissions } from "@ekklesiaio/ui/lib/auth/permissions";
 import type { KindChoice } from "./notifications-card";
 
-import { NotificationsCard } from "./notifications-card";
-
-import { getPushConfig, incomingForwardedRequest } from "@/api/auth-api/client";
 import {
-  getNotificationPreferences,
-  getUnreadCount,
-  getWatchedGroups,
-} from "@/api/notifications-api/client";
+  getPushConfig,
+  incomingForwardedRequest,
+} from "@ekklesiaio/ui/api/auth-api/client";
 import {
   REPORT_REMINDER_CHECK,
   can,
   canSeeReportConversationsInbox,
   canWatchGroups,
-} from "@/lib/auth/permissions";
+} from "@ekklesiaio/ui/lib/auth/permissions";
+
+import { NotificationsCard } from "./notifications-card";
+
+import {
+  getNotificationPreferences,
+  getUnreadCount,
+  getWatchedGroups,
+} from "@/api/notifications-api/client";
 import { settle } from "@/lib/settle";
 
 /** One kind's switches for the card: `undefined` when the person doesn't see the kind or both

@@ -13,7 +13,7 @@ import type {
   ReportCareDraft,
   ReportCareDraftRow,
 } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { RefObject } from "react";
 import type { CareLogFailureCode } from "@/app/(app)/_actions/care-log-actions";
 import type { PickerOption } from "./care-picker-panel";
@@ -41,6 +41,12 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import {
+  useFeatures,
+  useViewerMemberId,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarShortWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
+import { useMediaQuery } from "@ekklesiaio/ui/lib/use-media-query";
 
 import { CareDatePicker } from "./care-date-picker";
 import { CareKindIcon } from "./care-kind-icon";
@@ -59,12 +65,9 @@ import {
   updateReportCareDraftAction,
 } from "@/app/(app)/_actions/care-log-actions";
 import { addDays } from "@/lib/care-format";
-import { useFeatures, useViewerMemberId } from "@/lib/contexts/user-context";
-import { formatCalendarShortWeekdayDate } from "@/lib/format-date";
 import { isPlannableKind } from "@/lib/care-log-format";
 import { normalizeText } from "@/lib/normalize-text";
 import { firstNameOf } from "@/lib/report-items";
-import { useMediaQuery } from "@/lib/use-media-query";
 
 const KINDS: CareLogKind[] = [
   "call",

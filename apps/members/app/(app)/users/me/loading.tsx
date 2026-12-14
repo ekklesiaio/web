@@ -1,6 +1,5 @@
 import { Skeleton } from "@heroui/react/skeleton";
-
-import { card } from "@/components/primitives";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 // Shown while the profile loads: the header, then two cards in the page grid.
 export default function MyProfileLoading() {

@@ -1,5 +1,5 @@
 import type { ReportDetail } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
 import {
@@ -8,9 +8,9 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import { getLocale, getTranslations } from "next-intl/server";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
 
 import { formatChurchSunday } from "@/app/(app)/groups/reports/_lib/format-church-sunday";
-import { card, title } from "@/components/primitives";
 
 function Tile({
   icon: Icon,

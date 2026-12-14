@@ -1,11 +1,12 @@
 import type { ConversationInboxTab } from "@/api/conversations-api/types";
-import type { Permissions } from "@/lib/auth/permissions";
+import type { Permissions } from "@ekklesiaio/ui/lib/auth/permissions";
+
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
 
 import { ConversationsBrowser } from "./conversations-browser";
 
 import { listConversations } from "@/api/conversations-api/client";
 import { listSmallGroups } from "@/api/small-groups-api/client";
-import { can } from "@/lib/auth/permissions";
 import { getChurchTimeZone } from "@/lib/church-time";
 import { parseResolvedPeriod, resolvedSinceFor } from "@/lib/resolved-period";
 

@@ -15,14 +15,17 @@ import {
 } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  useFeatures,
+  usePermissions,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
 
 import { AddGuestDialog } from "@/app/(app)/groups/[id]/_components/add-guest-dialog";
 import { RemoveGuestDialog } from "@/app/(app)/groups/[id]/_components/remove-guest-dialog";
 import { removeGuestAction } from "@/app/(app)/groups/_actions/guest-actions";
 import { personKey } from "@/app/(app)/groups/reports/_lib/person";
-import { SavedToast } from "@/components/saved-toast";
-import { can } from "@/lib/auth/permissions";
-import { useFeatures, usePermissions } from "@/lib/contexts/user-context";
 import { GUEST_STOPPED_COMING_SUGGEST_AFTER } from "@/lib/guests";
 
 /** What the list and the one-person card need to show the guest controls of a guest group. */

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
@@ -14,14 +14,14 @@ import {
 } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { CalendarXIcon } from "@ekklesiaio/ui/components/icons";
+import { formatCalendarWeekdayDate } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   markNoMeeting,
   updateNoMeetingReason,
 } from "@/app/(app)/groups/reports/_actions/report-actions";
 import { REASON_MAX } from "@/app/(app)/groups/reports/_lib/report-schema";
-import { CalendarXIcon } from "@/components/icons";
-import { formatCalendarWeekdayDate } from "@/lib/format-date";
 
 /** `mark` records a date as no meeting; `edit` changes the reason of one already recorded. */
 export type NoMeetingKind = "mark" | "edit";

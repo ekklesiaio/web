@@ -1,15 +1,15 @@
 import type { ActivityWeeks } from "@/api/insights-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { formatCalendarSpan } from "@ekklesiaio/ui/lib/format-date";
 
 import {
   ACTIVITY_WEEKS,
   DEFAULT_ACTIVITY_WEEKS,
 } from "@/api/insights-api/types";
-import { formatCalendarSpan } from "@/lib/format-date";
 
 /**
  * The period control (rule 22): four links, `?weeks=` in the URL (8, the default, leaves it out),

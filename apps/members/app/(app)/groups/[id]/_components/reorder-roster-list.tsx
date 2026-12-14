@@ -2,7 +2,7 @@
 
 import type { SmallGroupRole } from "@/api/members-api/types";
 import type { SmallGroupMember } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { DragEndEvent, UniqueIdentifier } from "@dnd-kit/core";
 
 import { useEffect, useRef, useState } from "react";
@@ -27,10 +27,12 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { StatusBadge, type StatusBadgeProps } from "@/components/status-badge";
-import { formatCalendarDate } from "@/lib/format-date";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import {
+  StatusBadge,
+  type StatusBadgeProps,
+} from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 export const ROLE_BADGE: Record<
   SmallGroupRole,

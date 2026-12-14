@@ -7,7 +7,10 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin({
   experimental: {
     // Generates messages/en.d.json.ts so t("key") without its ICU arguments fails tsc.
-    createMessagesDeclaration: "./messages/en.json",
+    createMessagesDeclaration: [
+      "./messages/en.json",
+      "../../packages/ui/messages/en.json",
+    ],
     // Compiles ICU messages at build time, so the message parser stays out of the client bundle.
     messages: {
       format: "json",
@@ -26,6 +29,7 @@ const nextConfig = {
   // the Dockerfile must copy them, or pages render without JS/CSS while /api/health stays 200.
   output: "standalone",
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
+  transpilePackages: ["@ekklesiaio/ui"],
   // Shown in the sidebar footer. pnpm sets npm_package_version when it runs a
   // package.json script (dev/build), so this is the version at build time.
   env: {

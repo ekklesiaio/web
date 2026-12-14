@@ -7,15 +7,18 @@ import type {
   ReportListParams,
 } from "@/api/small-groups-api/types";
 import type { ReportConflict, ReportErrorKind } from "@/lib/api-error-message";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import {
+  forbiddenUnless,
+  hasPermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 
-import { forbiddenUnless, hasPermission } from "@/lib/auth/get-permissions";
-import { formatCalendarDate } from "@/lib/format-date";
-import { ApiError } from "@/api/api-client";
 import {
   createSmallGroupReport,
   deleteSmallGroupReport,

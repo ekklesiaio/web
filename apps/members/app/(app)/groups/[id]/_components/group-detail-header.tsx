@@ -1,5 +1,5 @@
 import type { SmallGroupDetail } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArrowLeftIcon,
@@ -10,13 +10,13 @@ import { buttonVariants } from "@heroui/react";
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { title } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { GuestsBadge } from "@/components/guests-badge";
-import { title } from "@/components/primitives";
 import { StaffAppBreadcrumbs } from "@/components/staff-app-breadcrumbs";
-import { StatusBadge } from "@/components/status-badge";
 import { groupsBreadcrumb } from "@/config/breadcrumbs";
-import { formatCalendarDate } from "@/lib/format-date";
 import { WEEKDAY_KEYS } from "@/lib/weekdays";
 
 // The group is the page, as the person is on the member detail: tile, name as

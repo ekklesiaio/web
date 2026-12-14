@@ -1,22 +1,21 @@
 "use client";
 
 import type { GuestListItem, GuestStatusFilter } from "@/api/guests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { Table } from "@heroui/react";
 import { useLocale, useTranslations } from "next-intl";
-
-import { GuestGroupCell } from "./guest-group-cell";
-import { GuestLastSeen } from "./guest-last-seen";
-
 import {
   DataTableFooter,
   DataTableOpenLink,
   DataTablePrimaryCell,
   dataTable,
-} from "@/components/data-table";
-import { GuestInactiveBadge } from "@/components/guest-inactive-badge";
-import { formatCalendarDate } from "@/lib/format-date";
+} from "@ekklesiaio/ui/components/data-table";
+import { GuestInactiveBadge } from "@ekklesiaio/ui/components/guest-inactive-badge";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
+
+import { GuestLastSeen } from "./guest-last-seen";
+import { GuestGroupCell } from "./guest-group-cell";
 
 export default function GuestsSummaryTable({
   data,

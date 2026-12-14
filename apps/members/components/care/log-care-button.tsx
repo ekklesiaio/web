@@ -15,11 +15,10 @@ import clsx from "clsx";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { CareLogForm } from "./care-log-form";
 import { showPlanSavedToast } from "./plan-saved-toast";
-
-import { showToast } from "@/components/toast-host";
 
 /** Long enough for `router.refresh()` to land and replace the rows. */
 const FOCUS_FALLBACK_MS = 900;

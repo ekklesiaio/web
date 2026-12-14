@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useLocale, useTranslations } from "next-intl";
-
-import { formatCalendarMonth } from "@/lib/format-date";
+import { formatCalendarMonth } from "@ekklesiaio/ui/lib/format-date";
 
 /**
  * A month's heading over its rows, with what it holds: reports and care log entries, or *Status

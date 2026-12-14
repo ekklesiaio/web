@@ -7,6 +7,9 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Alert, Button } from "@heroui/react";
 import NextLink from "next/link";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { useAuthErrorMessage } from "@ekklesiaio/ui/lib/auth/use-auth-error-message";
 
 import { AuthHeading } from "../../_components/auth-heading";
 import {
@@ -16,10 +19,6 @@ import {
 } from "../../_components/auth-styles";
 import { AuthTextField } from "../../_components/auth-text-field";
 import { PasswordField } from "../../_components/password-field";
-
-import { textLink } from "@/components/primitives";
-import { authClient } from "@/lib/auth/auth-client";
-import { useAuthErrorMessage } from "@/lib/auth/use-auth-error-message";
 
 export function SignUpForm({
   initialEmail,

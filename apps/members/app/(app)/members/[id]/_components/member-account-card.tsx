@@ -1,5 +1,5 @@
 import type { MemberAccount } from "@/app/(app)/members/_lib/load-member-account";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ExclamationTriangleIcon,
@@ -7,15 +7,15 @@ import {
 } from "@heroicons/react/24/outline";
 import { useLocale, useTranslations } from "next-intl";
 import NextLink from "next/link";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatLocalDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { MemberAccountActions } from "./member-account-actions";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
 import { RoleBadges } from "@/app/(app)/users/_components/role-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card, textLink } from "@/components/primitives";
-import { StatusBadge } from "@/components/status-badge";
-import { formatLocalDate } from "@/lib/format-date";
 
 // Only rendered for roles that can manage links.
 export function MemberAccountCard({

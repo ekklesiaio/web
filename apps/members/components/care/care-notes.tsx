@@ -1,7 +1,7 @@
 "use client";
 
 import type { CareLogNote } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ChatBubbleLeftEllipsisIcon,
@@ -13,10 +13,10 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useChurchTimeZone } from "@ekklesiaio/ui/lib/contexts/user-context";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { churchDateIn } from "@/lib/care-log-format";
-import { useChurchTimeZone } from "@/lib/contexts/user-context";
-import { formatCalendarShortDate } from "@/lib/format-date";
 
 /** The writer's name ("Ana Pérez (you)") and the date line ("Oct 12 · edited") of a note. */
 export function useNoteLabels(viewerMemberId: number | null) {

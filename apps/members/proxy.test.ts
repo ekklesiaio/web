@@ -6,19 +6,20 @@ const { getSessionMock, setActiveChurchMock } = vi.hoisted(() => ({
   setActiveChurchMock: vi.fn(),
 }));
 
-vi.mock("@/api/auth-api/client", () => ({
+vi.mock("@ekklesiaio/ui/api/auth-api/client", () => ({
   getSession: getSessionMock,
   setActiveChurch: setActiveChurchMock,
 }));
 
-vi.mock("@/lib/env/server", () => ({
+vi.mock("@ekklesiaio/ui/lib/env/server", () => ({
   getEnv: () => ({
     AUTH_SERVER_URL: "https://auth.internal",
   }),
 }));
 
-import { CHURCH_SWITCHED_COOKIE } from "@/lib/church-switched";
-import { RETURN_PATH_HEADER } from "@/lib/return-path";
+import { CHURCH_SWITCHED_COOKIE } from "@ekklesiaio/ui/lib/church-switched";
+import { RETURN_PATH_HEADER } from "@ekklesiaio/ui/lib/return-path";
+
 import { proxy } from "@/proxy";
 
 function makeRequest(

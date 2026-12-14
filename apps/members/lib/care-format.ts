@@ -6,7 +6,7 @@ import type {
   CareStatus,
 } from "@/api/care-cases-api/types";
 
-import { initialsOf } from "@/components/initials-avatar";
+import { initialsOf } from "@ekklesiaio/ui/components/initials-avatar";
 
 /** The tone of a status pill: open is the accent, monitoring quiet with a hollow dot, closed green. */
 export function careStatusBadge(status: CareStatus): {

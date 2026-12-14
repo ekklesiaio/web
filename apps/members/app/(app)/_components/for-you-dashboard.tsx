@@ -3,7 +3,7 @@ import type {
   ReportSummaryGroup,
   ReportWeek,
 } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { Settled } from "@/lib/settle";
 import type { MyGroupsData } from "./leader-dashboard";
 
@@ -12,6 +12,8 @@ import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { Suspense } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { card, textLink } from "@ekklesiaio/ui/components/primitives";
 
 import {
   CareNeedingAttentionCard,
@@ -34,8 +36,6 @@ import {
   getSmallGroupReportSummary,
   getSmallGroupReportWeek,
 } from "@/api/small-groups-api/client";
-import { EmptyState } from "@/components/empty-state";
-import { card, textLink } from "@/components/primitives";
 import { StaffAppPageHeader } from "@/components/staff-app-page-header";
 import { settle } from "@/lib/settle";
 

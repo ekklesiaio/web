@@ -2,8 +2,8 @@ import "server-only";
 
 import { cache } from "react";
 import { notFound } from "next/navigation";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
 
-import { ApiError } from "@/api/api-client";
 import { getMember } from "@/api/members-api/client";
 
 /**

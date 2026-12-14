@@ -7,6 +7,8 @@ import { Button, Description, Label, TextArea, TextField } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { initialsOf } from "@ekklesiaio/ui/components/initials-avatar";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { useNoteLabels } from "./care-notes";
 
@@ -15,8 +17,6 @@ import {
   deleteCareLogNoteAction,
   updateCareLogNoteAction,
 } from "@/app/(app)/_actions/care-log-actions";
-import { initialsOf } from "@/components/initials-avatar";
-import { showToast } from "@/components/toast-host";
 
 const MAX_TEXT = 4000;
 

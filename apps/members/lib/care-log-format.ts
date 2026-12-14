@@ -1,7 +1,7 @@
 import type { CareLogEntry, CareLogKind } from "@/api/care-log-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
-import { formatCalendarRowDate } from "@/lib/format-date";
+import { formatCalendarRowDate } from "@ekklesiaio/ui/lib/format-date";
 
 /** "12:30" or "12:30:00" as the church reads it: "12:30 PM" in English, "12:30 p. m." in Spanish. */
 export function formatCareTime(time: string, locale: Locale): string {

@@ -21,15 +21,18 @@ import {
   TextField,
 } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { authClient } from "@ekklesiaio/ui/lib/auth/auth-client";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import {
+  useChurch,
+  usePermissions,
+} from "@ekklesiaio/ui/lib/contexts/user-context";
 
-import { GuestDatePicker } from "@/app/(app)/groups/[id]/_components/guest-date-picker";
 import {
   deactivateMemberAction,
   refreshMemberStatusPagesAction,
 } from "@/app/(app)/members/_actions/status-actions";
-import { authClient } from "@/lib/auth/auth-client";
-import { can } from "@/lib/auth/permissions";
-import { useChurch, usePermissions } from "@/lib/contexts/user-context";
+import { GuestDatePicker } from "@/app/(app)/groups/[id]/_components/guest-date-picker";
 
 export const INACTIVE_REASONS: readonly MemberInactiveReason[] = [
   "moved_away",

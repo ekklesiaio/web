@@ -2,17 +2,24 @@ import type { Metadata } from "next";
 
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ApiError } from "@ekklesiaio/ui/api/api-client";
+import { PersonTabs } from "@ekklesiaio/ui/components/person-tabs";
+import {
+  getPermissions,
+  requirePermission,
+} from "@ekklesiaio/ui/lib/auth/get-permissions";
+import {
+  can,
+  openGroupsOf,
+  timelineViewer,
+} from "@ekklesiaio/ui/lib/auth/permissions";
 
-import { ApiError } from "@/api/api-client";
 import { getMe, getMemberTimeline } from "@/api/members-api/client";
 import { MemberDetailHeader } from "@/app/(app)/members/[id]/_components/member-detail-header";
 import { loadMember } from "@/app/(app)/members/_lib/load-member";
 import { loadMemberAccount } from "@/app/(app)/members/_lib/load-member-account";
-import { PersonTabs } from "@/components/person-tabs";
 import { TimelineCard } from "@/components/report-timeline/timeline-card";
 import { getChurchTimeZone, getChurchToday } from "@/lib/church-time";
-import { getPermissions, requirePermission } from "@/lib/auth/get-permissions";
-import { can, openGroupsOf, timelineViewer } from "@/lib/auth/permissions";
 import { parseTimelineQuery, toTimelineParams } from "@/lib/timeline-range";
 
 // The Timeline tab (rule 19): same access as the Profile, same header. A 404 from the timeline

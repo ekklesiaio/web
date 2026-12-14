@@ -1,8 +1,7 @@
 "use client";
 
 import { DocumentDuplicateIcon } from "@heroicons/react/24/outline";
-
-import { showToast } from "@/components/toast-host";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 /**
  * *Copy for WhatsApp*: puts `text` on the clipboard and says so in a toast (rules 12–13). Copy

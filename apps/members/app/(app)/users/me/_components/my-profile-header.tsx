@@ -1,11 +1,11 @@
-import type { AuthSessionUser } from "@/api/auth-api/types";
+import type { AuthSessionUser } from "@ekklesiaio/ui/api/auth-api/types";
 import type { MemberDetail } from "@/api/members-api/types";
 
 import { useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { title } from "@ekklesiaio/ui/components/primitives";
 
 import { RoleBadges } from "@/app/(app)/users/_components/role-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { title } from "@/components/primitives";
 
 // The person is the page, as on Member detail, but with no breadcrumbs (most roles can't open
 // Users) and no actions. The avatar circle (72px, with the board's page-colored gap and hairline

@@ -8,10 +8,9 @@ import {
   UsersIcon,
 } from "@heroicons/react/24/outline";
 import { useFormatter, useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 import { IconBadge, Meter } from "./figures";
-
-import { card } from "@/components/primitives";
 
 function Total({
   icon: Icon,

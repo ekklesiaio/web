@@ -12,7 +12,7 @@ import type {
 import type { TagContext } from "@/app/(app)/groups/reports/_lib/report-tags";
 import type { ReportDraftAnswer } from "@/app/(app)/groups/reports/_lib/report-form";
 import type { ReactNode } from "react";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useState } from "react";
 import {
@@ -24,6 +24,9 @@ import {
 import { Label, TextArea, TextField } from "@heroui/react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { card, title } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 import { ReportItemsFields } from "./report-items-field";
 import {
@@ -48,9 +51,6 @@ import {
 } from "@/app/(app)/groups/reports/_lib/person";
 import { TEXT_MAX } from "@/app/(app)/groups/reports/_lib/report-schema";
 import { GuestsBadge } from "@/components/guests-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { card, title } from "@/components/primitives";
-import { formatCalendarShortDate } from "@/lib/format-date";
 
 /**
  * Name, two Yes/No pairs and a note toggle per row (from `md`); the same row stacks below it.

@@ -1,12 +1,12 @@
 import { UserGroupIcon } from "@heroicons/react/24/outline";
 import { getTranslations } from "next-intl/server";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
 
 import GroupsBrowser from "./groups-browser";
 import { NewGroupLink } from "./new-group-link";
 
 import { getMe } from "@/api/members-api/client";
 import { listSmallGroups } from "@/api/small-groups-api/client";
-import { EmptyState } from "@/components/empty-state";
 
 export default async function GroupsList({ scoped }: { scoped: boolean }) {
   const groups = await listSmallGroups();

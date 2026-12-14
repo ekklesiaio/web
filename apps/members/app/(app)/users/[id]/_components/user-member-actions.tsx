@@ -5,6 +5,8 @@ import type { LinkableMember } from "@/app/(app)/members/_actions/account-action
 import { useState, useTransition } from "react";
 import { Button } from "@heroui/react";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { SavedToast } from "@ekklesiaio/ui/components/saved-toast";
 
 import { LinkMemberDialog } from "./link-member-dialog";
 
@@ -12,8 +14,6 @@ import {
   listLinkableMembersAction,
   unlinkMemberUserAction,
 } from "@/app/(app)/members/_actions/account-actions";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { SavedToast } from "@/components/saved-toast";
 
 type Overlay = "link" | "unlink" | null;
 

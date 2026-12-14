@@ -11,7 +11,7 @@ import type {
 } from "@/api/small-groups-api/types";
 import type { CareRef } from "@/api/care-cases-api/types";
 import type { ConversationResult } from "@/app/(app)/groups/reports/_actions/conversation-actions";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   useEffect,
@@ -33,6 +33,16 @@ import clsx from "clsx";
 import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import {
+  formatZonedDateTime,
+  formatZonedDay,
+} from "@ekklesiaio/ui/lib/format-date";
+import { initialsOf } from "@ekklesiaio/ui/components/initials-avatar";
+import { can } from "@ekklesiaio/ui/lib/auth/permissions";
+import { usePermissions } from "@ekklesiaio/ui/lib/contexts/user-context";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { notifyNotificationsChanged } from "@ekklesiaio/ui/lib/notifications/use-unread-count";
 
 import { ConversationComment } from "./conversation-comment";
 import { ConversationComposer } from "./conversation-composer";
@@ -47,18 +57,11 @@ import {
   resolveConversationAction,
 } from "@/app/(app)/groups/reports/_actions/conversation-actions";
 import { useSessionDraft } from "@/lib/use-session-draft";
-import { formatZonedDateTime, formatZonedDay } from "@/lib/format-date";
 import { CareChips } from "@/components/care/care-chips";
 import { CareMenu } from "@/components/care/care-menu";
-import { initialsOf } from "@/components/initials-avatar";
 import { taggedPeople } from "@/lib/care-log-source";
-import { can } from "@/lib/auth/permissions";
-import { usePermissions } from "@/lib/contexts/user-context";
 import { personAnchor } from "@/lib/conversation-format";
-import { textLink } from "@/components/primitives";
 import { ReportSectionTile } from "@/components/report-section-tile";
-import { StatusBadge } from "@/components/status-badge";
-import { notifyNotificationsChanged } from "@/lib/notifications/use-unread-count";
 
 export interface ConversationPanelPerson {
   /** A member or a guest; its name is the panel's heading. */

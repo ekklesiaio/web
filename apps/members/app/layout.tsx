@@ -3,13 +3,13 @@ import { Metadata, Viewport } from "next";
 import clsx from "clsx";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
+import { getLocale } from "@ekklesiaio/ui/lib/locale";
 
 import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
 import { fontDisplay, fontLogo, fontSans } from "@/config/fonts";
 import { pickClientMessages } from "@/i18n/client-namespaces";
-import { getLocale } from "@/lib/locale";
 
 // A function rather than a `metadata` object, so the description follows the
 // request's language. The name is a brand and stays as is.

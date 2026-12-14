@@ -1,10 +1,9 @@
 import type { GuestListItem } from "@/api/guests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { useLocale, useTranslations } from "next-intl";
-
-import { StatusBadge } from "@/components/status-badge";
-import { formatCalendarShortDate } from "@/lib/format-date";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
+import { formatCalendarShortDate } from "@ekklesiaio/ui/lib/format-date";
 
 // Last time at a meeting: a success pill, or a warning pill when they have missed 2 or more in a row.
 const MISSED_WARNING_FROM = 2;

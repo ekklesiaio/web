@@ -1,14 +1,13 @@
 "use client";
 
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { CalendarDaysIcon, UserIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-
-import { card, textLink, title } from "@/components/primitives";
-import { formatCalendarFullDate } from "@/lib/format-date";
+import { card, textLink, title } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarFullDate } from "@ekklesiaio/ui/lib/format-date";
 
 /** Who started the draft and when, formatted on the server in the church's time zone. */
 export interface ResumeInfo {

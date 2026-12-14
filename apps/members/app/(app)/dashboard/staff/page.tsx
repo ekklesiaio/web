@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { getServerSession } from "@ekklesiaio/ui/api/auth-api/helpers/get-server-session";
+import { requirePermission } from "@ekklesiaio/ui/lib/auth/get-permissions";
 
 import { StaffDashboard } from "../../_components/staff-dashboard";
-
-import { getServerSession } from "@/api/auth-api/helpers/get-server-session";
-import { requirePermission } from "@/lib/auth/get-permissions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Nav");

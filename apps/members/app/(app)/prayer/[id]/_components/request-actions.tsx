@@ -7,11 +7,11 @@ import { Button } from "@heroui/react";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { CopyForWhatsApp } from "@/app/(app)/_components/prayer/copy-for-whatsapp";
 import { StatusDialog } from "@/components/prayer/status-dialog";
 import { useAnsweredText } from "@/components/prayer/use-answered-text";
-import { showToast } from "@/components/toast-host";
 import { isAnswered } from "@/lib/prayer";
 
 /**

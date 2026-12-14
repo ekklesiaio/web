@@ -4,10 +4,16 @@ import type { Notification } from "@/api/notifications-api/types";
 import type {
   NotificationKind,
   NotificationView,
-} from "@/lib/notifications/view-types";
-import type { Locale } from "@/lib/locale-shared";
+} from "@ekklesiaio/ui/lib/notifications/view-types";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { getTranslations } from "next-intl/server";
+import {
+  formatCalendarDayHeading,
+  formatCalendarRowDate,
+  formatCalendarShortDate,
+  formatCalendarShortWeekday,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import {
   churchDateOf,
@@ -15,12 +21,6 @@ import {
   getChurchTimeZone,
   getChurchToday,
 } from "@/lib/church-time";
-import {
-  formatCalendarDayHeading,
-  formatCalendarRowDate,
-  formatCalendarShortDate,
-  formatCalendarShortWeekday,
-} from "@/lib/format-date";
 
 function loadTranslator(locale: Locale) {
   return getTranslations({ locale, namespace: "Notifications" });

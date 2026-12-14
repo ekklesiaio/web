@@ -1,18 +1,18 @@
 import type { GuestDetail } from "@/api/guests-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import { ArrowLeftIcon, PencilSquareIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { GuestInactiveBadge } from "@ekklesiaio/ui/components/guest-inactive-badge";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
+import { title } from "@ekklesiaio/ui/components/primitives";
+import { formatCalendarDate } from "@ekklesiaio/ui/lib/format-date";
 
-import { GuestInactiveBadge } from "@/components/guest-inactive-badge";
 import { GuestsBadge } from "@/components/guests-badge";
-import { InitialsAvatar } from "@/components/initials-avatar";
-import { title } from "@/components/primitives";
 import { StaffAppBreadcrumbs } from "@/components/staff-app-breadcrumbs";
 import { groupsBreadcrumb, guestsBreadcrumb } from "@/config/breadcrumbs";
-import { formatCalendarDate } from "@/lib/format-date";
 
 // The person is the page, as on the member detail. Someone with the Guests list (`guests: view` +
 // `all`) comes from it; a leader comes from their group, so the breadcrumb and the back button go

@@ -3,23 +3,23 @@
 import type {
   NotificationView,
   NotificationViewsPage,
-} from "@/lib/notifications/view-types";
+} from "@ekklesiaio/ui/lib/notifications/view-types";
 
 import { useMemo, useRef, useState, useTransition } from "react";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { Button } from "@heroui/react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
+import { DoubleCheckIcon } from "@ekklesiaio/ui/components/icons";
+import { NotificationRow } from "@ekklesiaio/ui/components/notifications/notification-row";
+import { card } from "@ekklesiaio/ui/components/primitives";
+import { notifyNotificationsChanged } from "@ekklesiaio/ui/lib/notifications/use-unread-count";
 
 import {
   loadNotifications,
   markAllNotificationsReadAction,
 } from "@/app/(app)/_actions/in-app-notification-actions";
-import { EmptyState } from "@/components/empty-state";
-import { DoubleCheckIcon } from "@/components/icons";
-import { NotificationRow } from "@/components/notifications/notification-row";
-import { card } from "@/components/primitives";
-import { notifyNotificationsChanged } from "@/lib/notifications/use-unread-count";
 
 interface Day {
   key: string;

@@ -1,14 +1,14 @@
 import type { PersonTimeline } from "@/api/small-groups-api/types";
-import type { OpenGroups } from "@/lib/auth/permissions";
+import type { OpenGroups } from "@ekklesiaio/ui/lib/auth/permissions";
 import type { TimelineQuery } from "@/lib/timeline-range";
 
 import { useTranslations } from "next-intl";
+import { card } from "@ekklesiaio/ui/components/primitives";
 
 import { TimelineBoard } from "./timeline-board";
 
 import { DetailCardHeading } from "@/components/detail-card-heading";
 import { LogCareButton } from "@/components/care/log-care-button";
-import { card } from "@/components/primitives";
 import { firstNameOf } from "@/lib/report-items";
 
 /** The Timeline tab's card: heading and description over the filterable board. */

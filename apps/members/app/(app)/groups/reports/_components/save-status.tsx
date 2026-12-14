@@ -1,7 +1,7 @@
 "use client";
 
 import type { SaveState } from "@/app/(app)/groups/reports/_lib/report-autosave";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
 import {
   ArrowPathIcon,
@@ -11,9 +11,8 @@ import {
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useLocale, useTranslations } from "next-intl";
-
-import { textLink } from "@/components/primitives";
-import { formatLocalTime } from "@/lib/format-date";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import { formatLocalTime } from "@ekklesiaio/ui/lib/format-date";
 
 const TONE = {
   saved: "bg-success-soft text-success-soft-foreground",

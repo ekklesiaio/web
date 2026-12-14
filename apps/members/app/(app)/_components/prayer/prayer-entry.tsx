@@ -4,13 +4,18 @@ import type {
   ReportSectionKey,
   ReportSharedEntry,
 } from "@/api/small-groups-api/types";
-import type { Locale } from "@/lib/locale-shared";
+import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 import type { PrayerSectionView } from "./prayer-types";
 
 import clsx from "clsx";
 import NextLink from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { textLink } from "@ekklesiaio/ui/components/primitives";
+import {
+  formatCalendarRange,
+  formatCalendarShortWeekdayDate,
+} from "@ekklesiaio/ui/lib/format-date";
 
 import { CopyForWhatsApp } from "./copy-for-whatsapp";
 import { SectionConversationLink } from "./section-conversation-link";
@@ -22,11 +27,6 @@ import { CareMenu } from "@/components/care/care-menu";
 import { caresForSection } from "@/lib/care-linked";
 import { taggedPeople } from "@/lib/care-log-source";
 import { GuestsBadge } from "@/components/guests-badge";
-import { textLink } from "@/components/primitives";
-import {
-  formatCalendarRange,
-  formatCalendarShortWeekdayDate,
-} from "@/lib/format-date";
 import { normalizeText } from "@/lib/normalize-text";
 import { segmentsToPlain, shortNames } from "@/lib/report-items";
 

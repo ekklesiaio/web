@@ -20,12 +20,12 @@ import {
 } from "@heroui/react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
+import { InitialsAvatar } from "@ekklesiaio/ui/components/initials-avatar";
 
 import {
   addGroupMemberAction,
   setGroupLeaderAction,
 } from "@/app/(app)/groups/_actions/group-actions";
-import { InitialsAvatar } from "@/components/initials-avatar";
 import { normalizeText } from "@/lib/normalize-text";
 
 const MAX_RESULTS = 6;

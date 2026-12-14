@@ -3,8 +3,7 @@
 import type { AccountStatus } from "@/lib/members/account";
 
 import { useTranslations } from "next-intl";
-
-import { StatusBadge } from "@/components/status-badge";
+import { StatusBadge } from "@ekklesiaio/ui/components/status-badge";
 
 // Sign-in off (inactive and banned), Linked and Invited get a pill; No account is plain muted text, as the list is mostly that.
 export function AccountStatusCell({

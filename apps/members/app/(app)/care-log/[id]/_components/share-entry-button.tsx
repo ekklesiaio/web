@@ -5,10 +5,10 @@ import { Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { ConfirmDialog } from "@ekklesiaio/ui/components/confirm-dialog";
+import { showToast } from "@ekklesiaio/ui/components/toast-host";
 
 import { shareCareLogEntryAction } from "@/app/(app)/_actions/care-log-actions";
-import { ConfirmDialog } from "@/components/confirm-dialog";
-import { showToast } from "@/components/toast-host";
 
 /**
  * *Share with the elders* button and confirmation dialog on `/care-log/[id]` (care-sharing rule 6).

@@ -2,8 +2,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { buttonVariants } from "@heroui/react";
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
-
-import { EmptyState } from "@/components/empty-state";
+import { EmptyState } from "@ekklesiaio/ui/components/empty-state";
 
 // Unknown routes and `notFound()` calls inside the shell: the sidebar and top
 // bar stay mounted, so the card sits in the main region like error.tsx.
