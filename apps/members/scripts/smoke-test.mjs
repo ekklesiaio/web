@@ -1,6 +1,6 @@
 // Smoke-tests a built image: runs it, then checks what the ALB health check can't see.
 //
-//   docker build -t web:dev .
+//   docker build -f apps/members/Dockerfile -t web:dev .
 //   pnpm smoke web:dev      exit 0 if every check passes, 1 if one fails, 2 on bad usage
 //
 // Checks, in order:

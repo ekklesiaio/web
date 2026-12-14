@@ -18,6 +18,7 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | 1.1 Workspace root + move into `apps/members` | ✅ | `b403324` |
 | 1.2 Extract `packages/ui` (`@ekklesiaio/ui`) | ✅ | `f3d28c8` |
 | 1.3 Review fixes (next-intl precompile, `MemberStatus`, docs) | ✅ | `8f2d8de` |
+| 1.4 Bot review nits (`CLAUDE.md`, `smoke-test.mjs` comment) | ✅ | (committed in PR #151) |
 
 ### Browser checks
 
