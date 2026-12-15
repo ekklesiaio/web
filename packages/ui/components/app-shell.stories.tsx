@@ -1,57 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import type { ChurchContext } from "../navigation";
 
 import { useLocale } from "next-intl";
 
-import { AppShell } from "./app-shell";
+import { twoChurchesContext } from "../../../apps/design/fixtures/churches";
 
-const twoChurchesContext: ChurchContext = {
-  ministry: {
-    id: "min-centro-cristiano",
-    name: "Centro Cristiano",
-    slug: "centro-cristiano",
-    initial: "CC",
-    logoUrl: null,
-  },
-  church: {
-    id: "church-norte",
-    name: "Campus Norte",
-    slug: "campus-norte",
-    ministry: {
-      id: "min-centro-cristiano",
-      name: "Centro Cristiano",
-      slug: "centro-cristiano",
-      initial: "CC",
-      logoUrl: null,
-    },
-  },
-  churches: [
-    {
-      id: "church-norte",
-      name: "Campus Norte",
-      slug: "campus-norte",
-      ministry: {
-        id: "min-centro-cristiano",
-        name: "Centro Cristiano",
-        slug: "centro-cristiano",
-        initial: "CC",
-        logoUrl: null,
-      },
-    },
-    {
-      id: "church-sur",
-      name: "Campus Sur",
-      slug: "campus-sur",
-      ministry: {
-        id: "min-centro-cristiano",
-        name: "Centro Cristiano",
-        slug: "centro-cristiano",
-        initial: "CC",
-        logoUrl: null,
-      },
-    },
-  ],
-};
+import { AppShell } from "./app-shell";
 
 function AppShellPreview({
   careBadge = 2,

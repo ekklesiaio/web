@@ -1,52 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import type { ChurchContext } from "../navigation";
 
 import { useLocale } from "next-intl";
 
-import { Topbar } from "./topbar";
+import { oneChurchContext } from "../../../apps/design/fixtures/churches";
 
-const sampleContext: ChurchContext = {
-  ministry: {
-    id: "min-centro-cristiano",
-    name: "Centro Cristiano",
-    slug: "centro-cristiano",
-    initial: "CC",
-    logoUrl: null,
-  },
-  church: {
-    id: "church-norte",
-    name: "Campus Norte",
-    slug: "campus-norte",
-    ministry: {
-      id: "min-centro-cristiano",
-      name: "Centro Cristiano",
-      slug: "centro-cristiano",
-      initial: "CC",
-      logoUrl: null,
-    },
-  },
-  churches: [
-    {
-      id: "church-norte",
-      name: "Campus Norte",
-      slug: "campus-norte",
-      ministry: {
-        id: "min-centro-cristiano",
-        name: "Centro Cristiano",
-        slug: "centro-cristiano",
-        initial: "CC",
-        logoUrl: null,
-      },
-    },
-  ],
-};
+import { Topbar } from "./topbar";
 
 function TopbarPreview({ unread = 3 }: { unread?: number }) {
   const locale = useLocale() === "en" ? "en" : "es";
 
   return (
     <Topbar
-      context={sampleContext}
+      context={oneChurchContext}
       locale={locale}
       notificationActions={{
         loadUnreadCount: async () => ({ enabled: true, unread }),

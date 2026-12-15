@@ -1,9 +1,13 @@
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
+import "@fontsource-variable/inter";
 import "./preview.css";
 
 import type { Preview } from "@storybook/nextjs-vite";
 import type { Locale } from "@ekklesiaio/ui/lib/locale-shared";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { I18nProvider } from "@heroui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
@@ -44,18 +48,6 @@ const customViewports = {
     },
   },
 };
-
-function ThemeSync({ theme }: { theme: "light" | "dark" }) {
-  useEffect(() => {
-    const root = document.documentElement;
-
-    root.classList.remove("light", "dark");
-    root.classList.add(theme);
-    root.setAttribute("data-theme", theme);
-  }, [theme]);
-
-  return null;
-}
 
 export const chromaticDefaultModes = {
   mobileEs: {
@@ -187,10 +179,11 @@ const preview: Preview = {
             enableSystem={false}
             forcedTheme={theme}
           >
-            <ThemeSync theme={theme} />
             <NextIntlClientProvider
               locale={locale}
-              messages={messagesByLocale[locale]}
+              messages={
+                messagesByLocale[locale] as unknown as Record<string, unknown>
+              }
               timeZone={session.churchTimeZone}
             >
               <QueryClientProvider client={queryClient}>

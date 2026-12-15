@@ -1,29 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { ChurchBlock } from "./church-blocked";
 
-import { BuildingOfficeIcon } from "@heroicons/react/24/outline";
 import { useTranslations } from "next-intl";
 
-import { EmptyState } from "./empty-state";
+import { ChurchBlockedView } from "./church-blocked";
 
-/**
- * `ChurchBlocked` itself is an async Server Component (`next-intl/server`);
- * this story renders the identical `EmptyState` layout using client translations.
- */
 function ChurchBlockedPreview({ reason }: { reason: ChurchBlock }) {
   const t = useTranslations("ChurchBlocked");
 
   return (
-    <div className="mx-auto flex min-h-[60vh] w-full max-w-xl items-center">
-      <EmptyState
-        as="h1"
-        className="w-full"
-        icon={BuildingOfficeIcon}
-        title={t(`${reason}.title`)}
-      >
-        {t(`${reason}.body`)}
-      </EmptyState>
-    </div>
+    <ChurchBlockedView
+      body={t(`${reason}.body`)}
+      title={t(`${reason}.title`)}
+    />
   );
 }
 

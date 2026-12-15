@@ -20,6 +20,7 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | `111cc7e` |
 | 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ✅ | `ec9a6f7` |
 | 1.4 Design review & browser check fixes | ✅ | `95f504f`, `00c07ee` |
+| 1.5 PR #152 bot review fixes | ⬜ | |
 
 ### Browser checks
 
@@ -56,7 +57,10 @@ Verified locally (`http://127.0.0.1:6006/`, fixture-driven Storybook) via `brows
 - `@storybook/addon-essentials` is built into Storybook 11 core, so `apps/design` installs `@storybook/nextjs-vite`, `@storybook/addon-a11y`, `@storybook/addon-themes`, and `@storybook/addon-docs`.
 - `ChurchBlocked` (`packages/ui/components/church-blocked.tsx`) is an async Server Component using `next-intl/server`; `church-blocked.stories.tsx` renders its identical `EmptyState` layout using client `useTranslations("ChurchBlocked")`.
 - Added `esbuild: true` to `pnpm-workspace.yaml` `allowBuilds` for Vite / `@storybook/nextjs-vite`, and `minimumReleaseAgeExclude: [chromatic@19.0.0]` for `chromatic@19.0.0`.
-- Added `@storybook/nextjs-vite` and `storybook` to `packages/ui/package.json` and `apps/members/package.json` `devDependencies` so both packages type-check colocated `*.stories.tsx` via `tsc --noEmit` without circular workspace dependencies.
+- Excluded `**/*.stories.ts` and `**/*.stories.tsx` from `packages/ui/tsconfig.json` and `apps/members/tsconfig.json`, removed Storybook `devDependencies` from both packages, and added story globs to `apps/design/tsconfig.json` `include` so `apps/members/Dockerfile` never installs Storybook or touches `apps/design` while `pnpm --filter @ekklesiaio/design exec tsc --noEmit` still type-checks every story and fixture.
+- Added `stubServerActionsPlugin()` in `apps/design/.storybook/main.ts` (`viteFinal`) to stub `"use server"` modules into browser-safe async stubs so no server-only code (`getChurchContext`, `headers()`, `server-only`) is bundled into Storybook.
+- Self-hosted brand fonts (`@fontsource-variable/figtree`, `@fontsource-variable/newsreader`, `@fontsource-variable/inter`) in `apps/design` and deduplicated `preview.css` by importing `../../members/styles/globals.css`.
+- Split `ChurchBlocked` (`packages/ui/components/church-blocked.tsx`) to also export presentational `ChurchBlockedView` (exported from `packages/ui/shell.ts`) for `church-blocked.stories.tsx`.
 - Added a Storybook-only `next-themes` React 19 shim (`apps/design/.storybook/next-themes-shim.tsx`, aliased in `.storybook/main.ts` `viteFinal`) so `ThemeProvider` syncs `document.documentElement` without rendering an inline `<script>` tag during client-only Storybook rendering, and added `<link rel="icon" href="data:," />` in `preview-head.html` to prevent `/favicon.ico` 404s.
 
 ## Stage 1.1: `apps/design` + Foundations + `packages/ui` stories

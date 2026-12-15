@@ -7,7 +7,11 @@ export {
   EkklesiaioLogo,
   EkklesiaioMark,
 } from "./components/brand/ekklesiaio-logo";
-export { ChurchBlocked, type ChurchBlock } from "./components/church-blocked";
+export {
+  ChurchBlocked,
+  ChurchBlockedView,
+  type ChurchBlock,
+} from "./components/church-blocked";
 export { ChurchSwitchedToast } from "./components/church-switched-toast";
 export {
   NotificationBell,
