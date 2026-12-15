@@ -57,6 +57,37 @@ function ThemeSync({ theme }: { theme: "light" | "dark" }) {
   return null;
 }
 
+export const chromaticDefaultModes = {
+  mobileEs: {
+    viewport: "mobile390",
+    theme: "light",
+    locale: "es",
+  },
+  desktopEs: {
+    viewport: "desktop1440",
+    theme: "light",
+    locale: "es",
+  },
+} as const;
+
+export const chromaticOptInModes = {
+  dark: {
+    viewport: "desktop1440",
+    theme: "dark",
+    locale: "es",
+  },
+  en: {
+    viewport: "desktop1440",
+    theme: "light",
+    locale: "en",
+  },
+  tablet1024: {
+    viewport: "tablet1024",
+    theme: "light",
+    locale: "es",
+  },
+} as const;
+
 const preview: Preview = {
   globalTypes: {
     locale: {
@@ -110,6 +141,9 @@ const preview: Preview = {
   parameters: {
     viewport: {
       options: customViewports,
+    },
+    chromatic: {
+      modes: chromaticDefaultModes,
     },
     a11y: {
       test: "todo",

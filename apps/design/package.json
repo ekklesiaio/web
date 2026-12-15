@@ -37,6 +37,7 @@
 		"@types/react-dom": "19.3.0",
 		"@typescript-eslint/eslint-plugin": "8.75.0",
 		"@typescript-eslint/parser": "8.75.0",
+		"chromatic": "^19.0.0",
 		"eslint": "9.25.1",
 		"eslint-config-prettier": "10.2.0",
 		"eslint-plugin-import": "2.32.0",

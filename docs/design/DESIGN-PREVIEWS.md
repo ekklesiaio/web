@@ -16,8 +16,8 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 
 | Stage | Status | Commit |
 | --- | --- | --- |
-| 1.1 `apps/design` + Foundations + `packages/ui` stories | ⬜ | |
-| 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ⬜ | |
+| 1.1 `apps/design` + Foundations + `packages/ui` stories | ✅ | `4f42673` |
+| 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | (committed next) |
 | 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ⬜ | |
 
 ### Chromatic setup & weekly snapshot budget check (Rule 9)
@@ -54,9 +54,9 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 
 ## Stage 1.2: Chromatic workflow, TurboSnap, snapshot budget & CI
 
-- [ ] Chromatic modes in `apps/design/.storybook/preview.tsx` (`mobileEs`, `desktopEs` defaults + opt-in helpers) and `chromatic` devDependency.
-- [ ] `web/.github/workflows/chromatic.yml` with `fetch-depth: 0`, `onlyChanged: true`, `exitZeroOnChanges: true`, `autoAcceptChanges: main`.
-- [ ] `web/.github/workflows/ci-members.yml` updated to type-check and lint `@ekklesiaio/design` and run `pnpm design:build`.
+- [x] Chromatic modes in `apps/design/.storybook/preview.tsx` (`mobileEs`, `desktopEs` defaults + opt-in helpers) and `chromatic` devDependency.
+- [x] `web/.github/workflows/chromatic.yml` with `fetch-depth: 0`, `onlyChanged: true`, `exitZeroOnChanges: true`, `autoAcceptChanges: main`.
+- [x] `web/.github/workflows/ci-members.yml` updated to type-check and lint `@ekklesiaio/design` and run `pnpm design:build`.
 
 ## Stage 1.3: `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory
 

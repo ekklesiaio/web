@@ -266,6 +266,9 @@ importers:
       '@typescript-eslint/parser':
         specifier: 8.75.0
         version: 8.75.0(eslint@9.25.1(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.6.3)
+      chromatic:
+        specifier: ^19.0.0
+        version: 19.0.0
       eslint:
         specifier: 9.25.1
         version: 9.25.1(jiti@2.7.0)(supports-color@7.2.0)
@@ -2770,6 +2773,22 @@ packages:
   chalk@4.1.2:
     resolution: {integrity: sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==}
     engines: {node: '>=10'}
+
+  chromatic@19.0.0:
+    resolution: {integrity: sha512-KO5I3oi5ShAgyvUQWcUlIDoIisH+ZIQnLxYk/xCcxtPr5k04el2sm5KCfmJdpiLS/2M8QUSgYYfBizYvu+kL5w==}
+    engines: {node: '>=22.0.0'}
+    hasBin: true
+    peerDependencies:
+      '@chromatic-com/cypress': ^0.*.* || ^1.0.0
+      '@chromatic-com/playwright': ^0.*.* || ^1.0.0
+      '@chromatic-com/vitest': ^0.*.* || ^1.0.0
+    peerDependenciesMeta:
+      '@chromatic-com/cypress':
+        optional: true
+      '@chromatic-com/playwright':
+        optional: true
+      '@chromatic-com/vitest':
+        optional: true
 
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
@@ -6121,6 +6140,10 @@ snapshots:
     dependencies:
       ansi-styles: 4.3.0
       supports-color: 7.2.0
+
+  chromatic@19.0.0:
+    dependencies:
+      semver: 7.8.6
 
   client-only@0.0.1: {}
 
