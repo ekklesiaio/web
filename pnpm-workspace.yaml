@@ -8,5 +8,7 @@ allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
   '@tailwindcss/oxide': true
+  # Used by Vite / @storybook/nextjs-vite in apps/design.
+  esbuild: true
   sharp: true
   unrs-resolver: true

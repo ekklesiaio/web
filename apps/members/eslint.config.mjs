@@ -166,6 +166,11 @@ export default defineConfig([globalIgnores([
         }],
     },
 }, {
+    files: ["**/*.stories.tsx"],
+    rules: {
+        "react/jsx-no-literals": "off",
+    },
+}, {
     files: ["**/*.ts", "**/*.tsx"],
     plugins: {
         "@next/next": nextPlugin,
