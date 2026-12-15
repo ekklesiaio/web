@@ -41,6 +41,7 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 - `ChurchBlocked` (`packages/ui/components/church-blocked.tsx`) is an async Server Component using `next-intl/server`; `church-blocked.stories.tsx` renders its identical `EmptyState` layout using client `useTranslations("ChurchBlocked")`.
 - Added `esbuild: true` to `pnpm-workspace.yaml` `allowBuilds` for Vite / `@storybook/nextjs-vite`, and `minimumReleaseAgeExclude: [chromatic@19.0.0]` for `chromatic@19.0.0`.
 - Added `@storybook/nextjs-vite` and `storybook` to `packages/ui/package.json` and `apps/members/package.json` `devDependencies` so both packages type-check colocated `*.stories.tsx` via `tsc --noEmit` without circular workspace dependencies.
+- Added a Storybook-only `next-themes` React 19 shim (`apps/design/.storybook/next-themes-shim.tsx`, aliased in `.storybook/main.ts` `viteFinal`) so `ThemeProvider` syncs `document.documentElement` without rendering an inline `<script>` tag during client-only Storybook rendering, and added `<link rel="icon" href="data:," />` in `preview-head.html` to prevent `/favicon.ico` 404s.
 
 ## Stage 1.1: `apps/design` + Foundations + `packages/ui` stories
 

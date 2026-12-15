@@ -25,6 +25,7 @@ const config: StorybookConfig = {
   viteFinal: async (viteConfig) => {
     const membersRoot = path.resolve(__dirname, "../../members");
     const uiRoot = path.resolve(__dirname, "../../../packages/ui");
+    const nextThemesShim = path.resolve(__dirname, "./next-themes-shim.tsx");
 
     return {
       ...viteConfig,
@@ -34,6 +35,7 @@ const config: StorybookConfig = {
           ...viteConfig.resolve?.alias,
           "@": membersRoot,
           "@ui": uiRoot,
+          "next-themes": nextThemesShim,
         },
       },
     };
