@@ -19,7 +19,23 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | 1.1 `apps/design` + Foundations + `packages/ui` stories | ✅ | `4f42673` |
 | 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | `111cc7e` |
 | 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ✅ | `ec9a6f7` |
-| 1.4 Design review & browser check fixes | ⬜ | |
+| 1.4 Design review & browser check fixes | ✅ | `95f504f`, `00c07ee` |
+
+### Browser checks
+
+Verified locally (`http://127.0.0.1:6006/`, fixture-driven Storybook) via `browser-verifier` on `feature/design-previews`:
+
+| Check | Viewports | Result | Notes |
+| --- | --- | --- | --- |
+| 1. Manager & Accessibility panel | 1440 | PASS | Sidebar (`UI`, `Members`, `Foundations`), toolbar (`Locale`, `Theme`, `Session`), and Accessibility tab (`Violations 0`, `Passes 29`, `Inconclusive 1`) loaded cleanly |
+| 2. Foundations (`Tokens & Colours`, `Typography`, `Icons`) | 1440 | PASS | Brand CSS vars (`--color-navy-900: #0B2341`, `--background: #FBFAF7`, `--foreground: #33445A`), fonts (`Figtree`, `Inter`, `Newsreader`), and 15/15 24×24 SVG icons rendered |
+| 3. `packages/ui` stories & Toolbar globals | 1440, 1024, 390 | PASS | `es`/`en` switched cleanly; `theme=dark` set `html.dark` / `data-theme="dark"` / `rgb(8, 26, 49)` and synced `Topbar` account menu via `next-themes-shim.tsx`; session nav items updated per permissions (`elder` 15, `smallGroupLeader` 10, `assimilationLeader` 2, `admin` 15); zero horizontal overflow; `DataTable`, `ConfirmDialog`, `NotificationBell` clean |
+| 4. `apps/members` stories | 1440, 390 | PASS | `MemberCardSummary`, `ReactivateMemberDialog`, `MemberForm`, `ForgotPasswordForm` rendered cleanly with zero overflow, dot+word status badges, and zero backend/auth requests |
+| 5. Console & Network | All | PASS | 0 console errors; all requests 200/304 (no `/favicon.ico` 404 or 4xx/5xx) |
+
+- **Console errors:** none
+- **Failed requests:** none
+- **Not checked:** none
 
 ### Chromatic setup & weekly snapshot budget check (Rule 9)
 
