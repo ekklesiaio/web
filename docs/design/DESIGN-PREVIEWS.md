@@ -20,7 +20,7 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | `111cc7e` |
 | 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ✅ | `ec9a6f7` |
 | 1.4 Design review & browser check fixes | ✅ | `95f504f`, `00c07ee` |
-| 1.5 PR #152 bot review fixes | ⬜ | |
+| 1.5 PR #152 bot review fixes | ✅ | `f9d63e3` |
 
 ### Browser checks
 
@@ -38,6 +38,8 @@ Verified locally (`http://127.0.0.1:6006/`, fixture-driven Storybook) via `brows
 - **Failed requests:** none
 - **Not checked:** none
 
+Re-verified after `f9d63e3` (PR #152 bot review fixes): `docker build -f apps/members/Dockerfile -t web:dev .` + `pnpm smoke web:dev` passed (`/api/health`, static CSS, `/_next/image`), and `browser-verifier` spot-checked self-hosted `@fontsource-variable/*` fonts (`Figtree Variable`, `Newsreader Variable`, `Inter Variable`, 0 CDN requests), `ChurchBlockedView` (`es`/`en`), Spanish notification fixtures, `AppShell` (`light`/`dark`), and `MemberForm` with 0 console errors and 0 failed requests.
+
 ### Chromatic setup & weekly snapshot budget check (Rule 9)
 
 - **Secret:** `CHROMATIC_PROJECT_TOKEN` must be added to `ekklesiaio/web` GitHub repository secrets before the first workflow run.
@@ -54,8 +56,7 @@ Verified locally (`http://127.0.0.1:6006/`, fixture-driven Storybook) via `brows
 
 ### Decisions and deviations
 
-- `@storybook/addon-essentials` is built into Storybook 11 core, so `apps/design` installs `@storybook/nextjs-vite`, `@storybook/addon-a11y`, `@storybook/addon-themes`, and `@storybook/addon-docs`.
-- `ChurchBlocked` (`packages/ui/components/church-blocked.tsx`) is an async Server Component using `next-intl/server`; `church-blocked.stories.tsx` renders its identical `EmptyState` layout using client `useTranslations("ChurchBlocked")`.
+- `@storybook/addon-essentials` is built into Storybook 11 core, so `apps/design` installs `@storybook/nextjs-vite`, `@storybook/addon-a11y`, and `@storybook/addon-docs`.
 - Added `esbuild: true` to `pnpm-workspace.yaml` `allowBuilds` for Vite / `@storybook/nextjs-vite`, and `minimumReleaseAgeExclude: [chromatic@19.0.0]` for `chromatic@19.0.0`.
 - Excluded `**/*.stories.ts` and `**/*.stories.tsx` from `packages/ui/tsconfig.json` and `apps/members/tsconfig.json`, removed Storybook `devDependencies` from both packages, and added story globs to `apps/design/tsconfig.json` `include` so `apps/members/Dockerfile` never installs Storybook or touches `apps/design` while `pnpm --filter @ekklesiaio/design exec tsc --noEmit` still type-checks every story and fixture.
 - Added `stubServerActionsPlugin()` in `apps/design/.storybook/main.ts` (`viteFinal`) to stub `"use server"` modules into browser-safe async stubs so no server-only code (`getChurchContext`, `headers()`, `server-only`) is bundled into Storybook.
