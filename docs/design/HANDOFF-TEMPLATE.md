@@ -18,14 +18,12 @@ before the API is ready, note it and stub nothing in committed code.
 Work through it **stage by stage**, one reviewable commit per stage, on the **`[branch]`** branch.
 Each stage must lint (`pnpm lint`), type-check (`pnpm exec tsc --noEmit`) and work in light and
 dark, at 1440 / 1024 / 390, in English and Spanish, before the next one starts. After each stage,
-write a short summary of what changed and anything that differs from the canvas in the progress
-log below.
+write a short summary of what changed and anything that differs from the approved Storybook
+proposal in the progress log below.
 
-- **Design (source of truth for look):** [Staff App canvas](https://claude.ai/artifact/PLs9gdHVcigkRSAWJrsKs1),
-  page "[page name]".
-- **Boards:** `[Board-Name]` ([state]), `[Board-Name-Dark]` ([state]), …
-- **Design system:** [ekklesiaio Design System](https://claude.ai/artifact/3cQCVY9F8FWnLpggLknxh9),
-  synced [YYYY-MM-DD].
+- **Design (source of truth for look):** Storybook proposal `apps/design/proposals/[spec-slug]/`,
+  approved in Chromatic build `[Chromatic build URL]`.
+- **Stories:** `Proposals/[Feature]/...` (moved next to components on implementation).
 
 ## Progress (handoff log)
 
@@ -39,7 +37,7 @@ log below.
 ### Decisions and deviations
 
 - [Anything decided during implementation, or where the build intentionally differs from the
-  canvas, and why.]
+  approved Storybook proposal, and why.]
 
 ## Token changes
 
@@ -85,9 +83,9 @@ All new UI text, both languages (see "Adding UI text" in `CLAUDE.md`).
 
 ## Design review checklist
 
-Run after implementation, against the boards listed above. Record findings in the progress log.
+Run after implementation, against the proposal stories and Chromatic diffs. Record findings in the progress log.
 
-- [ ] Every board matches in light and dark: layout, spacing, type, states.
+- [ ] Every story matches the approved proposal in light and dark: layout, spacing, type, states.
 - [ ] 1440 / 1024 / 390: nothing clipped, nothing scrolls sideways; list pages switch table → cards
       below `md`.
 - [ ] No color, font, radius or shadow literals in the changed files
@@ -97,4 +95,4 @@ Run after implementation, against the boards listed above. Record findings in th
 - [ ] Gold never carries text on a light ground; status shows a dot and a word.
 - [ ] Focus ring visible on every control; keyboard order and focus after dialogs make sense.
 - [ ] English and Spanish both fit; no hard-coded strings (`react/jsx-no-literals` is clean).
-- [ ] `pnpm lint` and `pnpm exec tsc --noEmit` pass.
+- [ ] Chromatic a11y panel has no new regressions; `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm design:build` pass.

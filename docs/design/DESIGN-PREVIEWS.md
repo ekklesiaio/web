@@ -17,8 +17,8 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | Stage | Status | Commit |
 | --- | --- | --- |
 | 1.1 `apps/design` + Foundations + `packages/ui` stories | ✅ | `4f42673` |
-| 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | (committed next) |
-| 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ⬜ | |
+| 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | `111cc7e` |
+| 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ✅ | (committed next) |
 
 ### Chromatic setup & weekly snapshot budget check (Rule 9)
 
@@ -60,11 +60,18 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 
 ## Stage 1.3: `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory
 
-- [ ] `web/apps/design/AGENTS.md` documenting rules 1–10.
-- [ ] `web/docs/design/HANDOFF-TEMPLATE.md` updated for Storybook proposals + Chromatic.
-- [ ] Typed fixtures in `web/apps/design/fixtures/` (`sessions.ts`, `churches.ts`, `members.ts`, `guests.ts`, `groups.ts`, `reports.ts`).
-- [ ] Colocated stories in `apps/members/components/` and `apps/members/app/` for main presentational components (cards, rows, dialogs, forms).
-- [ ] Drawn-but-unbuilt inventory from `design-canvas/project/canvas.json` recorded below.
+- [x] `web/apps/design/AGENTS.md` documenting rules 1–10.
+- [x] `web/docs/design/HANDOFF-TEMPLATE.md` updated for Storybook proposals + Chromatic.
+- [x] Typed fixtures in `web/apps/design/fixtures/` (`sessions.ts`, `churches.ts`, `members.ts`, `guests.ts`, `groups.ts`, `reports.ts`).
+- [x] Colocated stories in `apps/members/components/` and `apps/members/app/` for main presentational components (cards, rows, dialogs, forms).
+- [x] Drawn-but-unbuilt inventory from `design-canvas/project/canvas.json` recorded below.
+
+### Canvas inventory (Rule 12)
+
+Compared all 18 pages (503 boards) in `design-canvas/project/canvas.json` against `packages/ui` and `apps/members/app/`:
+
+- **Implemented in app / UI:** Foundations (`apps/design/foundations/`), Shell components (`packages/ui`), Auth & emails (`(auth)/*`), Dashboard & Insights (`/`, `/dashboard/*`), Members (`/members/*`), Small groups (`/groups/*`), Small group reports (`/groups/reports/*`), Member ↔ User linking (`/users/[id]`), My profile (`/users/me`), Report conversations (`/conversations`), Guests (`/guests/*`), Tagging people (`components/report-timeline/`), Report auto-save (`/groups/reports/[id]/edit`), Care (`/care/*`, `/care-log/[id]`), Notifications (`/notifications`, `NotificationBell`, push settings), Prayer requests (`/prayer/*`), Multi-tenancy (`ChurchContextCard`, `/needs-role`, `/users`).
+- **Drawn-but-unbuilt:** None — all 18 canvas pages have been implemented in `apps/members` and `packages/ui`. The next unbuilt design (`guests-zone.md`'s product switcher and Guests zone sidebar, Rule 13) will be authored directly as a Storybook proposal under `apps/design/proposals/guests-zone/`.
 
 ## Not in this spec
 
