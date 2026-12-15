@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - apps/design/**
       - apps/members/**
       - packages/**
       - pnpm-lock.yaml
@@ -12,6 +13,7 @@ on:
       - .github/workflows/ci-members.yml
   pull_request:
     paths:
+      - apps/design/**
       - apps/members/**
       - packages/**
       - pnpm-lock.yaml

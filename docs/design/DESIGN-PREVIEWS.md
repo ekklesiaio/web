@@ -18,7 +18,8 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 | --- | --- | --- |
 | 1.1 `apps/design` + Foundations + `packages/ui` stories | ✅ | `4f42673` |
 | 1.2 Chromatic workflow, TurboSnap, snapshot budget & CI | ✅ | `111cc7e` |
-| 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ✅ | (committed next) |
+| 1.3 `apps/design/AGENTS.md`, `HANDOFF-TEMPLATE.md`, fixtures, members stories & canvas inventory | ✅ | `ec9a6f7` |
+| 1.4 Design review & browser check fixes | ⬜ | |
 
 ### Chromatic setup & weekly snapshot budget check (Rule 9)
 
@@ -38,8 +39,8 @@ Work through it **stage by stage**, one reviewable commit per stage, on the **`f
 
 - `@storybook/addon-essentials` is built into Storybook 11 core, so `apps/design` installs `@storybook/nextjs-vite`, `@storybook/addon-a11y`, `@storybook/addon-themes`, and `@storybook/addon-docs`.
 - `ChurchBlocked` (`packages/ui/components/church-blocked.tsx`) is an async Server Component using `next-intl/server`; `church-blocked.stories.tsx` renders its identical `EmptyState` layout using client `useTranslations("ChurchBlocked")`.
-- Added `esbuild: true` to `pnpm-workspace.yaml` `allowBuilds` for Vite / `@storybook/nextjs-vite`.
-- Added `@storybook/nextjs-vite` and `storybook` to `packages/ui/package.json` `devDependencies` so `packages/ui` type-checks colocated `*.stories.tsx` via `tsc --noEmit` without circular workspace dependencies.
+- Added `esbuild: true` to `pnpm-workspace.yaml` `allowBuilds` for Vite / `@storybook/nextjs-vite`, and `minimumReleaseAgeExclude: [chromatic@19.0.0]` for `chromatic@19.0.0`.
+- Added `@storybook/nextjs-vite` and `storybook` to `packages/ui/package.json` and `apps/members/package.json` `devDependencies` so both packages type-check colocated `*.stories.tsx` via `tsc --noEmit` without circular workspace dependencies.
 
 ## Stage 1.1: `apps/design` + Foundations + `packages/ui` stories
 
