@@ -36,7 +36,7 @@ export function MyMemberCard({
         </StatusBadge>
       </div>
       <div className="flex flex-col gap-4 border-t border-separator px-6 pb-[22px] pt-[18px]">
-        <div className="flex flex-col gap-4 text-[14.5px] leading-relaxed text-body">
+        <div className="flex flex-col gap-4 text-[14.5px] leading-relaxed">
           <p>{t("notLinkedBody", { church: churchName })}</p>
           <p>{t("notLinkedWhy")}</p>
         </div>

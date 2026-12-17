@@ -209,13 +209,14 @@
     }
   },
   "text": {
-    "$description": "Fluid display sizes (match the design's clamp() values). Each becomes --text-<name> plus --line-height and --letter-spacing modifiers.",
+    "$description": "Type sizes. Each becomes --text-<name> (the text-<name> utility) plus --line-height, --letter-spacing and --font-weight modifiers. The display sizes and lead are fluid (the landing page's clamp() values); the rest are fixed. Font family and case are in each description and in docs/design/BRAND.md, because a text-* utility can't set them.",
     "display-xl": {
       "$type": "typography",
       "$value": {
         "fontSize": "clamp(2.75rem, 6.2vw, 5rem)",
         "lineHeight": "1.02",
-        "letterSpacing": "-0.02em"
+        "letterSpacing": "-0.02em",
+        "fontWeight": 500
       },
       "$description": "hero h1: 44 → 80px"
     },
@@ -224,7 +225,8 @@
       "$value": {
         "fontSize": "clamp(2.25rem, 4.6vw, 3.75rem)",
         "lineHeight": "1.06",
-        "letterSpacing": "-0.015em"
+        "letterSpacing": "-0.015em",
+        "fontWeight": 500
       },
       "$description": "closing CTA h2: 36 → 60px"
     },
@@ -233,7 +235,8 @@
       "$value": {
         "fontSize": "clamp(2.125rem, 4.2vw, 3.375rem)",
         "lineHeight": "1.08",
-        "letterSpacing": "-0.015em"
+        "letterSpacing": "-0.015em",
+        "fontWeight": 500
       },
       "$description": "section h2: 34 → 54px"
     },
@@ -252,6 +255,149 @@
         "lineHeight": "1.6"
       },
       "$description": "hero paragraphs: 17 → 20px"
+    },
+    "feature-title": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "19px",
+        "lineHeight": "1.3",
+        "fontWeight": 700
+      },
+      "$description": "landing feature and step titles (h3), Figtree, in heading color"
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "17px",
+        "lineHeight": "1.6"
+      },
+      "$description": "landing body copy, Figtree"
+    },
+    "nav": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "15px",
+        "lineHeight": "1.4",
+        "fontWeight": 500
+      },
+      "$description": "landing header links, Figtree"
+    },
+    "card-title": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "22px",
+        "lineHeight": "1.25",
+        "fontWeight": 500
+      },
+      "$description": "app card and dialog titles, Newsreader (font-display)"
+    },
+    "testimony": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "17px",
+        "lineHeight": "1.5"
+      },
+      "$description": "testimonies and prayer requests, Newsreader italic (the testimony() primitive)"
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "15px",
+        "lineHeight": "1.55"
+      },
+      "$description": "app body text, Figtree"
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "14px",
+        "lineHeight": "1.5"
+      },
+      "$description": "app tables (tabular-nums), menu items, field values, Figtree"
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "13px",
+        "lineHeight": "1.4",
+        "fontWeight": 600
+      },
+      "$description": "app field labels and small headings, Figtree"
+    },
+    "badge": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "12.5px",
+        "lineHeight": "1.4",
+        "fontWeight": 600
+      },
+      "$description": "status badges, Figtree"
+    },
+    "overline": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "12px",
+        "lineHeight": "1.4",
+        "letterSpacing": "0.08em",
+        "fontWeight": 600
+      },
+      "$description": "eyebrows: Figtree, uppercase, in the eyebrow color (text-overline text-eyebrow uppercase); callout labels use 0.06em at 700"
+    },
+    "email-title": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "30px",
+        "lineHeight": "36px",
+        "fontWeight": 500
+      },
+      "$description": "transactional email title, Newsreader (falls back to Georgia); auth-server copies it as a literal"
+    },
+    "email-body": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "16px",
+        "lineHeight": "26px"
+      },
+      "$description": "transactional email body, Figtree; auth-server copies it as a literal"
+    },
+    "email-note": {
+      "$type": "typography",
+      "$value": {
+        "fontSize": "14px",
+        "lineHeight": "22px"
+      },
+      "$description": "transactional email ignore note (fallback link 13px), Figtree; auth-server copies it as a literal"
+    }
+  },
+  "container": {
+    "$description": "Max widths. Each becomes --container-<name> and the max-w-<name> utility.",
+    "marketing": {
+      "$type": "dimension",
+      "$value": "1200px",
+      "$description": "landing page content width"
+    },
+    "measure": {
+      "$type": "dimension",
+      "$value": "560px",
+      "$description": "hero lead, CTA form and email column width"
+    }
+  },
+  "spacing": {
+    "$description": "Named sizes only. Each becomes --spacing-<name> (h-control, min-h-touch, ...). The numbered spacing steps stay Tailwind's own 4px scale (p-4 is 16px); docs/design/BRAND.md maps the design system's space-* names onto it.",
+    "control": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "app buttons and inputs"
+    },
+    "touch": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "smallest touch target"
+    },
+    "cta": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "landing CTA inputs and buttons"
     }
   },
   "radius": {

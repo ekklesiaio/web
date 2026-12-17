@@ -29,7 +29,7 @@ export function DetailField({
       </span>
       <div className="flex min-w-0 flex-col gap-0.5">
         <dt className="text-[12.5px] font-semibold text-muted">{label}</dt>
-        <dd className="break-words text-[15px] text-body">{children}</dd>
+        <dd className="break-words text-[15px]">{children}</dd>
       </div>
     </div>
   );
