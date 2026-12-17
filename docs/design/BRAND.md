@@ -119,8 +119,8 @@ merged string without checking the output.
   touch icon, and two small cuts of the mark for 16px and 24–48px. Below 48px always use a small
   cut, never the full mark. The app ships the PNGs in `apps/members/public/icons/` and
   `apps/members/app/`.
-- A church's own logo never replaces ours. It appears as the church label under the EkklesiaIO
-  logo (`ChurchContextCard` on the rail).
+- A church's own logo never replaces ours. It leads at the top of the rail (`ChurchContextCard`),
+  while the EkklesiaIO logo signs quietly at the foot.
 
 ## Product UI (staff app)
 

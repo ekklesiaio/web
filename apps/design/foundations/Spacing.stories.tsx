@@ -62,7 +62,7 @@ function SizeRow({
           style={{ width }}
         />
         {description ? (
-          <p className="text-xs text-subtle">{description}</p>
+          <p className="text-xs text-muted">{description}</p>
         ) : null}
       </div>
     </div>
@@ -120,7 +120,7 @@ function SpacingView() {
               description={token.description}
               label={`--spacing-${token.name}`}
               value={token.value}
-              width={`var(--spacing-${token.name})`}
+              width={token.value}
             />
           ))}
         </div>
@@ -144,7 +144,7 @@ function SpacingView() {
               description={token.description}
               label={`--container-${token.name}`}
               value={token.value}
-              width={`var(--container-${token.name})`}
+              width={token.value}
             />
           ))}
         </div>

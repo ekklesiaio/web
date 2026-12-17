@@ -215,7 +215,8 @@
       "$value": {
         "fontSize": "clamp(2.75rem, 6.2vw, 5rem)",
         "lineHeight": "1.02",
-        "letterSpacing": "-0.02em"
+        "letterSpacing": "-0.02em",
+        "fontWeight": 500
       },
       "$description": "hero h1: 44 → 80px"
     },
@@ -224,7 +225,8 @@
       "$value": {
         "fontSize": "clamp(2.25rem, 4.6vw, 3.75rem)",
         "lineHeight": "1.06",
-        "letterSpacing": "-0.015em"
+        "letterSpacing": "-0.015em",
+        "fontWeight": 500
       },
       "$description": "closing CTA h2: 36 → 60px"
     },
@@ -233,7 +235,8 @@
       "$value": {
         "fontSize": "clamp(2.125rem, 4.2vw, 3.375rem)",
         "lineHeight": "1.08",
-        "letterSpacing": "-0.015em"
+        "letterSpacing": "-0.015em",
+        "fontWeight": 500
       },
       "$description": "section h2: 34 → 54px"
     },

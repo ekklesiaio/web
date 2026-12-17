@@ -23,9 +23,9 @@ type TextToken = {
 // text-* utility sets size, line height, tracking and weight; the family, italic and case are
 // the caller's, as in docs/design/BRAND.md.
 const SAMPLE_CLASS: Record<string, string> = {
-  "display-xl": "text-display-xl font-display font-medium text-heading",
-  "display-lg": "text-display-lg font-display font-medium text-heading",
-  "display-md": "text-display-md font-display font-medium text-heading",
+  "display-xl": "text-display-xl font-display text-heading",
+  "display-lg": "text-display-lg font-display text-heading",
+  "display-md": "text-display-md font-display text-heading",
   "display-sm": "text-display-sm font-display text-heading",
   lead: "text-lead font-sans text-foreground",
   "feature-title": "text-feature-title font-sans text-heading",
@@ -38,7 +38,7 @@ const SAMPLE_CLASS: Record<string, string> = {
   label: "text-label font-sans text-foreground",
   badge: "text-badge font-sans text-foreground",
   overline: "text-overline font-sans uppercase text-eyebrow",
-  "email-title": "text-email-title font-display font-medium text-heading",
+  "email-title": "text-email-title font-display text-heading",
   "email-body": "text-email-body font-sans text-foreground",
   "email-note": "text-email-note font-sans text-muted",
 };
@@ -104,7 +104,7 @@ function TypeScaleView() {
                   .join(" · ")}
               </div>
               {token.description ? (
-                <p className="text-xs text-subtle">{token.description}</p>
+                <p className="text-xs text-muted">{token.description}</p>
               ) : null}
             </div>
             <p
