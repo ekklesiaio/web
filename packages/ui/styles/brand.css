@@ -11,8 +11,8 @@
  * text-muted, bg-surface, etc. to their light values. Their light/dark values
  * live in tokens/themes/*.json (styles/theme.css).
  *
- * Fonts load with next/font in config/fonts.ts as --font-figtree,
- * --font-newsreader and --font-inter.
+ * Fonts load with next/font in config/fonts.ts as --font-figtree and
+ * --font-newsreader (the wordmark uses Newsreader too, through font-logo).
  */
 
 @theme {
@@ -58,7 +58,7 @@
 
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-logo: var(--font-inter), Arial, Helvetica, sans-serif; /* wordmark only */
+  --font-logo: var(--font-newsreader), Georgia, "Times New Roman", serif; /* wordmark only: "EkklesiaIO" in Newsreader SemiBold (600) */
 
   --text-display-xl: clamp(2.75rem, 6.2vw, 5rem); /* hero h1: 44 → 80px */
   --text-display-xl--line-height: 1.02;

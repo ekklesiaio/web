@@ -40,7 +40,7 @@
   "ChurchBlocked": {
     "churchNotSetUp": {
       "title": "Esta iglesia aún no está configurada",
-      "body": "Faltan sus ajustes. Pídele a un administrador de ekklesiaio que termine de configurarla, o cambia a otra iglesia."
+      "body": "Faltan sus ajustes. Pídele a un administrador de EkklesiaIO que termine de configurarla, o cambia a otra iglesia."
     },
     "noActiveChurch": {
       "title": "No hay una iglesia seleccionada",

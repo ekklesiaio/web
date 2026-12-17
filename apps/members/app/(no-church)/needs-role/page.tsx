@@ -48,7 +48,7 @@ export default async function NoChurchPage() {
     <div className="flex min-h-dvh flex-col bg-background">
       <header className="flex h-16 items-center justify-between gap-3 border-b border-separator bg-background pr-3 pl-4 sm:h-[72px] sm:px-8">
         <NextLink aria-label={t("home")} href="/">
-          <EkklesiaioLogo size={21} tone="auto" />
+          <EkklesiaioLogo size={24} tone="auto" />
         </NextLink>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-2.5 py-1 pr-2.5 pl-1">

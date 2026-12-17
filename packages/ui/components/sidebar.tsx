@@ -340,7 +340,7 @@ export const Sidebar = ({
 
         {/* Lined up with the nav icons (x = 24). The version is in the account menu. */}
         <div className="flex h-12 shrink-0 items-center border-t border-white/8 px-6">
-          <EkklesiaioLogo size={14} tone="quiet-on-dark" />
+          <EkklesiaioLogo size={16} tone="quiet-on-dark" />
         </div>
       </aside>
     </>

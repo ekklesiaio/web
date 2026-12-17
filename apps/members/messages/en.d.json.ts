@@ -463,8 +463,8 @@ declare const messages: {
     "start": "Start conversation",
     "audienceNote": "Admins, elders and the group’s leaders see this conversation.",
     "reopenNote": "Replying reopens it.",
-    "emailNoteNew": "The group’s leaders get an email saying you commented. What you write stays in ekklesiaio.",
-    "emailNoteLeaderNew": "Elders watching this group get an email saying you commented. What you write stays in ekklesiaio.",
+    "emailNoteNew": "The group’s leaders get an email saying you commented. What you write stays in EkklesiaIO.",
+    "emailNoteLeaderNew": "Elders watching this group get an email saying you commented. What you write stays in EkklesiaIO.",
     "emailNoteReply": "The others in this conversation get an email saying you replied.",
     "emailNoteResolved": "Replying reopens it. The others in this conversation get an email.",
     "roleElder": "Elder",
@@ -1111,7 +1111,7 @@ declare const messages: {
   "NeedsRolePage": {
     "title": "You don’t have access to a church yet",
     "body": "Ask someone at your church to invite you. When they do, you’ll get an email.",
-    "home": "ekklesiaio home",
+    "home": "EkklesiaIO home",
     "signOut": "Sign out",
     "invitationsTitle": "Invitations waiting for you",
     "accept": "Accept",
@@ -2280,7 +2280,7 @@ declare const messages: {
       "placeholderReply": "Write a reply…",
       "placeholderReopen": "Reply to reopen…",
       "start": "Start conversation",
-      "noteFirst": "Everyone who can see this entry can read and reply. What you write stays in ekklesiaio.",
+      "noteFirst": "Everyone who can see this entry can read and reply. What you write stays in EkklesiaIO.",
       "noteReply": "Everyone who can see this entry can read and reply.",
       "noteReopen": "Replying reopens it. Everyone who can see this entry can read and reply.",
       "commentCount": "{count, plural, one {# comment} other {# comments}}"
@@ -2332,7 +2332,7 @@ declare const messages: {
       "copyNote": "This adds a copy. If the plan changes, update your calendar too.",
       "shows": "Your calendar shows “{title}” and a link back here. No notes.",
       "showsPrivate": "Your calendar shows “{title}”, with no names, and a link back here.",
-      "description": "Care log entry in ekklesiaio",
+      "description": "Care log entry in EkklesiaIO",
       "kindMessage": "Message",
       "privateTitles": {
         "message": "Care message",

@@ -86,9 +86,10 @@ Public tagline (landing page): "Small-group reporting for churches."
 
 ## Brand Commitments
 
-- Name and wordmark **ekklesiaio**, lowercase; ministry and church names shown as given, never
-  translated.
-- Brand tokens (navy rail, gold accent, Figtree / Newsreader / Inter) live in `tokens/` and are
+- Name and wordmark **EkklesiaIO** (capital E, capital IO), the same in the logo and in text;
+  ministry and church names shown as given, never translated. The wordmark is Newsreader
+  SemiBold with "IO" in gold, as on the landing page.
+- Brand tokens (navy rail, gold accent, Figtree / Newsreader) live in `tokens/` and are
   documented in `docs/design/README.md`; that file and the tokens own the visual rules.
 - **Voice:** warm, plain, pastoral; encouragement over judgment (leader activity is "for
   encouragement", never a ranking). Spanish uses *tú*.

@@ -6,7 +6,6 @@
 :root {
   --font-figtree: "Figtree Variable", sans-serif;
   --font-newsreader: "Newsreader Variable", serif;
-  --font-inter: "Inter Variable", sans-serif;
 }
 
 @layer base {

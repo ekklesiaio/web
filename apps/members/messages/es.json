@@ -460,8 +460,8 @@
     "start": "Iniciar conversación",
     "audienceNote": "Administradores, ancianos y los líderes del grupo ven esta conversación.",
     "reopenNote": "Responder la vuelve a abrir.",
-    "emailNoteNew": "Los líderes del grupo reciben un correo avisando que comentaste. Lo que escribes se queda en ekklesiaio.",
-    "emailNoteLeaderNew": "Los ancianos que siguen este grupo reciben un correo avisando que comentaste. Lo que escribes se queda en ekklesiaio.",
+    "emailNoteNew": "Los líderes del grupo reciben un correo avisando que comentaste. Lo que escribes se queda en EkklesiaIO.",
+    "emailNoteLeaderNew": "Los ancianos que siguen este grupo reciben un correo avisando que comentaste. Lo que escribes se queda en EkklesiaIO.",
     "emailNoteReply": "Los demás en esta conversación reciben un correo avisando que respondiste.",
     "emailNoteResolved": "Responder la vuelve a abrir. Los demás en esta conversación reciben un correo.",
     "roleElder": "Anciano",
@@ -1108,7 +1108,7 @@
   "NeedsRolePage": {
     "title": "Todavía no tienes acceso a ninguna iglesia",
     "body": "Pídele a alguien de tu iglesia que te invite. Cuando lo haga, te llegará un correo.",
-    "home": "Inicio de ekklesiaio",
+    "home": "Inicio de EkklesiaIO",
     "signOut": "Cerrar sesión",
     "invitationsTitle": "Invitaciones que te esperan",
     "accept": "Aceptar",
@@ -2277,7 +2277,7 @@
       "placeholderReply": "Escribe una respuesta…",
       "placeholderReopen": "Responde para reabrir…",
       "start": "Iniciar conversación",
-      "noteFirst": "Todos los que pueden ver este registro pueden leer y responder. Lo que escribes se queda en ekklesiaio.",
+      "noteFirst": "Todos los que pueden ver este registro pueden leer y responder. Lo que escribes se queda en EkklesiaIO.",
       "noteReply": "Todos los que pueden ver este registro pueden leer y responder.",
       "noteReopen": "Responder la vuelve a abrir. Todos los que pueden ver este registro pueden leer y responder.",
       "commentCount": "{count, plural, one {# comentario} other {# comentarios}}"
@@ -2329,7 +2329,7 @@
       "copyNote": "Esto agrega una copia. Si el plan cambia, actualiza también tu calendario.",
       "shows": "Tu calendario muestra “{title}” y un enlace de vuelta aquí. Sin notas.",
       "showsPrivate": "Tu calendario muestra “{title}”, sin nombres, y un enlace de vuelta aquí.",
-      "description": "Registro de cuidado en ekklesiaio",
+      "description": "Registro de cuidado en EkklesiaIO",
       "kindMessage": "Mensaje",
       "privateTitles": {
         "message": "Mensaje de cuidado",

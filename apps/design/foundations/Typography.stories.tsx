@@ -11,7 +11,7 @@ function TypographyView() {
     <div className="max-w-3xl space-y-10 p-6">
       <section className="space-y-4">
         <div className="text-xs font-semibold uppercase tracking-widest text-eyebrow">
-          Brand Type Trio
+          Brand Type Pair
         </div>
         <div className="space-y-6 rounded-card border border-border bg-surface p-6">
           <div className="space-y-1">
@@ -36,10 +36,10 @@ function TypographyView() {
           </div>
           <div className="space-y-1 border-t border-border pt-4">
             <div className="font-mono text-xs text-muted">
-              font-logo · Inter (650)
+              font-logo · Newsreader SemiBold (600), wordmark only
             </div>
-            <p className="font-logo text-2xl font-[650] tracking-tight text-heading">
-              ekklesiaio
+            <p className="font-logo text-2xl font-semibold text-heading">
+              Ekklesia<span className="text-eyebrow">IO</span>
             </p>
           </div>
         </div>

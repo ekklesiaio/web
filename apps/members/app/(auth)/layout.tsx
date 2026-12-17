@@ -23,7 +23,7 @@ export default async function AuthLayout({
           "[--focus:var(--color-gold-500)] [--shadow-focus:0_0_0_2px_var(--color-navy-900),0_0_0_4px_var(--color-gold-500)]",
         ].join(" ")}
       >
-        <EkklesiaioLogo size={24} tone="on-dark" />
+        <EkklesiaioLogo size={27} tone="on-dark" />
         <div className="hidden max-w-[460px] flex-1 flex-col justify-center gap-[18px] md:flex">
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-gold-500">
             {t("eyebrow")}
