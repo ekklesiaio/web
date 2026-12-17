@@ -61,6 +61,7 @@ function brandCss(notes = BRAND_NOTES, aliases = {}, headerFn = header) {
         lines.push(`  --${group}-${name}: ${resolve(v.fontSize)};${comment(token)}`);
         if (v.lineHeight) lines.push(`  --${group}-${name}--line-height: ${v.lineHeight};`);
         if (v.letterSpacing) lines.push(`  --${group}-${name}--letter-spacing: ${v.letterSpacing};`);
+        if (v.fontWeight) lines.push(`  --${group}-${name}--font-weight: ${v.fontWeight};`);
       } else {
         lines.push(`  --${group}-${name}: ${fontValue(resolve(v))};${comment(token)}`);
       }
@@ -90,7 +91,9 @@ const header = (notes) =>
 
 const BRAND_NOTES = [
   "ekklesiaio brand primitives as Tailwind v4 theme variables (bg-navy-900,",
-  "text-gold-800, font-display, text-display-xl, rounded-card, shadow-float, ...).",
+  "text-gold-800, font-display, text-display-xl, text-label, max-w-marketing,",
+  "h-control, rounded-card, shadow-float, ...). Numbered spacing (p-4) stays",
+  "Tailwind's own 4px scale: only named --spacing-* sizes are defined here.",
   "",
   "Not defined here on purpose: --color-muted, --color-surface, --color-danger,",
   "--color-field and --color-subtle. HeroUI already registers those names as",
