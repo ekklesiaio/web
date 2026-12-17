@@ -32,7 +32,7 @@ self.addEventListener("push", (event) => {
 
   // A push without a title can't be shown, and browsers require every push to show something.
   // auth-server always sends one; fall back to the app name rather than showing nothing.
-  const title = (message && message.title) || "ekklesiaio";
+  const title = (message && message.title) || "EkklesiaIO";
   const work = [
     self.registration.showNotification(title, {
       body: (message && message.body) || "",

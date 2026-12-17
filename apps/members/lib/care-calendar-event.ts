@@ -29,7 +29,7 @@ export interface CalendarText {
   kind: string;
   /** The neutral title of an *Elders only* entry: "Care call", "Llamada de cuidado". */
   privateTitle: string;
-  /** "Care log entry in ekklesiaio". */
+  /** "Care log entry in EkklesiaIO". */
   description: string;
   /** "Online", "En línea". */
   online: string;

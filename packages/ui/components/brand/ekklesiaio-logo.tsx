@@ -132,6 +132,7 @@ export const EkklesiaioLogo = ({
     <svg
       aria-label="EkklesiaIO"
       className={clsx("shrink-0", toneClass[tone], className)}
+      focusable="false"
       height={Math.round(LOCKUP.height * scale * 10) / 10}
       role="img"
       viewBox={`${LOCKUP.x} ${LOCKUP.y} ${LOCKUP.width} ${LOCKUP.height}`}
@@ -141,6 +142,7 @@ export const EkklesiaioLogo = ({
         <MarkShapes />
       </g>
       <text
+        aria-hidden="true"
         className="font-logo font-semibold"
         fontSize={LOCKUP.fontSize}
         letterSpacing="-1"

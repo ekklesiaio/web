@@ -11,7 +11,7 @@ function TypographyView() {
     <div className="max-w-3xl space-y-10 p-6">
       <section className="space-y-4">
         <div className="text-xs font-semibold uppercase tracking-widest text-eyebrow">
-          Brand Type Trio
+          Brand Type Pair
         </div>
         <div className="space-y-6 rounded-card border border-border bg-surface p-6">
           <div className="space-y-1">
