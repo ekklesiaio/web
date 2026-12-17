@@ -17,7 +17,7 @@ export {
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
-  name: "ekklesiaio",
+  name: "EkklesiaIO",
   links: {
     // The landing page redirects this to /en/ or /es/ for the visitor.
     privacy: "https://ekklesiaio.com/privacy",

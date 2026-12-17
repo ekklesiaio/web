@@ -49,8 +49,13 @@ to guess them.
   - `WorkspaceBadge` became `ChurchContextCard` (ministry › church, fed by
     `getChurchContext()`); see `docs/design/MINISTRY-CHURCH-CONTEXT.md`.
   - The old PETRA `Logo` was deleted; recover it from `def9ed2` (Stage 1, the last commit that has it).
-- **Inter** loads as the variable font (no `weight` list), so the wordmark's 650 weight
-  renders exactly.
+- **Wordmark, updated Dec 2026:** the lowercase Inter "ekklesiaio" is replaced by the landing
+  page's lockup: "EkklesiaIO" in Newsreader SemiBold (600) through `font-logo` (now a
+  Newsreader stack in `tokens/brand.json`), "IO" in gold-800 on light and gold-500 on navy, the
+  mark at scale 1 on the text baseline with its roof at the cap height. `EkklesiaioLogo` is an
+  inline SVG with the same geometry as `landing/public/brand/logo-horizontal.svg`; `size` is
+  still the wordmark's px. Inter is no longer loaded. The Stage 2 notes below describe the
+  original Inter wordmark and are kept as history.
 - **Segmented-control tokens:** `--segment`, `--segment-selected` and `--segment-shadow`
   (`bg-segment`, `bg-segment-selected`, `shadow-segment`) in `globals.css`. The track and
   the selected pill swap surfaces between modes. **Reuse them for the Stage 6 status

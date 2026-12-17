@@ -93,13 +93,15 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
   sidebar open state + body scroll lock) composes `components/sidebar.tsx`
   (navy brand rail in both modes: the church leads, so `ChurchContextCard` is the rail's
   header, `--topbar-height` tall; Heroicons-outline nav items, collapsible groups via HeroUI
-  `Disclosure`; a quiet ekklesiaio logo signs at the foot; off-canvas + backdrop below `lg`)
+  `Disclosure`; a quiet EkklesiaIO logo signs at the foot; off-canvas + backdrop below `lg`)
   and `components/topbar.tsx` (one row, exactly `--topbar-height`: search with Ctrl/⌘ K hint,
   notification bell, account menu (header, Theme, Language, My profile, Sign out, app
   version); name and role beside the avatar from `xl`; below `lg` hamburger + a read-only
   church label with the ministry tile; below `sm` search collapses behind an icon).
 - **Brand components** — `components/brand/` holds `EkklesiaioMark` /
-  `EkklesiaioLogo` (`tone: "on-dark" | "on-light" | "auto"`) and
+  `EkklesiaioLogo` (`tone: "on-dark" | "on-light" | "auto" | "quiet-on-dark"`; the lockup
+  is the landing page's: Newsreader SemiBold "EkklesiaIO", "IO" gold-800 on light and gold-500
+  on navy, mark on the text baseline) and
   `ChurchContextCard` / `MinistryMark` (ministry › church card on the rail; the
   hook for per-ministry/church branding).
 - **Ministry/church context** — multi-tenancy (`docs/design/MULTI-TENANCY.md`): the church is the
@@ -166,9 +168,9 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
   `EmptyState`, and `components/data-table.tsx` (`dataTable()` slot classes for
   HeroUI `Table` `variant="secondary"` plus primary-cell, "Open" action and
   footer components).
-- **`config/fonts.ts`** — `next/font/google` brand trio: Figtree (body,
+- **`config/fonts.ts`** — `next/font/google` brand pair: Figtree (body,
   `--font-figtree` → `font-sans`), Newsreader (`--font-newsreader` →
-  `font-display`), Inter (wordmark only, `--font-inter` → `font-logo`); all three
+  `font-display`, and the "EkklesiaIO" wordmark through `font-logo` at weight 600); both
   `.variable`s go on `<html>` (`brand.css` reads them on `:root`).
 - **Path alias** — `@/*` maps to `apps/members/` (`@/config/site`, `@ekklesiaio/ui/shell`).
 

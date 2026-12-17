@@ -1,7 +1,6 @@
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
-import "@fontsource-variable/inter";
 import "./preview.css";
 
 import type { Preview } from "@storybook/nextjs-vite";

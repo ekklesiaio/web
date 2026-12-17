@@ -98,8 +98,8 @@ const BRAND_NOTES = [
   "text-muted, bg-surface, etc. to their light values. Their light/dark values",
   "live in tokens/themes/*.json (styles/theme.css).",
   "",
-  "Fonts load with next/font in config/fonts.ts as --font-figtree,",
-  "--font-newsreader and --font-inter.",
+  "Fonts load with next/font in config/fonts.ts as --font-figtree and",
+  "--font-newsreader (the wordmark uses Newsreader too, through font-logo).",
 ];
 
 const THEME_NOTES = [
@@ -131,9 +131,9 @@ const LANDING_NOTES = [
   "names (muted, surface, field, danger, ...) as aliases of brand tokens.",
   "",
   "Usage in src/app/globals.css: @import \"../../brand/theme.css\";",
-  "Fonts load with next/font (src/app/fonts.ts) as --font-newsreader, --font-figtree",
-  "and --font-inter. Email and share-image code can't read CSS variables and copy hex",
-  "values from here (src/server/email/email-theme.ts, opengraph-image.tsx).",
+  "Fonts load with next/font (src/app/fonts.ts) as --font-newsreader and --font-figtree.",
+  "Email and share-image code can't read CSS variables and copy hex values from here",
+  "(src/server/email/email-theme.ts, opengraph-image.tsx).",
 ];
 
 const landingHeader = (notes) =>

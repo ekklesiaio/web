@@ -36,10 +36,10 @@ function TypographyView() {
           </div>
           <div className="space-y-1 border-t border-border pt-4">
             <div className="font-mono text-xs text-muted">
-              font-logo · Inter (650)
+              font-logo · Newsreader SemiBold (600), wordmark only
             </div>
-            <p className="font-logo text-2xl font-[650] tracking-tight text-heading">
-              ekklesiaio
+            <p className="font-logo text-2xl font-semibold text-heading">
+              Ekklesia<span className="text-eyebrow">IO</span>
             </p>
           </div>
         </div>

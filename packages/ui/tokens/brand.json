@@ -204,8 +204,8 @@
     },
     "logo": {
       "$type": "fontFamily",
-      "$value": "var(--font-inter), Arial, Helvetica, sans-serif",
-      "$description": "wordmark only"
+      "$value": "var(--font-newsreader), Georgia, \"Times New Roman\", serif",
+      "$description": "wordmark only: \"EkklesiaIO\" in Newsreader SemiBold (600)"
     }
   },
   "text": {

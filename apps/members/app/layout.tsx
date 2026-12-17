@@ -8,7 +8,7 @@ import { getLocale } from "@ekklesiaio/ui/lib/locale";
 import { Providers } from "./providers";
 
 import { siteConfig } from "@/config/site";
-import { fontDisplay, fontLogo, fontSans } from "@/config/fonts";
+import { fontDisplay, fontSans } from "@/config/fonts";
 import { pickClientMessages } from "@/i18n/client-namespaces";
 
 // A function rather than a `metadata` object, so the description follows the
@@ -52,11 +52,7 @@ export default async function RootLayout({
     // var(--font-figtree), …` on :root, so --font-figtree must exist there too.
     <html
       suppressHydrationWarning
-      className={clsx(
-        fontSans.variable,
-        fontDisplay.variable,
-        fontLogo.variable,
-      )}
+      className={clsx(fontSans.variable, fontDisplay.variable)}
       lang={locale}
     >
       <head />

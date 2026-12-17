@@ -43,7 +43,7 @@ declare const messages: {
   "ChurchBlocked": {
     "churchNotSetUp": {
       "title": "This church isn’t set up yet",
-      "body": "Its settings are missing. Ask an ekklesiaio administrator to finish setting it up, or switch to another church."
+      "body": "Its settings are missing. Ask an EkklesiaIO administrator to finish setting it up, or switch to another church."
     },
     "noActiveChurch": {
       "title": "No church selected",
