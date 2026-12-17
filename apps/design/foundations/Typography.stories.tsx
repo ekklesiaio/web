@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import type { CSSProperties } from "react";
 
 import {
   subtitle,
@@ -19,20 +18,34 @@ type TextToken = {
   };
 };
 
-// Styles set in Newsreader; every other size is Figtree. A text-* utility only sets size,
-// line height, tracking and weight, so the family (and italic or uppercase) is the caller's.
-const DISPLAY = new Set([
-  "display-xl",
-  "display-lg",
-  "display-md",
-  "display-sm",
-  "card-title",
-  "testimony",
-  "email-title",
-]);
+// One literal class per token: Tailwind only generates a utility (and its --text-* variables)
+// for class names it can read in the source, so `text-${name}` would render unstyled. A
+// text-* utility sets size, line height, tracking and weight; the family, italic and case are
+// the caller's, as in docs/design/BRAND.md.
+const SAMPLE_CLASS: Record<string, string> = {
+  "display-xl": "text-display-xl font-display font-medium text-heading",
+  "display-lg": "text-display-lg font-display font-medium text-heading",
+  "display-md": "text-display-md font-display font-medium text-heading",
+  "display-sm": "text-display-sm font-display text-heading",
+  lead: "text-lead font-sans text-foreground",
+  "feature-title": "text-feature-title font-sans text-heading",
+  "body-lg": "text-body-lg font-sans text-foreground",
+  nav: "text-nav font-sans text-foreground",
+  "card-title": "text-card-title font-display text-heading",
+  testimony: "text-testimony font-display italic text-foreground",
+  body: "text-body font-sans text-foreground",
+  "body-sm": "text-body-sm font-sans tabular-nums text-foreground",
+  label: "text-label font-sans text-foreground",
+  badge: "text-badge font-sans text-foreground",
+  overline: "text-overline font-sans uppercase text-eyebrow",
+  "email-title": "text-email-title font-display font-medium text-heading",
+  "email-body": "text-email-body font-sans text-foreground",
+  "email-note": "text-email-note font-sans text-muted",
+};
 
 const SAMPLES: Record<string, string> = {
-  testimony: "“The group prayed with us every week while Dad was in hospital.”",
+  testimony:
+    "\u201cThe group prayed with us every week while Dad was in hospital.\u201d",
   overline: "Small groups",
   badge: "Active",
   nav: "How it works",
@@ -49,17 +62,6 @@ function readTextTokens(): TextToken[] {
 
       return { name, value: token.$value, description: token.$description };
     });
-}
-
-function sampleStyle(name: string): CSSProperties {
-  return {
-    fontSize: `var(--text-${name})`,
-    lineHeight: `var(--text-${name}--line-height, normal)`,
-    letterSpacing: `var(--text-${name}--letter-spacing, normal)`,
-    fontWeight: `var(--text-${name}--font-weight, ${DISPLAY.has(name) ? 500 : 400})`,
-    fontStyle: name === "testimony" ? "italic" : undefined,
-    textTransform: name === "overline" ? "uppercase" : undefined,
-  };
 }
 
 function TypeScaleView() {
@@ -106,8 +108,7 @@ function TypeScaleView() {
               ) : null}
             </div>
             <p
-              className={`${DISPLAY.has(token.name) ? "font-display text-heading" : "font-sans text-foreground"} ${token.name === "overline" ? "text-eyebrow" : ""} min-w-0 break-words`}
-              style={sampleStyle(token.name)}
+              className={`${SAMPLE_CLASS[token.name] ?? `font-sans text-danger`} min-w-0 break-words`}
             >
               {SAMPLES[token.name] ?? "Every person known and cared for"}
             </p>
