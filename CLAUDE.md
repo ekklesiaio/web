@@ -82,7 +82,7 @@ same name in every repo it touches); only `main` is exempt. `.githooks/pre-push`
 ## Architecture
 
 Paths below are under `apps/members/`, except the shell and shared UI (`components/app-shell.tsx`,
-`sidebar.tsx`, `topbar.tsx`, `primitives.ts`, `data-table.tsx`) and `lib/workspace.ts`,
+`sidebar.tsx`, `topbar.tsx`, `primitives.ts`, `data-table.tsx`, `brand/`) and `lib/workspace.ts`,
 `lib/locale.ts`, `lib/locale-shared.ts`, `lib/format-date.ts` and `lib/auth/`, which live in
 `packages/ui/` (`@ekklesiaio/ui`).
 
