@@ -61,9 +61,10 @@ Public tagline (landing page): "Small-group reporting for churches."
 ## Operating Context
 
 - **Weekly rhythm.** Leaders report after their meeting, nudged by email and push reminders.
-  Every update by an elder or a leader on a report, a conversation or a care log notifies the
-  other side (in-app, push and email), so follow-up keeps moving between them. The church's time zone (from `GET /me`)
-  defines the week.
+  Submitting a report, sharing a care log entry with the elders, or posting in a report or
+  care-log conversation notifies the other side (in-app, push and email), so follow-up keeps
+  moving between them. Editing a submitted report or a care entry notifies nobody. The church's
+  time zone (from `GET /me`) defines the week.
 - **Daily vs weekly checks.** Elders check *For you* daily ("what needs me?") and *Report status*
   weekly ("how are the groups doing?").
 - **Reports are long, careful writing** done in one sitting or across several: they auto-save as
@@ -124,8 +125,10 @@ Public tagline (landing page): "Small-group reporting for churches."
   Carretera Sur set up as a second church). No metrics or case studies yet: do not invent them.
 - First leader feedback (Francisco Morraz, small-group leader at Petra Managua, to Luis): "Gracias
   @Luis PALACIOS me ha ayudado mucho el seguimiento que han estado dando los ancianos, las
-  conversaciones son mas fluidas y a tiempo." Public use on the landing page needs his permission
-  (`../landing/PRODUCT.md`). Never invent testimonials.
+  conversaciones son mas fluidas y a tiempo." He agreed to have it shared
+  with his name, lightly cleaned up (no @ mention, accents) and translated for the English page;
+  his photo comes later (Luis, 2026-12-18). Details in `../landing/PRODUCT.md`, which lives on
+  `landing` `feature/landing-redesign` until the redesign merges. Never invent testimonials.
 - Feature specs and decisions: `../docs/specs/*.md` and `docs/design/*.md`.
 - Landing page copy and waitlist: `../landing/messages/`.
 
