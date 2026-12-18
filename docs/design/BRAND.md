@@ -117,8 +117,8 @@ merged string without checking the output.
   `logo-horizontal-on-dark.svg`.
 - Installable-app icons and favicons: `any`, `maskable` and `monochrome` manifest icons, the iOS
   touch icon, and two small cuts of the mark for 16px and 24–48px. Below 48px always use a small
-  cut, never the full mark. The app ships the PNGs in `apps/members/public/icons/` and
-  `apps/members/app/`.
+  cut, never the full mark. The SVG masters are in [`brand/icons/`](brand/icons/); the app ships
+  the PNGs in `apps/members/public/icons/` and `apps/members/app/`.
 - A church's own logo never replaces ours. It leads at the top of the rail (`ChurchContextCard`),
   while the EkklesiaIO logo signs quietly at the foot.
 
@@ -163,7 +163,8 @@ merged string without checking the output.
 - Copy ships in English and Spanish. Every page and post has a language toggle (EN/ES) or a
   separate Spanish variant; each label is written in its own language.
 - Social assets use the same palette: navy grounds with the reversed mark, Newsreader headlines,
-  one gold accent.
+  one gold accent. The profile picture, covers and launch posts are in
+  [`brand/social/`](brand/social/), SVG masters with the PNGs to upload.
 
 ## Transactional email
 
