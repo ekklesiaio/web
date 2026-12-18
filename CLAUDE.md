@@ -176,8 +176,8 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
 
 ## Design tokens
 
-`packages/ui/tokens/` (W3C DTCG JSON) is the **source of truth for the ekklesiaio brand**, for this app and
-for the design system and landing page that are synced from it. Full guide:
+`packages/ui/tokens/` (W3C DTCG JSON) is the **source of truth for the ekklesiaio brand**, for this app,
+its Storybook and the landing page that is synced from it. Full guide:
 `docs/design/README.md`.
 
 - `packages/ui/tokens/brand.json` → `packages/ui/styles/brand.css` (`@theme`: `--color-navy-900` → `bg-navy-900`, …),
@@ -194,9 +194,9 @@ for the design system and landing page that are synced from it. Full guide:
   raw brand colors only where the look is the same in both themes (the rail).
 - Gold never carries text on a light ground (`--eyebrow` / gold-800 instead); status is never
   color alone.
-- After a token change merges, the ekklesiaio Design System and the canvases need a re-sync
-  (see "Keeping the design system and the landing page in sync" in `docs/design/README.md`).
-  Mention it when you finish a token change.
+- After a token change merges, the landing page's copy needs committing in the landing repo
+  (see "Keeping the landing page in sync" in `docs/design/README.md`). Mention it when you finish
+  a token change. The claude.ai design system and canvases are deprecated: don't re-sync them.
 
 ## Adding UI text
 
