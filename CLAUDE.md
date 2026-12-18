@@ -11,7 +11,7 @@ routes read the legacy SQL Server DB and were removed: `docs/design/REMOVE-LEGAC
 detail and add/edit UI (see `docs/design/MEMBERS-LIST.md` and
 `docs/design/MEMBER-DETAIL-AND-FORM.md`). `groups` has the list, a detail page with
 member management (add, role, leader swap, remove, close) and add/edit (see
-`docs/design/SMALL-GROUPS.md`); only group reports are still a stub.
+`docs/design/SMALL-GROUPS.md`).
 Members can be marked inactive and reactivated (status tabs on the list, banner, dialogs and
 history on the detail page): see `docs/design/INACTIVE-MEMBERS.md`. Turning sign-in off and on is
 done here, by banning the linked user, not by the API.
@@ -39,9 +39,8 @@ the VAPID key comes from `GET /api/push/config` at runtime. Every sign-out first
 browser's subscription (`lib/push/sign-out-cleanup.ts`, never blocks the sign-out). Nothing asks
 for permission except the *Turn on* tap.
 
-See `docs/infrastructure/AUTH-INTEGRATION-ROADMAP.md` for the in-progress, phased plan wiring this app together
-with the sibling `auth-server` (better-auth) and `members-api` (FastAPI) repos —
-pick up at whichever phase is still marked `[ ]`.
+`docs/infrastructure/AUTH-INTEGRATION-ROADMAP.md` records how this app was wired to the sibling
+`auth-server` (better-auth) and `members-api` (FastAPI) repos; every phase is done.
 
 The UI is translated (English + Spanish) with next-intl, with no locale in the URL.
 `docs/infrastructure/I18N-ROADMAP.md` holds the decisions and per-stage history; read
@@ -58,7 +57,8 @@ change to colors, fonts, radii, shadows or the theme, read "Design tokens" below
 Package manager is **pnpm 12.29.0**, pinned in `package.json` (`devEngines` + `packageManager`).
 Use `pnpm exec`/`pnpm dlx`, not `npx`: npm refuses to run here because of `devEngines`.
 
-This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run from `web/` unless noted.
+This is a pnpm workspace (`apps/members/`, `packages/ui/`, and `apps/design/`, the Storybook app: see
+`apps/design/AGENTS.md`). Commands below run from `web/` unless noted.
 
 - `pnpm install` — install dependencies
 - `pnpm dev` — dev server at http://localhost:3001 (`@ekklesiaio/members`)
@@ -73,7 +73,18 @@ This is a pnpm workspace (`apps/members/`, `packages/ui/`). Commands below run f
   smoke-test it (health, a `/_next/static` CSS file, `/_next/image` through sharp). Run it after any
   change to the `Dockerfile`, `.dockerignore`, `next.config.mjs` or dependencies
 
+## Branch names
+
+`feature/`, `fix/` or `chore/` + lowercase kebab-case (a spec's branch is `feature/<spec-slug>`, the
+same name in every repo it touches); only `main` is exempt. `.githooks/pre-push` refuses other names
+(turn it on once per clone: `git config core.hooksPath .githooks`).
+
 ## Architecture
+
+Paths below are under `apps/members/`, except the shell and shared UI (`components/app-shell.tsx`,
+`sidebar.tsx`, `topbar.tsx`, `primitives.ts`, `data-table.tsx`) and `lib/workspace.ts`,
+`lib/locale.ts`, `lib/locale-shared.ts`, `lib/format-date.ts` and `lib/auth/`, which live in
+`packages/ui/` (`@ekklesiaio/ui`).
 
 - **Next.js 16 App Router** (`apps/members/app/`). There are three layouts:
   - `app/layout.tsx` (root): fonts, metadata and `Providers` only.

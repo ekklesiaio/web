@@ -1,4 +1,35 @@
 #!/usr/bin/env sh
+# Pre-push checks for anyone pushing from this clone: Claude Code, Claude Duet, a terminal or an editor.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+# Skip it once with git push --no-verify. CI runs the tests either way.
+#
+# 1. Every branch pushed follows the naming rule ("Branch names" in CLAUDE.md): main, or
+#    feature/, fix/ or chore/ + lowercase kebab-case.
+# 2. The tests across every workspace package.
 set -eu
+
+zero=0000000000000000000000000000000000000000
+pushing=0
+bad=''
+while read -r local_ref local_sha remote_ref remote_sha; do
+	[ "$local_sha" = "$zero" ] && continue # deleting a branch: nothing to check
+	pushing=1
+	case "$remote_ref" in
+	refs/heads/*)
+		branch=${remote_ref#refs/heads/}
+		if [ "$branch" != main ] &&
+			! printf '%s\n' "$branch" | grep -Eq '^(feature|fix|chore)/[a-z0-9]+(-[a-z0-9]+)*$'; then
+			bad="$bad $branch"
+		fi
+		;;
+	esac
+done
+
+if [ -n "$bad" ]; then
+	echo "pre-push: branch name(s)$bad don't follow the convention: feature/, fix/ or chore/ + lowercase" >&2
+	echo "kebab-case (see \"Branch names\" in CLAUDE.md). Rename with: git branch -m <new-name>" >&2
+	exit 1
+fi
+[ "$pushing" = 1 ] || exit 0
 
 pnpm test:all

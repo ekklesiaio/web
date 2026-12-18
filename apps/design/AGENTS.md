@@ -11,7 +11,7 @@ Run from `web/` unless noted:
 - `pnpm --filter @ekklesiaio/design exec tsc --noEmit` — type-check `.storybook/`, `foundations/`, `fixtures/`, and `proposals/`
 - `pnpm --filter @ekklesiaio/design exec eslint .` — lint `apps/design`
 
-## Rules (from `docs/specs/design-previews.md`, Rules 1–10)
+## Rules (summarized from the workspace repo's `docs/specs/design-previews.md`)
 
 1. **Where stories live:**
    - **Component stories** sit next to their component (`*.stories.tsx` in `packages/ui/` and `apps/*`), so a component and its states change in the same commit.
