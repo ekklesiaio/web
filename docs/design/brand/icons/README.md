@@ -23,5 +23,11 @@ Rules:
 - The manifest's `theme_color` and `background_color` are `navy-900`, so the install splash is the
   mark on navy.
 
-To re-export after a change, render the SVG at the size in the table (for example with
-`render-png.mjs` in the folder above, then resize) and replace the PNG the app ships.
+To re-export after a change, render the SVG to a folder outside the repo, so no PNG lands here,
+resize it to the size in the table and replace the PNG the app ships:
+
+```sh
+node docs/design/brand/render-png.mjs docs/design/brand/icons /tmp/icons
+```
+
+This folder keeps only the SVG masters.
