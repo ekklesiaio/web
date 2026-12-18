@@ -11,15 +11,9 @@ on:
       - pnpm-workspace.yaml
       - package.json
       - .github/workflows/ci-members.yml
+  # No paths filter on pull requests: `check` is a required status, so it has to report on every
+  # PR. The first step below skips the rest when only other files (docs, markdown) changed.
   pull_request:
-    paths:
-      - apps/design/**
-      - apps/members/**
-      - packages/**
-      - pnpm-lock.yaml
-      - pnpm-workspace.yaml
-      - package.json
-      - .github/workflows/ci-members.yml
 
 permissions:
   contents: read
@@ -33,30 +27,65 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-      - uses: pnpm/action-setup@v6
+      # Keep this list in step with the push paths above.
+      - name: Find what changed
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE...$HEAD")
+          printf '%s\n' "$files"
+          if printf '%s\n' "$files" | grep -Eq '^(apps/design/|apps/members/|packages/|pnpm-lock\.yaml$|pnpm-workspace\.yaml$|package\.json$|\.github/workflows/ci-members\.yml$)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "Only files outside the app and packages changed, so the checks are skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
-      - uses: actions/setup-node@v7
+      - if: steps.changes.outputs.code == 'true'
+        uses: pnpm/action-setup@v6
+
+      - if: steps.changes.outputs.code == 'true'
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm install --frozen-lockfile
 
-      - run: pnpm test:all
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm test:all
 
-      - run: pnpm --filter @ekklesiaio/ui exec tsc --noEmit
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm --filter @ekklesiaio/ui exec tsc --noEmit
 
-      - run: pnpm --filter @ekklesiaio/members exec tsc --noEmit
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm --filter @ekklesiaio/members exec tsc --noEmit
 
-      - run: pnpm --filter @ekklesiaio/design exec tsc --noEmit
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm --filter @ekklesiaio/design exec tsc --noEmit
 
-      - run: pnpm --filter @ekklesiaio/ui exec eslint .
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm --filter @ekklesiaio/ui exec eslint .
 
-      - run: pnpm --filter @ekklesiaio/members exec eslint .
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm --filter @ekklesiaio/members exec eslint .
 
-      - run: pnpm --filter @ekklesiaio/design exec eslint .
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm --filter @ekklesiaio/design exec eslint .
 
-      - run: pnpm design:build
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm design:build
 
-      - run: pnpm tokens --check
+      - if: steps.changes.outputs.code == 'true'
+        run: pnpm tokens --check
