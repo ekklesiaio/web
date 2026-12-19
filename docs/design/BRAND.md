@@ -21,7 +21,7 @@ Every surface starts from **Brand foundation**, then uses the layer for that sur
 | --- | --- | --- |
 | [Brand foundation](#brand-foundation) | Everything | Brand colors, neutrals, type families, radii, focus, logo |
 | [Product UI](#product-ui-staff-app) | Staff app screens, dialogs, shell | Semantic tokens (HeroUI names), light and dark, app type sizes |
-| [Marketing](#marketing-landing-and-social) | Landing page, waitlist, social posts | Marketing type sizes, navy bands, attention callout |
+| [Marketing](#marketing-landing-and-social) | Landing page, waitlist, social posts | Marketing type sizes, paper and white bands, real screenshots |
 | [Transactional email](#transactional-email) | auth-server emails | Email type sizes, literal hex values |
 
 ## Brand foundation
@@ -58,9 +58,9 @@ Every surface starts from **Brand foundation**, then uses the layer for that sur
 | Token | Family | Use |
 | --- | --- | --- |
 | `display-xl` | Newsreader 500 | Landing hero h1 (fluid 44 → 80px) |
-| `display-lg` | Newsreader 500 | Closing call-to-action h2 on the navy band (fluid 36 → 60px) |
+| `display-lg` | Newsreader 500 | A large headline on a navy band (fluid 36 → 60px). Not used on the landing since the Dec 2026 redesign |
 | `display-md` | Newsreader 500 | Landing section h2 (fluid 34 → 54px) |
-| `display-sm` | Newsreader 400 | Mission and vision statements (fluid 24 → 30px) |
+| `display-sm` | Newsreader 500 | Quotes, mission and vision statements, landing callout headings (fluid 24 → 30px) |
 | `lead` | Figtree | Hero subhead, within `max-w-measure` (fluid 17 → 20px) |
 | `feature-title` | Figtree 700 | Landing feature and step titles (h3), in `heading` |
 | `body-lg` | Figtree | Landing body copy |
@@ -86,7 +86,7 @@ merged string without checking the output.
 
 - Radii: `rounded-control` (10px) for buttons, inputs and nav items; `rounded-tile` (12px) for tiles
   and callouts; `rounded-card` (16px) for cards and menus; `rounded-panel` (18px) for big panels
-  and mockups; `rounded-full` for badges, eyebrow pills and avatars.
+  and callout blocks; `rounded-full` for badges and avatars.
 - Focus is always `--shadow-focus`: a 2px gap in the background color, then a 2px ring in `focus`
   (`gold-800` in light, because plain `gold-500` is about 1.7:1 on paper; `gold-500` in dark). Never
   remove it.
@@ -95,8 +95,8 @@ merged string without checking the output.
   *Spacing & Sizes* story lists each step and where it's used.
 - Named sizes: `h-control` (40px) for app buttons and inputs, `h-cta` (52px) for landing CTA
   inputs and buttons, and `min-h-touch` (44px): no touch target is smaller.
-- Borders before shadows. `shadow-float` is only for things that float: menus, popovers and
-  marketing product mockups.
+- Borders before shadows. `shadow-float` is only for things that float: menus and popovers. The
+  landing's screenshot frames have their own soft drop shadow (see Marketing).
 
 ### Logo
 
@@ -149,17 +149,43 @@ merged string without checking the output.
 
 ## Marketing (landing and social)
 
-- Pages sit on `paper` within `max-w-marketing` and alternate full-width bands: paper → `white`
-  (with `line` top and bottom borders) → `navy-900` → `navy-50`. The footer is `navy-950`.
-- Section padding is fluid: `clamp(64px, 9vw, 120px)` top and bottom, 24px at the sides.
-- Headlines: `display-xl` (hero), `display-md` (sections), `display-lg` (closing CTA); subheads in
-  `lead` within `max-w-measure`.
+What shipped with the landing redesign (Dec 18, 2026; `docs/specs/landing-redesign.md` in the
+workspace holds the why). The landing repo's `docs/DESIGN.md` §4 describes the page section by
+section; this is the brand rule behind it.
+
+- **It reads like a letter from a church, not a SaaS template.** People first: the founder's
+  signed letter, a leader's words with his name and photo, real screens. No eyebrows or pills
+  above headings, no icon tiles, no floating mockups, no stat bands.
+- **Bands:** `paper` sections alternate with `surface` (white) bands that have `line` top and
+  bottom borders. One `navy-900` band, the closing form, and a `navy-950` footer. `navy-50` is for
+  panels inside a section (`rounded-panel`), not for whole bands.
+- Content sits in a 1200px container. Section padding is fluid, `clamp(48px, 9vw, 120px)` top and
+  bottom, 24px at the sides.
+- **Headings:** `display-xl` (hero h1), `display-md` (every section h2, the navy closing band's
+  too), `display-sm` (quotes and
+  callout headings), all Newsreader 500. The hero's italic tail (`<em>`, Newsreader italic 400) is
+  the page's only italic; quotes are upright. Subheads are `lead`. Body copy is Figtree, 17–19px.
+- **The hero** opens with one plain line in `ink-muted` saying where it comes from (the church),
+  then the h1, the lead, the three report steps as a numbered list, and the waitlist form as its
+  own block, with a phone screen beside it.
+- **Quotes** and the letter's key line get a 3px `gold-500` left rule, set in `display-sm`. The
+  person's name is Figtree 600 in navy, their role in `ink-muted`, with a small round portrait
+  (48–64px) beside the name, never a large one. Real people only, each with written permission.
+- **Gold** marks things, never fills them: the quote rules, 12px bullets in lists, weekday labels
+  (`gold-800`, Newsreader), and the gold CTA on navy.
+- **Product images are real screenshots** of the staff app with seed data, never drawn mockups:
+  phones in a `navy-900` frame (10px border, 44px radius), desktops in a `rounded-card` frame with
+  a `line-strong` border. Each frame has a soft drop shadow and a caption under it: *Datos de
+  ejemplo* / *Example data*.
+- **Lists of steps or items** are rows divided by `line` borders, not cards.
 - The sticky header uses a translucent paper scrim with an 8px backdrop blur and a `line` bottom
-  border.
+  border. Its section links show from 1024px.
 - The primary CTA is navy on light grounds and **gold with navy text on navy bands**, `h-cta` high.
-- Product mockups float on `rounded-panel` cards with `shadow-float`. Items that need attention use
-  the attention callout: `gold-50` fill, `gold-200` border, `gold-900` uppercase label.
-- The hero eyebrow is a pill: `gold-100` fill, `gold-900` text.
+  The waitlist form keeps one phrase for its label, button and confirmation email.
+- Things not built yet are labelled (*Próximamente*, *Planeado*), in `gold-800` text, never shown
+  as if they exist.
+- Phones get a shorter page: blocks that repeat a point are hidden below 768px, to keep each
+  language at about 9.5 phone screens.
 - Copy ships in English and Spanish. Every page and post has a language toggle (EN/ES) or a
   separate Spanish variant; each label is written in its own language.
 - Social assets use the same palette: navy grounds with the reversed mark, Newsreader headlines,
