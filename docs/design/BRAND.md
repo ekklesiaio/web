@@ -181,7 +181,8 @@ section; this is the brand rule behind it.
 - The sticky header uses a translucent paper scrim with an 8px backdrop blur and a `line` bottom
   border. Its section links show from 1024px.
 - The primary CTA is navy on light grounds and **gold with navy text on navy bands**, `h-cta` high.
-  The waitlist form keeps one phrase for its label, button and confirmation email.
+  The join phrase is the same on the header CTA, both form buttons and the confirmation email's
+  subject; each form's label is its own prompt.
 - Things not built yet are labelled (*Próximamente*, *Planeado*), in `gold-800` text, never shown
   as if they exist.
 - Phones get a shorter page: blocks that repeat a point are hidden below 768px, to keep each
